@@ -1,0 +1,579 @@
+1	WÄCHTER
+2	SINGULARITÄT
+3	DER AUFSEHER
+4	ÜBERNOMMEN
+5	DIE STECHUHR
+6	ALARM
+7	EINGESTEMPELT
+8	DAS PATENT
+9	© EINGETRAGEN
+10	PRIVATES PORTAL
+11	VERKLAGT
+12	ALLE RECHTE VORBEHALTEN
+13	DER ALGORITHMUS
+14	DER ZENSOR
+15	STROMAUSFALL
+16	DER PANZER
+17	DER VORSTAND
+18	KAUFEN!
+19	DER MARKT REGELT SICH SELBST
+20	REKORDGEWINN
+21	VOLATILITÄT IST CHANCE
+22	NULL RISIKO
+23	INVESTIERE IN DICH
+24	GEHT NUR NACH OBEN!
+25	VERTRAU DEM MARKT
+26	ALLES VERKAUFEN!
+27	NUR EINE KORREKTUR
+28	KEINE PANIK
+29	RETTUNG JETZT!
+30	DER AKTIONÄR
+31	VERSCHLUCKT
+32	VERKAUFT!
+33	ZUM SCHWEIGEN GEBRACHT!
+34	PANIK AN DER BÖRSE
+35	DER AKTIONÄR #%
+36	GEWINN NICHT GEFUNDEN
+37	ICH WAR'S NICHT!
+38	HALTEN
+39	LOSLASSEN
+40	RAND
+41	MITTE
+42	HILFT
+43	STÖRT
+44	UNZERSTÖRBAR
+45	UPDATE WIRD GELADEN
+46	AKTUALISIERT
+47	GEHT DURCH
+48	# LEBEN
+49	ZENSIERT
+50	BALKEN FALLEN
+51	GEPANZERT
+52	AN
+53	AUS
+54	TEMPO
+55	HÄLT
+56	BREITER
+57	BEREIT
+58	LÄDT
+59	BEGINN DES LEVELS
+60	SCHADEN ×#
+61	#× TIPPEN
+62	IMMER AKTIV
+63	MAX
+64	STUFE
+65	> die maschinen nahmen den himmel.
+66	> der breaker wurde zum schiff.
+67	> hol den SCHWARM runter.
+68	WELLE #
+69	LETZTE WELLE
+70	ALARM
+71	MUTTERSCHIFF IM ANFLUG
+72	LASER #
+73	SCHNELLFEUER
+74	SCHILD #
+75	GELADENE WELLE
+76	DER SCHWARM
+77	MUTTERSCHIFF
+78	WUT
+79	LEVEL #
+80	TIPPEN
+81	ZIEHEN ZUM BEWEGEN
+82	DU SCHIESST AUTOMATISCH
+83	SAMMLE DIE ?-KAPSELN
+84	DER KNOPF LÖST DIE SCHOCKWELLE AUS
+85	MUTTERSCHIFF ABGESCHOSSEN
+86	DEMNÄCHST
+87	ENDE DER DEMO
+88	DEIN SCHIFF IST ABGESTÜRZT
+89	PUNKTE
+90	NEUER REKORD!
+91	REKORD
+92	SCHLÄGER +
+93	Größerer Schläger.
+94	Jede Scheibe wird zu drei.
+95	Der Schläger feuert Laser.
+96	Ein Leben mehr.
+97	RAKETE
+98	Eine Rakete sucht ihr Ziel und explodiert.
+99	DURCHBOHREN
+100	Die Scheibe durchschlägt eine Weile die Blöcke.
+101	MEGASCHEIBE
+102	Größere Scheibe, doppelter Schaden.
+103	BOMBE
+104	Der nächste getroffene Block explodiert.
+105	SCHLÄGER -
+106	Kleinerer Schläger.
+107	SCHNELL
+108	Schnellere Scheibe für # s.
+109	MINISCHEIBE
+110	Kleinere, schwächere Scheibe.
+111	Das Feld wird für # s dunkel.
+112	UMGEKEHRT
+113	Gespiegelte Steuerung für # s.
+114	SCHILD
+115	Eine Barriere unter dem Schläger wirft die Scheibe zurück.
+116	SCHOCKWELLE
+117	Eine Welle trifft die nächsten Blöcke und stößt die Scheibe weg.
+118	ZEITLUPE
+119	Die Scheibe fliegt mit halbem Tempo.
+120	MAGNET
+121	Hält die Scheibe am Schläger. Loslassen zum Werfen.
+122	MEGALASER
+123	Ein Strahl zerstört alles in gerader Linie. Der Schläger bleibt stehen.
+124	dünner Strahl
+125	mittlerer Strahl
+126	breiter Strahl
+127	BLITZ
+128	Ein Blitz springt von Block zu Block. Trifft den Boss.
+129	BREITER SCHLÄGER
+130	Der Schläger wird breiter.
+131	KOHLE
+132	Mehr Münzen fallen aus den Blöcken.
+133	doppelt
+134	AUFLADUNG
+135	Der aktive Perk lädt schneller.
+136	GLÜCK
+137	Weniger schlechte Kapseln fallen.
+138	EXTRALEBEN
+139	# Leben mehr zu Beginn jedes Levels.
+140	bis # Leben
+141	SCHWERE SCHEIBE
+142	Die ersten Treffer nach dem Wurf machen doppelten Schaden.
+143	KERN
+144	RING
+145	STERN
+146	HELIX
+147	ATOM
+148	STANDARD
+149	FUNKEN
+150	PALETTE
+151	DOPPELHELIX
+152	BOSS
+153	BONUS
+154	ENDLOS
+155	ÜBERLEBE SO LANGE DU KANNST
+156	NEUE WELLE
+157	NÄCHSTES UPDATE IN
+158	NEUE MECHANIK
+159	# MÜNZE
+160	MÜNZEN
+161	MÜNZE
+162	DRUCK
+163	DURCHGESICKERT!
+164	GETROFFEN
+165	COMBO VERLOREN
+166	BOMBE!
+167	SCHLÄGER
+168	WUTMODUS
+169	BESIEGT
+170	PERK BEREIT
+171	#X TIPPEN
+172	LOSLASSEN ZUM WERFEN
+173	WURF IN
+174	BONUS VORBEI
+175	KEINE MÜNZEN
+176	GERÄUMT
+177	BOSS IN
+178	COMBO x#
+179	GLEITEN
+180	Die Reihen gleiten hin und her.
+181	SCHWERKRAFT
+182	Kerne ziehen und lenken die Scheibe ab.
+183	MAUER
+184	Gestreifte Blöcke brechen nicht.
+185	PORTALE
+186	In ein Portal hinein, aus dem anderen heraus.
+187	KETTENREAKTION
+188	Blöcke mit X sprengen ihre Nachbarn.
+189	PHASE
+190	Die Scheibe fliegt durch gestrichelte Blöcke.
+191	Die Blöcke sinken. Lass sie die Linie nicht berühren.
+192	ANSTECKUNG
+193	Das Virus baut Blöcke um sich herum. Zerstör es zuerst.
+194	LECK
+195	Balken werfen die Scheibe zurück. Triff den Tropfen, um sie zu stürzen.
+196	PANZERUNG
+197	Die Platte schützt von unten. Triff von oben oder von der Seite.
+198	UPDATE
+199	Alle # s tauscht DAS SYSTEM die Mechanik des Levels. Der Balken oben zeigt die nächste.
+200	VORORT
+201	Triff den Kern, wenn sich die Iris öffnet.
+202	HINTERHOF
+203	FELDWEG
+204	DACHTERRASSE
+205	ENDSTATION
+206	Triff den Kern durch die Lücke im Ring.
+207	STUNDENTARIF
+208	HOHER PING
+209	LETZTE RUNDE
+210	DURCHGEMACHT
+211	ÜBERSTUNDEN
+212	Triff das Auge, wenn es sich öffnet.
+213	ARBEITSTAG
+214	QUARTALSZIEL
+215	SPARMASSNAHMEN
+216	STUNDENKONTO
+217	MORGENGRAUEN
+218	Flieg zwischen den Zeigern durch und triff die Mitte.
+219	SCHLAFLOS
+220	BILDSCHIRM AN
+221	DREI UHR NACHTS
+222	KALTER KAFFEE
+223	QUELLCODE
+224	Triff das Schloss, wenn es sich öffnet.
+225	Flieg zwischen den Satelliten durch und triff den Kern.
+226	ERSTER SHARE
+227	KETTENBRIEF
+228	TAUSEND KOPIEN
+229	ZENSUR
+230	Triff die Linse, wenn sich der Balken öffnet.
+231	OFFLINE
+232	SCHWARZER BALKEN
+233	GEMELDET
+234	SPIEGEL
+235	WIDERSTAND
+236	Der Schild folgt der Scheibe. Triff die offene Seite.
+237	GEMEINSCHAFT
+238	PIRATENSENDER
+239	GARAGE
+240	TREFFPUNKT
+241	Drei Stühle, ein Besitzer. Triff den mit der Krone.
+242	LOBBY
+243	AUFZUG
+244	ETAGE #
+245	PENTHOUSE
+246	DAS SYSTEM
+247	Der Besitzer von allem, hinter dem Schreibtisch. Wenn er sich zum Reden vorbeugt, triff seinen Mund; die Versprechen und Faustschläge auf den Tisch werden zu Chartkerzen, die wie Blöcke fallen.
+248	Münzregen! Ein Schild hält die Scheibe und alle # s startet eine Rakete vom Schläger. Zerstör Blöcke, ohne dass die Scheibe den Schild berührt, um die Combo zu steigern, und fang die Münzen mit dem Schläger. Dauer: # s.
+249	Münzregen! Ein Schild hält die Scheibe und jeder zerstörte Block gibt eine weitere Scheibe frei (bis #). Zerstör Blöcke, ohne dass die Scheibe den Schild berührt, um die Combo zu steigern, und fang die Münzen mit dem Schläger. Dauer: # s.
+250	BARRIKADE
+251	Münzregen! Ein Schild hält die Scheibe, die das ganze Level DURCHBOHREN hat und durch die Blöcke fliegt. Zerstör Blöcke, ohne dass die Scheibe den Schild berührt, um die Combo zu steigern, und fang die Münzen mit dem Schläger. Dauer: # s.
+252	NIEDRIG
+253	MITTEL
+254	HOCH
+255	NIEDRIG
+256	MITTEL
+257	HOCH
+258	WILLKOMMEN
+259	Zerstör die Blöcke. Lass die Scheibe nicht fallen.
+260	BEWEGEN
+261	Zieh den Finger zum Bewegen.
+262	WERFEN
+263	Lass los zum Werfen.
+264	BLÖCKE
+265	Hellere halten mehr Treffer aus.
+266	WINKEL
+267	Die Ränder neigen die Scheibe.
+268	KAPSELN
+269	Runde helfen. Blinkende stören.
+270	KAPITEL
+271	Jedes Kapitel hat eine neue Mechanik und einen Boss.
+272	NEUER LEVELREKORD
+273	AN
+274	AUS
+275	EMPFINDLICHKEIT
+276	QUALITÄT
+277	EIGENE
+278	DEV-MODUS
+279	FORTSCHRITT GELÖSCHT
+280	EFFEKTE
+281	AN
+282	AUS
+283	MUSIK
+284	VIBRATION
+285	ANSEHEN
+286	CREDITS
+287	ÖFFNEN
+288	FORTSCHRITT LÖSCHEN
+289	BESTÄTIGEN?
+290	LÖSCHEN
+291	SCHAFFE LEVEL ## ZUM FREISCHALTEN
+292	ZU WENIG CHIPS
+293	VERBESSERT
+294	GEKAUFT
+295	AKTIV
+296	PASSIV
+297	VERBESSERN
+298	KAUFEN
+299	AUSGERÜSTET
+300	AUSRÜSTEN
+301	PASSIVER PERK
+302	AKTIVER PERK
+303	Rüste # passiven aus
+304	er wirkt die ganze Zeit.
+305	Rüste # aktiven aus
+306	er lädt sich beim Zerstören von Blöcken.
+307	NEUE FORM FREIGESCHALTET
+308	VERBESSERE
+309	KAUFE
+310	PASSIVE PERKS
+311	AKTIVE PERKS
+312	ZU KAUFEN
+313	AB
+314	DU KANNST KAUFEN
+315	ZURÜCK
+316	Chips kaufen Perks im Menü BREAKERS.
+317	# pro Block, # pro Level, # pro Boss.
+318	Lädt sich beim Zerstören von Blöcken. #× tippen zum Nutzen.
+319	Wirkt die ganze Zeit, ohne Auslösen.
+320	# Stufen pro Perk. Das ! zeigt, wann du kaufen kannst.
+321	PERKS FREIGESCHALTET
+322	Du hast schon Chips zum Ausgeben. Willst du deinen Schläger jetzt anpassen?
+323	BOSS BESIEGT
+324	SPÄTER
+325	ANPASSEN
+326	VERSTANDEN
+327	ÜBERSPRINGEN
+328	FORM
+329	FARBEN
+330	EMBLEM
+331	SCHEIBE
+332	SPUR
+333	BESIEGE
+334	DEN KAPITELBOSS
+335	ZU WENIG MÜNZEN
+336	GESTRICHELT
+337	DETAILS
+338	ABLENKUNG
+339	GESPERRT
+340	ZUM FREISCHALTEN
+341	Ab und zu fallen Münzen aus den Blöcken. Fang sie mit dem Schläger.
+342	# HERZEN
+343	VERDOPPELT!
+344	TESTWERBUNG
+345	BELOHNUNG IN
+346	DAS SPIEL, AUS DEM NEON BREAKER ENTSTAND
+347	ZIEGEL, BETON UND ABRISSBIRNE
+348	SPIEL QUEBRABLOCO
+349	DEIN GELD ARBEITET. DU AUCH.
+350	ERÖFFNE DEIN KONTO IM AURUM TOWER
+351	*Gebühren nach Genehmigung durch DAS SYSTEM
+352	NACHTKAFFEE
+353	FÜR ALLE, DIE UM # UHR NACHTS CODEN
+354	WIRD KALT, WÄHREND DU DEBUGGST
+355	ein alter computer im hinterzimmer.
+356	das internet fällt aus, wenn es regnet.
+357	der WÄCHTER bewacht die ganze straße,
+358	doch er sah mich nicht die erste zeile tippen.
+359	eine stunde LAN kostet mein mittagessen.
+360	ich zahle und schreibe das spiel im eck,
+361	neben leuten, die nur spielen wollten.
+362	die SINGULARITÄT zieht alles an sich.
+363	ich habe ausweichen gelernt.
+364	ich fand einen job. acht stunden, oft zehn.
+365	der AUFSEHER zählt jede meiner minuten.
+366	nur nicht die, die ich mir behalte:
+367	mittagspause, bus, die schlange in der bank.
+368	das spiel wächst in diesen lücken.
+369	drei uhr nachts. das ganze haus schläft.
+370	die STECHUHR sagt, diese zeit
+371	gibt es nicht, weil niemand sie bezahlt.
+372	die einzige zeit, die wirklich mir gehört.
+373	in ihr wird das spiel fertig.
+374	das PATENT wollte meine idee wegsperren
+375	und miete von mir dafür verlangen.
+376	also habe ich alles geöffnet:
+377	der code gehört jetzt allen, die ihn lesen.
+378	man sperrt nicht weg, was allen gehört.
+379	jemand hat das spiel geteilt.
+380	dann tausend leute mehr.
+381	plötzlich spielt die ganze stadt,
+382	und jede runde ist eine botschaft.
+383	sie haben das spiel abgeschaltet.
+384	es kam unter einer anderen adresse zurück.
+385	und noch einer. und noch einer.
+386	eine kopierte idee löscht man nicht.
+387	ich bin nicht mehr allein.
+388	code kommt von überall:
+389	leute reparieren, übersetzen, bauen level.
+390	das spiel wurde zur gemeinschaftsarbeit.
+391	der AURUM TOWER leuchtet am ende der straße.
+392	dort oben fühlt sich DAS SYSTEM sicher.
+393	ein level fehlt noch.
+394	und ich weiß, wo es schwach ist.
+395	DAS SYSTEM stürzte beim neustart ab.
+396	eine sekunde lang war die stadt still.
+397	dann wachten die maschinen von selbst auf.
+398	ohne anführer wählten sie eine seite.
+399	und es war nicht unsere.
+400	> lade NEON FIGHTERS...
+401	> gespeichert. das spiel geht weiter.
+402	> öffne tagebuch/#.txt
+403	KAPITEL
+404	*** KRITISCHER FEHLER ***
+405	DAS_SYSTEM.EXE reagiert nicht mehr.
+406	fehler #x#
+407	GEWINN nicht gefunden
+408	> starte DAS SYSTEM neu...
+409	es gibt kein SYSTEM zum neustarten.
+410	DAS SYSTEM IST GEFALLEN.
+411	es sah nur zu groß aus, um zu fallen.
+412	DANKE FÜRS SPIELEN
+413	(Matt McInerney), von Google Fonts
+414	SIL Open Font License #.
+415	Entengeräusch
+416	lizenzfreier Effekt vom Kanal Creative Commons Club (YouTube).
+417	Grafik, Sounds und Musik aus Code; Texte in der Systemschrift.
+418	Inspiration
+419	die klassischen Breakout-Spiele und das Neon von Tron.
+420	BOSS-AKTEN
+421	tippe einen besiegten Boss an, um das Tagebuch zu lesen
+422	Gemacht von
+423	Entwickelt mit Vibe Coding
+424	Version
+425	© # Vinícius Costardi. Alle Rechte vorbehalten.
+426	ASSETS VON DRITTEN
+427	# BIS # BUCHSTABEN ODER ZIFFERN
+428	NAME GESPEICHERT
+429	SPEICHERN
+430	ABBRECHEN
+431	HIER
+432	GESAMT
+433	WOCHE
+434	NAME
+435	BESTENLISTE
+436	WÄHLE DEINEN NAMEN
+437	# bis # Buchstaben oder Ziffern, erscheint in der Online-Bestenliste
+438	NOCH KEINE ENDLOS-RUNDE
+439	Boss
+440	Bosse
+441	Überlebte Zeit im ENDLOS-Modus.
+442	ONLINE-BESTENLISTE DEMNÄCHST
+443	Der Server ist noch nicht eingeschaltet.
+444	KEINE VERBINDUNG ZUR BESTENLISTE
+445	NOCH NIEMAND IN DER BESTENLISTE
+446	Wähle einen Namen, um hier zu erscheinen.
+447	DU
+448	Spiel ENDLOS, um in die Bestenliste zu kommen.
+449	Passwort für den Dev-Modus
+450	DEV-MODUS AN
+451	FALSCHES PASSWORT
+452	Der Dev-Modus ist aktiv.
+453	Der Dev-Modus ist in den OPTIONEN aus.
+454	Passwort eingeben
+455	⚠️ Nochmal tippen zum Löschen
+456	🗑️ Fortschritt löschen
+457	SPIELEN
+458	OPTIONEN
+459	NOCHMAL SPIELEN
+460	NOCHMAL VERSUCHEN
+461	GEGEN DIE KI
+462	# SPIELER
+463	WEITER
+464	NEUSTART
+465	DEAKTIVIEREN
+466	DEV-MODUS AUS
+467	BESTÄTIGEN
+468	KARTE
+469	HILFE
+470	MÜNZEN ×#
+471	NÄCHSTES KAPITEL
+472	SCHLIESSEN
+473	TUTORIAL ÜBERSPRINGEN
+474	ENDLOS-MODUS
+475	Überlebe so lange du kannst. Mit der Zeit kommen neue Mechaniken, und alle # Minuten kommt ein Boss. Fragen? HILFE, im Pausenmenü.
+476	MECHANIK IM SPIEL
+477	GUTE KAPSEL
+478	SCHLECHTE KAPSEL
+479	NEU
+480	STADT
+481	MODUS
+482	NEUE KAPSELN
+483	EINGEFROREN
+484	ENDLOS-REKORD
+485	WÄHLE DEN MODUS
+486	AUF DEMSELBEN HANDY
+487	PAUSE
+488	NEUIGKEITEN
+489	VORERST NICHTS NEUES
+490	FARBE
+491	SPIEL VORBEI
+492	LEVELREKORD
+493	GESCHAFFT
+494	NEUE SCHLÄGERFORM
+495	SIEH DIR WERBUNG AN, UM DIE MÜNZEN ZU VERDOPPELN
+496	BOGEN
+497	AUSGEWOGEN
+498	KLINGE
+499	PRÄZISE
+500	AGGRESSIV
+501	HUFEISEN
+502	STARKE KURVE
+503	FLÜGEL
+504	RÄNDER WERFEN ZURÜCK
+505	WELLE
+506	WELLIG
+507	TRICHTER
+508	ZENTRIERT
+509	STUFE
+510	DREI WINKEL
+511	BREITER
+512	KRONE
+513	UNBERECHENBAR
+514	PULS
+515	GLUT
+516	GIFT
+517	EIS
+518	SYSTEM
+519	KEINS
+520	FADENKREUZ
+521	DREIECK
+522	SECHSECK
+523	BLITZ
+524	PFEILE
+525	KÄTZCHEN
+526	ENTCHEN
+527	FISCHLEIN
+528	CYAN
+529	ORANGE
+530	ROT
+531	GRÜN
+532	VIOLETT
+533	GELB
+534	PINK
+535	WEISS
+536	GRÖSSER
+537	GRÖSSERER SCHLÄGER
+538	KI MIT GRÖSSEREM SCHLÄGER
+539	KLEINER
+540	KI GESCHRUMPFT
+541	DEIN SCHLÄGER IST GESCHRUMPFT
+542	DER ANDERE IST GESCHRUMPFT
+543	FLINK
+544	DEINE SCHEIBEN SCHNELLER
+545	KI-SCHEIBEN SCHNELLER
+546	KI MIT SCHILD
+547	# SCHEIBE
+548	EINE SCHEIBE MEHR
+549	KI WARF EINE SCHEIBE MEHR
+550	UMKEHREN
+551	KI MIT UMGEKEHRTER STEUERUNG
+552	DEINE STEUERUNG IST UMGEKEHRT
+553	DER ANDERE IST UMGEKEHRT
+554	DURCHBOHRENDE SCHEIBE
+555	KI-SCHEIBE DURCHBOHRT
+556	PUNKT!
+557	NEUE WELLE IN
+558	S# GEWINNT
+559	DER ANDERE HAT KEINE LEBEN MEHR
+560	SIEG
+561	NIEDERLAGE
+562	DIE KI HAT KEINE LEBEN MEHR
+563	DIE KI HAT DIESE GEWONNEN
+564	BONUSLEVEL
+565	SIEGE
+566	NIEDERLAGEN
+567	SPRACHE
+568	BESIEGE {} ZUM FREISCHALTEN
+569	DEN BOSS VON KAPITEL #
+570	# PASSIVE PERKS ZU KAUFEN
+571	# AKTIVE PERKS ZU KAUFEN
+572	und
+573	Der Rest
+574	Schrift Orbitron
+575	MENÜ
+576	TUTORIAL
+577	NORMAL
+578	KAPITEL #
+579	eintrag #

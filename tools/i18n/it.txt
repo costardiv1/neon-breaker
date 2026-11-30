@@ -1,0 +1,579 @@
+1	SENTINELLA
+2	SINGOLARITÀ
+3	IL SUPERVISORE
+4	ACQUISITO
+5	IL MARCATEMPO
+6	ALLARME
+7	TIMBRATO
+8	IL BREVETTO
+9	© REGISTRATO
+10	PORTALE PRIVATO
+11	DENUNCIATO
+12	TUTTI I DIRITTI RISERVATI
+13	L'ALGORITMO
+14	IL CENSORE
+15	BLACKOUT
+16	IL BLINDATO
+17	IL CONSIGLIO
+18	COMPRA!
+19	IL MERCATO SI AUTOREGOLA
+20	PROFITTO RECORD
+21	LA VOLATILITÀ È OPPORTUNITÀ
+22	RISCHIO ZERO
+23	INVESTI SU TE STESSO
+24	SALE SOLTANTO!
+25	FIDATI DEL MERCATO
+26	VENDETE TUTTO!
+27	È SOLO UNA CORREZIONE
+28	NIENTE PANICO
+29	SALVATAGGIO ORA!
+30	L'AZIONISTA
+31	INGHIOTTITO
+32	VENDUTO!
+33	ZITTITO!
+34	PANICO IN BORSA
+35	L'AZIONISTA #%
+36	PROFITTO NON TROVATO
+37	NON È COLPA MIA!
+38	TIENI
+39	RILASCIA
+40	PUNTA
+41	CENTRO
+42	AIUTA
+43	OSTACOLA
+44	INDISTRUTTIBILE
+45	SCARICO AGGIORNAMENTO
+46	AGGIORNATO
+47	ATTRAVERSA
+48	# VITA
+49	CENSURATO
+50	CADONO LE BANDE
+51	BLINDATO
+52	ATTIVO
+53	DISATTIVO
+54	VELOCITÀ
+55	IN PRESA
+56	PIÙ LARGA
+57	PRONTO
+58	CARICAMENTO
+59	INIZIO DEL LIVELLO
+60	DANNO ×#
+61	TOCCA #×
+62	SEMPRE ATTIVO
+63	MAX
+64	LIVELLO
+65	> le macchine hanno preso il cielo.
+66	> il breaker è diventato nave.
+67	> abbatti l'ALVEARE.
+68	ONDATA #
+69	ONDATA FINALE
+70	ALLERTA
+71	NAVE MADRE IN ARRIVO
+72	LASER #
+73	FUOCO RAPIDO
+74	SCUDO #
+75	ONDA CARICA
+76	L'ALVEARE
+77	NAVE MADRE
+78	FURIA
+79	LIVELLO #
+80	TOCCA
+81	TRASCINA PER MUOVERE
+82	IL TIRO È AUTOMATICO
+83	PRENDI LE CAPSULE ?
+84	IL PULSANTE LANCIA L'ONDA D'URTO
+85	NAVE MADRE ABBATTUTA
+86	IN ARRIVO
+87	FINE DELLA DEMO
+88	LA TUA NAVE È CADUTA
+89	PUNTI
+90	NUOVO RECORD!
+91	RECORD
+92	BARRA +
+93	Barra più grande.
+94	Ogni disco diventa tre.
+95	La barra spara laser.
+96	Una vita in più.
+97	MISSILE
+98	Un missile cerca il bersaglio ed esplode.
+99	PERFORA
+100	Il disco attraversa i blocchi per un po'.
+101	MEGA DISCO
+102	Disco più grande, danno doppio.
+103	BOMBA
+104	Il prossimo blocco colpito esplode.
+105	BARRA -
+106	Barra più piccola.
+107	VELOCE
+108	Disco più veloce per # s.
+109	MINI DISCO
+110	Disco più piccolo e più debole.
+111	Il campo si spegne per # s.
+112	INVERTITO
+113	Comandi invertiti per # s.
+114	SCUDO
+115	Una barriera sotto la barra respinge il disco.
+116	ONDA D'URTO
+117	Un'onda colpisce i blocchi più vicini e allontana il disco.
+118	RALLENTATORE
+119	Il disco va a metà velocità.
+120	CALAMITA
+121	Tiene il disco sulla barra. Rilascia per lanciare.
+122	MEGA LASER
+123	Un raggio distrugge tutto in linea retta. La barra si blocca.
+124	raggio sottile
+125	raggio medio
+126	raggio largo
+127	FULMINE
+128	Un fulmine salta di blocco in blocco. Colpisce il boss.
+129	BARRA LARGA
+130	La barra diventa più larga.
+131	GRANA
+132	Cadono più monete dai blocchi.
+133	il doppio
+134	RICARICA
+135	Il perk attivo si carica più in fretta.
+136	FORTUNA
+137	Cadono meno capsule negative.
+138	VITA EXTRA
+139	Guadagni # vita all'inizio di ogni livello.
+140	fino a # vite
+141	DISCO PESANTE
+142	I primi colpi dopo il lancio fanno danno doppio.
+143	NUCLEO
+144	ANELLO
+145	STELLA
+146	ELICA
+147	ATOMO
+148	STANDARD
+149	SCINTILLE
+150	TAVOLOZZA
+151	DOPPIA ELICA
+152	BOSS
+153	BONUS
+154	INFINITO
+155	SOPRAVVIVI PIÙ CHE PUOI
+156	NUOVA ONDATA
+157	PROSSIMO AGGIORNAMENTO TRA
+158	NUOVA MECCANICA
+159	# MONETA
+160	MONETE
+161	MONETA
+162	PRESSIONE
+163	FUGA!
+164	COLPITO
+165	COMBO PERSA
+166	BOMBA!
+167	BARRA
+168	MODALITÀ FURIA
+169	SCONFITTO
+170	PERK PRONTO
+171	TOCCA #X
+172	RILASCIA PER LANCIARE
+173	LANCIO TRA
+174	FINE DEL BONUS
+175	NESSUNA MONETA
+176	PULITO
+177	BOSS TRA
+178	COMBO x#
+179	SCIVOLA
+180	Le file scivolano da un lato all'altro.
+181	GRAVITÀ
+182	I nuclei attirano e curvano il disco.
+183	MURAGLIA
+184	I blocchi rigati non si rompono.
+185	PORTALI
+186	Entri da un portale, esci dall'altro.
+187	REAZIONE
+188	I blocchi con la X fanno esplodere i vicini.
+189	FASE
+190	Il disco attraversa i blocchi tratteggiati.
+191	I blocchi scendono. Non farli toccare la linea.
+192	CONTAGIO
+193	Il virus crea blocchi intorno a sé. Distruggilo per primo.
+194	PERDITA
+195	Le bande respingono il disco. Colpisci la goccia per abbatterle.
+196	CORAZZA
+197	La piastra protegge da sotto. Colpisci da sopra o di lato.
+198	AGGIORNAMENTO
+199	Ogni # s IL SISTEMA cambia la meccanica del livello. La barra in alto mostra la prossima.
+200	PERIFERIA
+201	Colpisci il nucleo quando l'iride si apre.
+202	CORTILE
+203	STRADA STERRATA
+204	TERRAZZO
+205	CAPOLINEA
+206	Colpisci il nucleo dall'apertura dell'anello.
+207	ORA SINGOLA
+208	PING ALTO
+209	ULTIMA PARTITA
+210	NOTTATA
+211	STRAORDINARI
+212	Colpisci l'occhio quando si apre.
+213	ORARIO DI LAVORO
+214	OBIETTIVO TRIMESTRALE
+215	TAGLI AI COSTI
+216	BANCA DELLE ORE
+217	NOTTE FONDA
+218	Passa tra le lancette e colpisci il centro.
+219	INSONNIA
+220	SCHERMO ACCESO
+221	LE TRE DI NOTTE
+222	CAFFÈ FREDDO
+223	CODICE SORGENTE
+224	Colpisci la serratura quando si apre.
+225	Passa tra i satelliti e colpisci il nucleo.
+226	PRIMO SHARE
+227	CATENA
+228	MILLE COPIE
+229	CENSURA
+230	Colpisci la lente quando la banda si apre.
+231	FUORI ONDA
+232	BANDA NERA
+233	SEGNALAZIONE
+234	SPECCHIO
+235	RESISTENZA
+236	Lo scudo segue il disco. Colpisci dal lato aperto.
+237	LAVORO DI SQUADRA
+238	RADIO PIRATA
+239	GARAGE
+240	PUNTO D'INCONTRO
+241	Tre sedie, un padrone. Colpisci quella con la corona.
+242	ATRIO
+243	ASCENSORE
+244	PIANO #
+245	ATTICO
+246	IL SISTEMA
+247	Il padrone di tutto, dietro la scrivania. Quando si sporge per parlare, colpisci la bocca; le promesse e i pugni sul tavolo diventano candele del grafico che cadono come blocchi.
+248	Pioggia di monete! Uno scudo trattiene il disco e un missile parte dalla barra ogni # s. Rompi blocchi senza far toccare lo scudo al disco per alzare la combo, e prendi le monete con la barra. Dura # s.
+249	Pioggia di monete! Uno scudo trattiene il disco e ogni blocco rotto libera un altro disco (fino a #). Rompi blocchi senza far toccare lo scudo al disco per alzare la combo, e prendi le monete con la barra. Dura # s.
+250	BARRICATA
+251	Pioggia di monete! Uno scudo trattiene il disco, che ha PERFORA per tutto il livello e attraversa i blocchi. Rompi blocchi senza far toccare lo scudo al disco per alzare la combo, e prendi le monete con la barra. Dura # s.
+252	BASSA
+253	MEDIA
+254	ALTA
+255	BASSO
+256	MEDIO
+257	ALTO
+258	BENVENUTO
+259	Rompi i blocchi. Non far cadere il disco.
+260	MUOVI
+261	Trascina il dito per muovere.
+262	LANCIA
+263	Solleva il dito per lanciare.
+264	BLOCCHI
+265	I più chiari reggono più colpi.
+266	ANGOLO
+267	Le punte inclinano il disco.
+268	CAPSULE
+269	Quelle tonde aiutano. Quelle che lampeggiano ostacolano.
+270	CAPITOLI
+271	Ogni capitolo ha una meccanica nuova e un boss.
+272	NUOVO RECORD DEL LIVELLO
+273	ATTIVA
+274	DISATTIVA
+275	SENSIBILITÀ
+276	QUALITÀ
+277	PERSONAL.
+278	MODALITÀ DEV
+279	PROGRESSI AZZERATI
+280	EFFETTI
+281	ATTIVI
+282	DISATTIVI
+283	MUSICA
+284	VIBRAZIONE
+285	VEDI
+286	CREDITI
+287	APRI
+288	AZZERA PROGRESSI
+289	CONFERMI?
+290	AZZERA
+291	VINCI IL LIVELLO ## PER SBLOCCARE
+292	CHIP INSUFFICIENTI
+293	POTENZIATO
+294	COMPRATO
+295	ATTIVI
+296	PASSIVI
+297	POTENZIA
+298	COMPRA
+299	EQUIPAGGIATO
+300	EQUIPAGGIA
+301	PERK PASSIVO
+302	PERK ATTIVO
+303	Equipaggia # passivo
+304	funziona sempre.
+305	Equipaggia # attivo
+306	si carica rompendo blocchi.
+307	NUOVA FORMA SBLOCCATA
+308	POTENZIA
+309	COMPRA
+310	PERK PASSIVI
+311	PERK ATTIVI
+312	DA COMPRARE
+313	DA
+314	PUOI COMPRARE
+315	INDIETRO
+316	I chip comprano perk nel menu BREAKERS.
+317	# per blocco, # per livello, # per boss.
+318	Si carica rompendo blocchi. Tocca #× per usarlo.
+319	Funziona sempre, senza attivarlo.
+320	# livelli per perk. Il ! avvisa quando puoi comprare.
+321	PERK SBLOCCATI
+322	Hai già chip da spendere. Vuoi personalizzare la tua barra adesso?
+323	BOSS SCONFITTO
+324	DOPO
+325	PERSONALIZZA
+326	CAPITO
+327	SALTA
+328	FORMA
+329	COLORI
+330	EMBLEMA
+331	DISCO
+332	SCIA
+333	SCONFIGGI
+334	IL BOSS DEL CAPITOLO
+335	MONETE INSUFFICIENTI
+336	TRATTEGGIATA
+337	DETTAGLI
+338	DEVIAZIONE
+339	BLOCCATO
+340	PER SBLOCCARE
+341	Ogni tanto cadono monete dai blocchi. Prendile con la barra.
+342	# CUORI
+343	RADDOPPIATE!
+344	PUBBLICITÀ DI PROVA
+345	PREMIO TRA
+346	IL GIOCO DA CUI È NATO NEON BREAKER
+347	MATTONE, CEMENTO E PALLA DA DEMOLIZIONE
+348	GIOCA A QUEBRABLOCO
+349	I TUOI SOLDI LAVORANO. ANCHE TU.
+350	APRI IL TUO CONTO ALLA TORRE AURUM
+351	*commissioni soggette ad approvazione de IL SISTEMA
+352	CAFFÈ DI NOTTE
+353	PER CHI PROGRAMMA ALLE # DI NOTTE
+354	SI RAFFREDDA MENTRE FAI DEBUG
+355	un vecchio computer nella stanza in fondo.
+356	internet salta ogni volta che piove.
+357	la SENTINELLA sorveglia tutta la strada,
+358	ma non mi ha visto scrivere la prima riga.
+359	un'ora di sala LAN costa il mio pranzo.
+360	pago, e scrivo il gioco in un angolo,
+361	accanto a chi voleva solo giocare.
+362	la SINGOLARITÀ attira tutto a sé.
+363	io ho imparato a schivare.
+364	ho un lavoro. otto ore che diventano dieci.
+365	il SUPERVISORE conta ogni mio minuto.
+366	tranne quelli che metto da parte:
+367	il pranzo, l'autobus, la fila in banca.
+368	il gioco cresce in quelle pause.
+369	le tre di notte. tutta la casa dorme.
+370	il MARCATEMPO dice che questo tempo
+371	non esiste, perché nessuno lo paga.
+372	è l'unico tempo davvero mio.
+373	è lì che il gioco si completa.
+374	il BREVETTO voleva chiudere la mia idea
+375	e farmi pagare l'affitto.
+376	allora ho aperto tutto:
+377	il codice ora è di chiunque voglia leggerlo.
+378	non si chiude ciò che è già di tutti.
+379	qualcuno ha condiviso il gioco.
+380	poi altre mille persone.
+381	all'improvviso tutta la città gioca,
+382	e ogni partita è un messaggio.
+383	hanno tolto il gioco dalla rete.
+384	è tornato a un altro indirizzo.
+385	e a un altro. e a un altro.
+386	non si cancella un'idea copiata.
+387	non sono più solo.
+388	arriva codice da ogni parte:
+389	gente che aggiusta, traduce, crea livelli.
+390	il gioco è diventato un lavoro di tutti.
+391	la TORRE AURUM brilla in fondo alla strada.
+392	lassù, IL SISTEMA si crede al sicuro.
+393	manca un livello.
+394	e io so dov'è debole.
+395	IL SISTEMA è caduto cercando di riavviarsi.
+396	per un secondo, la città è rimasta muta.
+397	poi le macchine si sono svegliate da sole.
+398	senza nessuno al comando, hanno scelto.
+399	e non noi.
+400	> caricamento NEON FIGHTERS...
+401	> salvato. il gioco continua.
+402	> apro diario/#.txt
+403	CAPITOLO
+404	*** ERRORE CRITICO ***
+405	IL_SISTEMA.EXE non risponde.
+406	errore #x#
+407	PROFITTO non trovato
+408	> riavvio IL SISTEMA...
+409	non c'è nessun SISTEMA da riavviare.
+410	IL SISTEMA È CADUTO.
+411	sembrava solo troppo grande per cadere.
+412	GRAZIE PER AVER GIOCATO
+413	(Matt McInerney), da Google Fonts
+414	SIL Open Font License #.
+415	Verso dell'anatra
+416	effetto libero da diritti, dal canale Creative Commons Club (YouTube).
+417	grafica, suoni e musica fatti con il codice; testi nel font di sistema.
+418	Ispirazione
+419	i classici spacca-mattoni e il neon di Tron.
+420	ARCHIVI DEI BOSS
+421	tocca un boss sconfitto per rileggere il diario
+422	Fatto da
+423	Sviluppato in vibe code
+424	versione
+425	© # Vinícius Costardi. Tutti i diritti riservati.
+426	RISORSE DI TERZI
+427	DA # A # LETTERE O NUMERI
+428	NICKNAME SALVATO
+429	SALVA
+430	ANNULLA
+431	QUI
+432	GENERALE
+433	SETTIMANA
+434	NICKNAME
+435	CLASSIFICA
+436	SCEGLI IL TUO NICKNAME
+437	da # a # lettere o numeri, appare nella classifica online
+438	ANCORA NESSUNA PARTITA IN INFINITO
+439	boss
+440	boss
+441	Tempo sopravvissuto in modalità INFINITO.
+442	CLASSIFICA ONLINE IN ARRIVO
+443	Il server non è ancora acceso.
+444	NESSUNA CONNESSIONE ALLA CLASSIFICA
+445	ANCORA NESSUNO IN CLASSIFICA
+446	Scegli un nickname per comparire qui.
+447	TU
+448	Gioca a INFINITO per entrare in classifica.
+449	Password della modalità dev
+450	MODALITÀ DEV ATTIVA
+451	PASSWORD ERRATA
+452	La modalità dev è attiva.
+453	La modalità dev è disattivata nelle OPZIONI.
+454	Inserisci la password
+455	⚠️ Tocca di nuovo per azzerare
+456	🗑️ Azzera progressi
+457	GIOCA
+458	OPZIONI
+459	GIOCA ANCORA
+460	RIPROVA
+461	CONTRO L'IA
+462	# GIOCATORI
+463	CONTINUA
+464	RICOMINCIA
+465	DISATTIVA
+466	MODALITÀ DEV DISATTIVATA
+467	CONFERMA
+468	MAPPA
+469	GUIDA
+470	MONETE ×#
+471	PROSSIMO CAPITOLO
+472	CHIUDI
+473	SALTA TUTORIAL
+474	MODALITÀ INFINITO
+475	Sopravvivi più che puoi. Nuove meccaniche arrivano col tempo e un boss arriva ogni # minuti. Dubbi? GUIDA, nella pausa.
+476	MECCANICA IN GIOCO
+477	CAPSULA BUONA
+478	CAPSULA CATTIVA
+479	NUOVO
+480	CITTÀ
+481	MODALITÀ
+482	CAPSULE NUOVE
+483	CONGELATO
+484	RECORD IN INFINITO
+485	SCEGLI LA MODALITÀ
+486	SULLO STESSO TELEFONO
+487	PAUSA
+488	NOVITÀ
+489	NIENTE DI NUOVO PER ORA
+490	COLORE
+491	FINE PARTITA
+492	RECORD DEL LIVELLO
+493	COMPLETATO
+494	NUOVA FORMA DELLA BARRA
+495	GUARDA UNA PUBBLICITÀ PER RADDOPPIARE LE MONETE
+496	ARCO
+497	EQUILIBRATO
+498	LAMA
+499	PRECISO
+500	AGGRESSIVO
+501	FERRO DI CAVALLO
+502	CURVA FORTE
+503	ALA
+504	PUNTE RESPINGONO
+505	ONDA
+506	ONDULATO
+507	IMBUTO
+508	CENTRA
+509	GRADINO
+510	TRE ANGOLI
+511	PIÙ LARGO
+512	CORONA
+513	IMPREVEDIBILE
+514	IMPULSO
+515	BRACE
+516	VELENO
+517	GHIACCIO
+518	SISTEMA
+519	NESSUNO
+520	MIRINO
+521	TRIANGOLO
+522	ESAGONO
+523	FULMINE
+524	FRECCE
+525	GATTINO
+526	PAPERELLA
+527	PESCIOLINO
+528	CIANO
+529	ARANCIONE
+530	ROSSO
+531	VERDE
+532	VIOLA
+533	GIALLO
+534	ROSA
+535	BIANCO
+536	PIÙ GRANDE
+537	BARRA PIÙ GRANDE
+538	IA CON BARRA PIÙ GRANDE
+539	PIÙ PICCOLA
+540	L'IA SI È RIMPICCIOLITA
+541	LA TUA BARRA SI È RIMPICCIOLITA
+542	L'ALTRO SI È RIMPICCIOLITO
+543	RAPIDO
+544	I TUOI DISCHI PIÙ VELOCI
+545	DISCHI DELL'IA PIÙ VELOCI
+546	IA CON SCUDO
+547	# DISCO
+548	UN DISCO IN PIÙ
+549	L'IA HA LANCIATO UN ALTRO DISCO
+550	INVERTE
+551	IA CON COMANDI INVERTITI
+552	I TUOI COMANDI SONO INVERTITI
+553	L'ALTRO È INVERTITO
+554	DISCO PERFORANTE
+555	DISCO DELL'IA PERFORANTE
+556	PUNTO!
+557	NUOVA ONDATA TRA
+558	G# VINCE
+559	L'ALTRO HA FINITO LE VITE
+560	VITTORIA
+561	SCONFITTA
+562	L'IA HA FINITO LE VITE
+563	L'IA HA VINTO QUESTA
+564	LIVELLO BONUS
+565	VITTORIE
+566	SCONFITTE
+567	LINGUA
+568	SCONFIGGI {} PER SBLOCCARE
+569	IL BOSS DEL CAPITOLO #
+570	# PERK PASSIVI DA COMPRARE
+571	# PERK ATTIVI DA COMPRARE
+572	e
+573	Il resto
+574	Font Orbitron
+575	MENU
+576	TUTORIAL
+577	NORMALE
+578	CAPITOLO #
+579	voce #

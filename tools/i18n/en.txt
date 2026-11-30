@@ -1,0 +1,579 @@
+1	SENTINEL
+2	SINGULARITY
+3	THE SUPERVISOR
+4	ACQUIRED
+5	THE TIME CLOCK
+6	ALARM
+7	CLOCKED IN
+8	THE PATENT
+9	© REGISTERED
+10	PRIVATE PORTAL
+11	SUED
+12	ALL RIGHTS RESERVED
+13	THE ALGORITHM
+14	THE CENSOR
+15	BLACKOUT
+16	THE ARMORED
+17	THE BOARD
+18	BUY!
+19	THE MARKET REGULATES ITSELF
+20	RECORD PROFIT
+21	VOLATILITY IS OPPORTUNITY
+22	ZERO RISK
+23	INVEST IN YOURSELF
+24	ONLY GOES UP!
+25	TRUST THE MARKET
+26	SELL EVERYTHING!
+27	IT'S JUST A CORRECTION
+28	DON'T PANIC
+29	BAILOUT NOW!
+30	THE SHAREHOLDER
+31	SWALLOWED
+32	SOLD!
+33	SILENCED!
+34	MARKET PANIC
+35	THE SHAREHOLDER #%
+36	PROFIT NOT FOUND
+37	IT WASN'T MY FAULT!
+38	HOLD
+39	RELEASE
+40	EDGE
+41	MIDDLE
+42	HELPS
+43	HURTS
+44	UNBREAKABLE
+45	DOWNLOADING UPDATE
+46	UPDATED
+47	PASSES THROUGH
+48	# LIFE
+49	CENSORED
+50	BARS FALL
+51	ARMORED
+52	ON
+53	OFF
+54	SPEED
+55	HOLDING
+56	WIDER
+57	READY
+58	LOADING
+59	START OF THE STAGE
+60	DAMAGE ×#
+61	TAP #×
+62	ALWAYS ON
+63	MAX
+64	LEVEL
+65	> the machines took the sky.
+66	> the breaker became a ship.
+67	> take down the HIVE.
+68	WAVE #
+69	FINAL WAVE
+70	ALERT
+71	MOTHERSHIP INCOMING
+72	LASER #
+73	RAPID FIRE
+74	SHIELD #
+75	CHARGED WAVE
+76	THE HIVE
+77	MOTHERSHIP
+78	FURY
+79	STAGE #
+80	TAP
+81	DRAG TO MOVE
+82	FIRING IS AUTOMATIC
+83	GRAB THE ? CAPSULES
+84	THE BUTTON RELEASES THE SHOCKWAVE
+85	MOTHERSHIP DOWN
+86	COMING SOON
+87	END OF THE DEMO
+88	YOUR SHIP WENT DOWN
+89	POINTS
+90	NEW RECORD!
+91	RECORD
+92	PADDLE +
+93	Bigger paddle.
+94	Each disc becomes three.
+95	The paddle fires lasers.
+96	One extra life.
+97	MISSILE
+98	A missile seeks a target and explodes.
+99	PIERCE
+100	The disc goes through bricks for a while.
+101	MEGA DISC
+102	Bigger disc, double damage.
+103	BOMB
+104	The next brick you hit explodes.
+105	PADDLE -
+106	Smaller paddle.
+107	FAST
+108	Faster disc for # s.
+109	MINI DISC
+110	Smaller, weaker disc.
+111	The field goes dark for # s.
+112	INVERTED
+113	Mirrored controls for # s.
+114	SHIELD
+115	A barrier under the paddle bounces the disc back.
+116	SHOCKWAVE
+117	A wave hits the nearest bricks and pushes the disc away.
+118	SLOW MOTION
+119	The disc moves at half speed.
+120	MAGNET
+121	Holds the disc on the paddle. Release to launch.
+122	MEGA LASER
+123	A beam destroys everything in a straight line. The paddle locks.
+124	thin beam
+125	medium beam
+126	wide beam
+127	LIGHTNING
+128	A bolt jumps from brick to brick. It hits the boss.
+129	WIDE PADDLE
+130	The paddle gets wider.
+131	CASH
+132	More coins drop from bricks.
+133	double
+134	RECHARGE
+135	The active perk charges faster.
+136	LUCK
+137	Fewer bad capsules drop.
+138	EXTRA LIFE
+139	Gain # life at the start of each stage.
+140	up to # lives
+141	HEAVY DISC
+142	The first hits after a launch deal double damage.
+143	CORE
+144	RING
+145	STAR
+146	HELIX
+147	ATOM
+148	DEFAULT
+149	SPARKS
+150	PALETTE
+151	DOUBLE HELIX
+152	BOSS
+153	BONUS
+154	ENDLESS
+155	SURVIVE AS LONG AS YOU CAN
+156	NEW WAVE
+157	NEXT UPDATE IN
+158	NEW MECHANIC
+159	# COIN
+160	COINS
+161	COIN
+162	PRESSURE
+163	LEAKED!
+164	HIT
+165	COMBO LOST
+166	BOMB!
+167	PADDLE
+168	FURY MODE
+169	DEFEATED
+170	PERK READY
+171	TAP #X
+172	RELEASE TO LAUNCH
+173	LAUNCHING IN
+174	BONUS OVER
+175	NO COINS
+176	CLEARED
+177	BOSS IN
+178	COMBO x#
+179	SLIDE
+180	Rows slide from side to side.
+181	GRAVITY
+182	Cores pull and bend the disc.
+183	WALL
+184	Striped bricks don't break.
+185	PORTALS
+186	In through one portal, out the other.
+187	CHAIN REACTION
+188	Bricks with an X blow up their neighbors.
+189	PHASE
+190	The disc passes through dashed bricks.
+191	Bricks move down. Don't let them touch the line.
+192	CONTAGION
+193	The virus grows bricks around it. Break it first.
+194	LEAK
+195	Bars bounce the disc. Hit the drop to bring them down.
+196	ARMOR
+197	The plate protects from below. Hit it from above or the side.
+198	UPDATE
+199	Every # s THE SYSTEM swaps the stage's mechanic. The bar at the top shows what's next.
+200	SUBURB
+201	Hit the core when the iris opens.
+202	BACKYARD
+203	DIRT ROAD
+204	ROOFTOP
+205	LAST STOP
+206	Hit the core through the gap in the ring.
+207	HOURLY RATE
+208	HIGH PING
+209	LAST MATCH
+210	ALL-NIGHTER
+211	OVERTIME
+212	Hit the eye when it opens.
+213	WORKDAY
+214	QUARTERLY TARGET
+215	BUDGET CUTS
+216	HOUR BANK
+217	SMALL HOURS
+218	Pass between the hands and hit the center.
+219	INSOMNIA
+220	SCREEN ON
+221	THREE A.M.
+222	COLD COFFEE
+223	SOURCE CODE
+224	Hit the lock when it opens.
+225	Pass between the satellites and hit the core.
+226	FIRST SHARE
+227	CHAIN LETTER
+228	A THOUSAND COPIES
+229	CENSORSHIP
+230	Hit the lens when the bar opens.
+231	OFFLINE
+232	BLACK BAR
+233	REPORTED
+234	MIRROR
+235	RESISTANCE
+236	The shield follows the disc. Hit the open side.
+237	TEAM EFFORT
+238	PIRATE RADIO
+239	GARAGE
+240	MEETING POINT
+241	Three chairs, one owner. Hit the one with the crown.
+242	LOBBY
+243	ELEVATOR
+244	FLOOR #
+245	PENTHOUSE
+246	THE SYSTEM
+247	The owner of everything, behind the desk. When he leans in to speak, hit his mouth; the promises and the fists on the desk turn into chart candles that fall like bricks.
+248	Coin rain! A shield holds the disc and a missile leaves the paddle every # s. Break bricks without letting the disc touch the shield to build the combo, and catch the coins with the paddle. It lasts # s.
+249	Coin rain! A shield holds the disc and every broken brick releases another disc (up to #). Break bricks without letting the disc touch the shield to build the combo, and catch the coins with the paddle. It lasts # s.
+250	BARRICADE
+251	Coin rain! A shield holds the disc, which has PIERCE for the whole stage and goes through bricks. Break bricks without letting the disc touch the shield to build the combo, and catch the coins with the paddle. It lasts # s.
+252	LOW
+253	MEDIUM
+254	HIGH
+255	LOW
+256	MEDIUM
+257	HIGH
+258	WELCOME
+259	Break the bricks. Don't let the disc fall.
+260	MOVE
+261	Drag your finger to move.
+262	LAUNCH
+263	Lift your finger to launch.
+264	BRICKS
+265	The lighter ones take more hits.
+266	ANGLE
+267	The edges tilt the disc.
+268	CAPSULES
+269	Round ones help. Blinking ones hurt.
+270	CHAPTERS
+271	Each chapter has a new mechanic and a boss.
+272	NEW STAGE RECORD
+273	ON
+274	OFF
+275	SENSITIVITY
+276	QUALITY
+277	CUSTOM
+278	DEV MODE
+279	PROGRESS RESET
+280	SOUND FX
+281	ON
+282	OFF
+283	MUSIC
+284	VIBRATION
+285	VIEW
+286	CREDITS
+287	OPEN
+288	RESET PROGRESS
+289	CONFIRM?
+290	RESET
+291	BEAT STAGE ## TO UNLOCK
+292	NOT ENOUGH CHIPS
+293	UPGRADED
+294	BOUGHT
+295	ACTIVE
+296	PASSIVE
+297	UPGRADE
+298	BUY
+299	EQUIPPED
+300	EQUIP
+301	PASSIVE PERK
+302	ACTIVE PERK
+303	Equip # passive
+304	it works all the time.
+305	Equip # active
+306	it charges as you break bricks.
+307	NEW SHAPE UNLOCKED
+308	UPGRADE
+309	BUY
+310	PASSIVE PERKS
+311	ACTIVE PERKS
+312	TO BUY
+313	FROM
+314	YOU CAN BUY
+315	BACK
+316	Chips buy perks in the BREAKERS menu.
+317	# per brick, # per stage, # per boss.
+318	Charges as you break bricks. Tap #× to use it.
+319	Always on, no trigger needed.
+320	# levels per perk. The ! shows when you can buy.
+321	PERKS UNLOCKED
+322	You already have chips to spend. Want to customize your paddle now?
+323	BOSS DEFEATED
+324	LATER
+325	CUSTOMIZE
+326	GOT IT
+327	SKIP
+328	SHAPE
+329	COLORS
+330	EMBLEM
+331	DISC
+332	TRAIL
+333	DEFEAT
+334	THE CHAPTER BOSS
+335	NOT ENOUGH COINS
+336	DASHED
+337	DETAILS
+338	DEFLECTION
+339	LOCKED
+340	TO UNLOCK
+341	Coins drop from bricks now and then. Catch them with the paddle.
+342	# HEARTS
+343	DOUBLED!
+344	TEST AD
+345	REWARD IN
+346	THE GAME THAT GAVE BIRTH TO NEON BREAKER
+347	BRICK, CONCRETE AND A WRECKING BALL
+348	PLAY QUEBRABLOCO
+349	YOUR MONEY WORKS. SO DO YOU.
+350	OPEN YOUR ACCOUNT AT AURUM TOWER
+351	*fees subject to approval by THE SYSTEM
+352	LATE-NIGHT COFFEE
+353	FOR THOSE WHO CODE AT # A.M.
+354	GOES COLD WHILE YOU DEBUG
+355	an old computer in the back room.
+356	the internet drops every time it rains.
+357	the SENTINEL watches the whole street,
+358	but it didn't see me write the first line.
+359	an hour at the LAN costs my lunch.
+360	i pay, and write the game in a corner,
+361	next to people who just wanted to play.
+362	the SINGULARITY pulls everything in.
+363	i learned to dodge.
+364	i got a job. eight hours that turn into ten.
+365	the SUPERVISOR counts every minute of mine.
+366	except the ones i keep:
+367	lunch, the bus, the line at the bank.
+368	the game grows in those gaps.
+369	three a.m. the whole house is asleep.
+370	the TIME CLOCK says this time
+371	doesn't exist, because nobody pays for it.
+372	it's the only time that's truly mine.
+373	that's when the game gets done.
+374	the PATENT wanted to lock up my idea
+375	and charge me rent for it.
+376	so i opened everything:
+377	the code now belongs to anyone who reads it.
+378	you can't lock what already belongs to all.
+379	someone shared the game.
+380	then a thousand more people.
+381	suddenly the whole city is playing,
+382	and every match is a message.
+383	they took the game offline.
+384	it came back at another address.
+385	and another. and another.
+386	you can't erase a copied idea.
+387	it's not just me anymore.
+388	code comes in from everywhere:
+389	people who fix, translate, design stages.
+390	the game became a team effort.
+391	AURUM TOWER shines at the end of the street.
+392	up top, THE SYSTEM thinks it's safe.
+393	one stage left.
+394	and i know where it's weak.
+395	THE SYSTEM crashed trying to restart.
+396	for a second, the city went silent.
+397	then the machines woke up on their own.
+398	with no one in charge, they picked a side.
+399	and it wasn't ours.
+400	> loading NEON FIGHTERS...
+401	> saved. the game goes on.
+402	> opening diary/#.txt
+403	CHAPTER
+404	*** CRITICAL FAILURE ***
+405	THE_SYSTEM.EXE stopped responding.
+406	error #x#
+407	PROFIT not found
+408	> restarting THE SYSTEM...
+409	there is no SYSTEM to restart.
+410	THE SYSTEM HAS FALLEN.
+411	it only looked too big to fall.
+412	THANKS FOR PLAYING
+413	(Matt McInerney), from Google Fonts
+414	SIL Open Font License #.
+415	Duck sound
+416	royalty-free effect, from the Creative Commons Club channel (YouTube).
+417	graphics, sounds and music made with code; text in the system font.
+418	Inspiration
+419	the classic brick breakers and the neon of Tron.
+420	BOSS FILES
+421	tap a defeated boss to reread the diary
+422	Made by
+423	Built with vibe coding
+424	version
+425	© # Vinícius Costardi. All rights reserved.
+426	THIRD-PARTY ASSETS
+427	# TO # LETTERS OR NUMBERS
+428	NICKNAME SAVED
+429	SAVE
+430	CANCEL
+431	HERE
+432	ALL-TIME
+433	WEEK
+434	NICKNAME
+435	LEADERBOARD
+436	CHOOSE YOUR NICKNAME
+437	# to # letters or numbers, shown on the online leaderboard
+438	NO ENDLESS RUNS YET
+439	boss
+440	bosses
+441	Time survived in ENDLESS mode.
+442	ONLINE LEADERBOARD COMING SOON
+443	The server hasn't been turned on yet.
+444	NO CONNECTION TO THE LEADERBOARD
+445	NOBODY ON THE LEADERBOARD YET
+446	Choose a nickname to show up here.
+447	YOU
+448	Play ENDLESS to get on the leaderboard.
+449	Dev mode password
+450	DEV MODE ON
+451	WRONG PASSWORD
+452	Dev mode is on.
+453	Dev mode is turned off in OPTIONS.
+454	Enter the password
+455	⚠️ Tap again to reset
+456	🗑️ Reset progress
+457	PLAY
+458	OPTIONS
+459	PLAY AGAIN
+460	TRY AGAIN
+461	VS AI
+462	# PLAYERS
+463	CONTINUE
+464	RESTART
+465	DISABLE
+466	DEV MODE OFF
+467	CONFIRM
+468	MAP
+469	GUIDE
+470	COINS ×#
+471	NEXT CHAPTER
+472	CLOSE
+473	SKIP TUTORIAL
+474	ENDLESS MODE
+475	Survive as long as you can. New mechanics come in over time and a boss arrives every # minutes. Questions? GUIDE, in the pause menu.
+476	MECHANIC IN PLAY
+477	GOOD CAPSULE
+478	BAD CAPSULE
+479	NEW
+480	CITY
+481	MODE
+482	NEW CAPSULES
+483	FROZEN
+484	ENDLESS RECORD
+485	CHOOSE THE MODE
+486	ON THE SAME PHONE
+487	PAUSE
+488	WHAT'S NEW
+489	NOTHING NEW FOR NOW
+490	COLOR
+491	GAME OVER
+492	STAGE RECORD
+493	COMPLETE
+494	NEW PADDLE SHAPE
+495	WATCH AN AD TO DOUBLE THE COINS
+496	ARC
+497	BALANCED
+498	BLADE
+499	PRECISE
+500	AGGRESSIVE
+501	HORSESHOE
+502	STRONG CURVE
+503	WING
+504	EDGES RETURN
+505	WAVE
+506	WAVY
+507	FUNNEL
+508	CENTERS
+509	STEP
+510	THREE ANGLES
+511	WIDER
+512	CROWN
+513	UNPREDICTABLE
+514	PULSE
+515	EMBER
+516	VENOM
+517	ICE
+518	SYSTEM
+519	NONE
+520	CROSSHAIR
+521	TRIANGLE
+522	HEXAGON
+523	BOLT
+524	ARROWS
+525	KITTEN
+526	DUCKLING
+527	FISHY
+528	CYAN
+529	ORANGE
+530	RED
+531	GREEN
+532	VIOLET
+533	YELLOW
+534	PINK
+535	WHITE
+536	BIGGER
+537	BIGGER PADDLE
+538	AI GOT A BIGGER PADDLE
+539	SMALLER
+540	AI SHRANK
+541	YOUR PADDLE SHRANK
+542	THE OTHER ONE SHRANK
+543	SWIFT
+544	YOUR DISCS ARE FASTER
+545	AI DISCS ARE FASTER
+546	AI GOT A SHIELD
+547	# DISC
+548	ONE MORE DISC
+549	AI LAUNCHED ONE MORE DISC
+550	INVERT
+551	AI CONTROLS INVERTED
+552	YOUR CONTROLS INVERTED
+553	THE OTHER ONE IS INVERTED
+554	PIERCING DISC
+555	AI DISC IS PIERCING
+556	POINT!
+557	NEW WAVE IN
+558	P# WINS
+559	THE OTHER ONE IS OUT OF LIVES
+560	VICTORY
+561	DEFEAT
+562	THE AI IS OUT OF LIVES
+563	THE AI WON THIS ONE
+564	BONUS STAGE
+565	WINS
+566	LOSSES
+567	LANGUAGE
+568	DEFEAT {} TO UNLOCK
+569	THE CHAPTER # BOSS
+570	# PASSIVE PERKS TO BUY
+571	# ACTIVE PERKS TO BUY
+572	and
+573	The rest
+574	Orbitron font
+575	MENU
+576	TUTORIAL
+577	NORMAL
+578	CHAPTER #
+579	log #

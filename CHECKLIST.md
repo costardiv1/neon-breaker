@@ -2,6 +2,15 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.14.0 (30/11/2026)
+
+- [x] OPÇÕES › IDIOMA troca o idioma na hora, com as setas. *(testado pelo Claude)*
+- [x] Em inglês, espanhol, alemão e japonês: menu, opções, mapa, fase, chefão, diário, créditos e CONCLUÍDO traduzidos. *(testado pelo Claude)*
+- [ ] Francês, italiano e chinês: dar uma olhada nas telas principais.
+- [ ] Num celular em outro idioma (ou depois de limpar os dados do site), o jogo abre no idioma do celular.
+- [ ] Em português, tudo continua igual.
+- [ ] Textos longos (alemão) cabem nos botões e cartões.
+
 ## 1.13.2 (30/11/2026)
 
 - [x] FIM DE JOGO na campanha mostra +3 CORAÇÕES; depois do anúncio a fase continua com 3 corações e o disco na plataforma. *(testado pelo Claude)*

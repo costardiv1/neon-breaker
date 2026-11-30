@@ -2,6 +2,13 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.14.0] · 30/11/2026 · Neon Breaker em 8 idiomas
+
+### Adicionado
+
+- O jogo inteiro em inglês, espanhol, francês, alemão, italiano, japonês e chinês, além do português: menus, fases, chefões, cápsulas, perks, o diário, os anúncios, o 1x1, o NEON FIGHTERS e os créditos.
+- OPÇÕES › IDIOMA, com as setas para trocar na hora. Na primeira vez o jogo abre no idioma do celular (em inglês se ele não estiver na lista).
+
 ## [1.13.2] · 30/11/2026 · Corações de volta e rastro uniforme
 
 ### Adicionado

@@ -1,0 +1,579 @@
+SENTINELA
+SINGULARIDADE
+O SUPERVISOR
+ADQUIRIDO
+O RELÓGIO DE PONTO
+ALARME
+BATEU O PONTO
+A PATENTE
+© REGISTRADO
+PORTAL PRIVADO
+PROCESSADO
+TODOS OS DIREITOS RESERVADOS
+O ALGORITMO
+O CENSOR
+APAGÃO
+O BLINDADO
+O CONSELHO
+COMPRE!
+O MERCADO SE AUTORREGULA
+LUCRO RECORDE
+VOLATILIDADE É OPORTUNIDADE
+RISCO ZERO
+INVISTA EM VOCÊ
+SÓ SOBE!
+CONFIE NO MERCADO
+VENDAM TUDO!
+É SÓ UMA CORREÇÃO
+NÃO ENTREM EM PÂNICO
+RESGATE JÁ!
+O ACIONISTA
+ENGOLIDO
+VENDIDO!
+CALADO!
+PÂNICO NA BOLSA
+O ACIONISTA #%
+LUCRO NÃO ENCONTRADO
+NÃO FOI CULPA MINHA!
+SEGURE
+SOLTE
+PONTA
+MEIO
+AJUDA
+ATRAPALHA
+NÃO QUEBRA
+BAIXANDO ATUALIZAÇÃO
+ATUALIZADO
+ATRAVESSA
+# VIDA
+CENSURADO
+TARJAS CAEM
+BLINDADO
+LIGADO
+DESLIGADO
+VELOCIDADE
+SEGURANDO
+MAIS LARGA
+PRONTO
+CARREGANDO
+COMEÇO DA FASE
+DANO ×#
+TOQUE #×
+SEMPRE LIGADO
+MÁXIMO
+NÍVEL
+> as máquinas tomaram o céu.
+> o breaker virou nave.
+> derrube a COLMEIA.
+HORDA #
+HORDA FINAL
+ALERTA
+NAVE-MÃE A CAMINHO
+LASER #
+TIRO RÁPIDO
+ESCUDO #
+ONDA CARREGADA
+A COLMEIA
+NAVE-MÃE
+FÚRIA
+FASE #
+TOQUE
+ARRASTE PARA MOVER
+O TIRO É AUTOMÁTICO
+PEGUE AS CÁPSULAS ?
+O BOTÃO SOLTA A ONDA DE CHOQUE
+NAVE-MÃE DERRUBADA
+EM BREVE
+FIM DA DEMO
+SUA NAVE CAIU
+PONTOS
+NOVO RECORDE!
+RECORDE
+PLATAFORMA +
+Plataforma maior.
+Cada disco vira três.
+A plataforma dispara lasers.
+Uma vida a mais.
+MÍSSIL
+Um míssil busca o alvo e explode.
+PERFURAR
+O disco atravessa os blocos por um tempo.
+MEGA DISCO
+Disco maior, com dano dobrado.
+BOMBA
+O próximo bloco acertado explode.
+PLATAFORMA -
+Plataforma menor.
+RÁPIDO
+Disco mais rápido por # s.
+MINI DISCO
+Disco menor e mais fraco.
+O campo apaga por # s.
+INVERTIDO
+Controles espelhados por # s.
+ESCUDO
+Uma barreira embaixo da plataforma rebate o disco.
+ONDA DE CHOQUE
+Uma onda acerta os blocos mais perto e afasta o disco.
+CÂMERA LENTA
+O disco anda na metade da velocidade.
+ÍMÃ
+Segura o disco na plataforma. Solte para lançar.
+MEGA LASER
+Um feixe destrói tudo em linha reta. A plataforma trava.
+feixe fino
+feixe médio
+feixe largo
+RELÂMPAGO
+Um raio pula de bloco em bloco. Acerta o chefão.
+PLATAFORMA LARGA
+A plataforma fica mais larga.
+GRANA
+Mais moedas caem dos blocos.
+o dobro
+RECARGA
+O perk ativo carrega mais rápido.
+SORTE
+Caem menos cápsulas de desvantagem.
+VIDA EXTRA
+Ganha # vida no começo de cada fase.
+até # vidas
+DISCO PESADO
+Os primeiros acertos após lançar dão dano dobrado.
+NÚCLEO
+ANEL
+ESTRELA
+HÉLICE
+ÁTOMO
+PADRÃO
+FAÍSCAS
+PALETA
+HÉLICE DUPLA
+CHEFÃO
+BÔNUS
+INFINITO
+SOBREVIVA O MÁXIMO QUE PUDER
+NOVA LEVA
+PRÓXIMA ATUALIZAÇÃO EM
+NOVA MECÂNICA
+# MOEDA
+MOEDAS
+MOEDA
+PRESSÃO
+VAZOU!
+ATINGIDO
+COMBO PERDIDO
+BOMBA!
+PLATAFORMA
+MODO FÚRIA
+DERROTADO
+PERK PRONTO
+TOQUE #X
+SOLTE PARA LANÇAR
+LANÇANDO EM
+FIM DO BÔNUS
+NENHUMA MOEDA
+LIMPO
+CHEFÃO EM
+COMBO x#
+DESLIZE
+As fileiras deslizam de um lado para o outro.
+GRAVIDADE
+Núcleos puxam e curvam o disco.
+MURALHA
+Blocos riscados não quebram.
+PORTAIS
+Entra num portal, sai pelo outro.
+REAÇÃO
+Blocos com X explodem os vizinhos.
+FASE
+O disco atravessa os blocos tracejados.
+Os blocos descem. Não deixe tocarem a linha.
+CONTÁGIO
+O vírus cria blocos em volta. Quebre ele primeiro.
+VAZAMENTO
+Tarjas rebatem o disco. Acerte a gota para derrubá-las.
+BLINDAGEM
+A placa protege por baixo. Acerte por cima ou pelo lado.
+ATUALIZAÇÃO
+A cada # s O SISTEMA troca a mecânica da fase. A barra no topo mostra qual vem.
+SUBÚRBIO
+Acerte o núcleo quando a íris abrir.
+QUINTAL
+RUA DE TERRA
+LAJE
+PONTO FINAL
+Acerte o núcleo pela abertura do anel.
+HORA AVULSA
+PING ALTO
+ÚLTIMA PARTIDA
+CORUJÃO
+HORA EXTRA
+Acerte o olho quando ele abrir.
+EXPEDIENTE
+META DO TRIMESTRE
+CORTE DE GASTOS
+BANCO DE HORAS
+MADRUGADA
+Passe entre os ponteiros e acerte o centro.
+INSÔNIA
+TELA ACESA
+TRÊS DA MANHÃ
+CAFÉ FRIO
+CÓDIGO-FONTE
+Acerte a fechadura quando ela abrir.
+Passe entre os satélites e acerte o núcleo.
+PRIMEIRO SHARE
+CORRENTE
+MIL CÓPIAS
+CENSURA
+Acerte a lente quando a tarja abrir.
+FORA DO AR
+TARJA PRETA
+DENÚNCIA
+ESPELHO
+RESISTÊNCIA
+O escudo segue o disco. Acerte pelo lado aberto.
+MUTIRÃO
+RÁDIO PIRATA
+GARAGEM
+PONTO DE ENCONTRO
+Três cadeiras, um dono. Acerte a da coroa.
+SAGUÃO
+ELEVADOR
+ANDAR #
+COBERTURA
+O SISTEMA
+O dono de tudo, atrás da mesa. Quando ele se inclina para falar, acerte a boca; as promessas e os murros na mesa viram velas de gráfico que caem como blocos.
+Chuva de moedas! Um escudo segura o disco e um míssil sai da plataforma a cada # s. Quebre blocos sem deixar o disco tocar o escudo para subir o combo e pegue as moedas com a plataforma. São # s.
+Chuva de moedas! Um escudo segura o disco e cada bloco quebrado solta mais um disco (até #). Quebre blocos sem deixar o disco tocar o escudo para subir o combo e pegue as moedas com a plataforma. São # s.
+BARRICADA
+Chuva de moedas! Um escudo segura o disco, que fica com PERFURAR a fase inteira e atravessa os blocos. Quebre blocos sem deixar o disco tocar o escudo para subir o combo e pegue as moedas com a plataforma. São # s.
+BAIXA
+MÉDIA
+ALTA
+BAIXO
+MÉDIO
+ALTO
+BEM-VINDO
+Quebre os blocos. Não deixe o disco cair.
+MOVER
+Arraste o dedo para mover.
+LANÇAR
+Solte o dedo para lançar.
+BLOCOS
+Os mais claros aguentam mais batidas.
+ÂNGULO
+As pontas inclinam o disco.
+CÁPSULAS
+As redondas ajudam. As que piscam atrapalham.
+CAPÍTULOS
+Cada capítulo tem uma mecânica nova e um chefão.
+NOVO RECORDE DA FASE
+LIGADA
+DESLIGADA
+SENSIBILIDADE
+QUALIDADE
+PERSONAL.
+MODO DEV
+PROGRESSO RESETADO
+EFEITOS
+LIGADOS
+DESLIGADOS
+MÚSICA
+VIBRAÇÃO
+VER
+CRÉDITOS
+ABRIR
+RESETAR PROGRESSO
+CONFIRMAR?
+ZERAR
+VENÇA A FASE ## PARA LIBERAR
+CHIPS INSUFICIENTES
+EVOLUÍDO
+COMPRADO
+ATIVOS
+PASSIVOS
+EVOLUIR
+COMPRAR
+EQUIPADO
+EQUIPAR
+PERK PASSIVO
+PERK ATIVO
+Equipe # passivo
+ele vale o tempo todo.
+Equipe # ativo
+ele carrega quebrando blocos.
+NOVO FORMATO LIBERADO
+EVOLUA
+COMPRE
+PERKS PASSIVOS
+PERKS ATIVOS
+PARA COMPRAR
+A PARTIR DE
+DÁ PARA COMPRAR
+VOLTAR
+Chips compram perks no menu BREAKERS.
+# por bloco, # por fase, # por chefão.
+Carrega quebrando blocos. Toque #× para usar.
+Vale o tempo todo, sem disparar.
+# níveis por perk. O ! avisa quando dá para comprar.
+PERKS LIBERADOS
+Você já tem chips para gastar. Quer personalizar sua plataforma agora?
+CHEFÃO DERROTADO
+DEPOIS
+PERSONALIZAR
+ENTENDI
+PULAR
+FORMATO
+CORES
+EMBLEMA
+DISCO
+RASTRO
+DERROTE
+O CHEFÃO DO CAPÍTULO
+MOEDAS INSUFICIENTES
+TRACEJADA
+DETALHES
+DESVIO
+BLOQUEADO
+PARA LIBERAR
+Moedas caem dos blocos de vez em quando. Pegue com a plataforma.
+# CORAÇÕES
+DOBRADAS!
+ANÚNCIO DE TESTE
+RECOMPENSA EM
+O JOGO QUE DEU ORIGEM AO NEON BREAKER
+TIJOLO, CONCRETO E BOLA DE DEMOLIÇÃO
+JOGUE QUEBRABLOCO
+SEU DINHEIRO TRABALHA. VOCÊ TAMBÉM.
+ABRA SUA CONTA NA TORRE AURUM
+*taxas sujeitas à aprovação de O SISTEMA
+CAFÉ DA MADRUGADA
+PARA QUEM PROGRAMA ÀS # DA MANHÃ
+ESFRIA ENQUANTO VOCÊ DEBUGA
+um computador velho no quarto dos fundos.
+a internet cai toda vez que chove.
+o SENTINELA vigia a rua inteira,
+mas não me viu escrever a primeira linha.
+uma hora de LAN custa o meu almoço.
+eu pago, e escrevo o jogo num canto,
+do lado de quem só queria jogar.
+a SINGULARIDADE puxa tudo para ela.
+eu aprendi a desviar.
+arrumei um emprego. oito horas, que viram dez.
+o SUPERVISOR conta cada minuto meu.
+só não conta os que eu guardo:
+o almoço, o ônibus, a fila do banco.
+o jogo cresce nesses intervalos.
+três da manhã. a casa inteira dorme.
+o RELÓGIO DE PONTO diz que esse tempo
+não existe, porque ninguém paga por ele.
+é o único tempo que é meu de verdade.
+é nele que o jogo fica pronto.
+a PATENTE queria trancar a minha ideia
+e me cobrar aluguel por ela.
+então eu abri tudo:
+o código agora é de quem quiser ler.
+não dá para trancar o que já é de todos.
+alguém compartilhou o jogo.
+depois, mais mil pessoas.
+de repente a cidade inteira joga,
+e cada partida é um recado.
+tiraram o jogo do ar.
+ele voltou em outro endereço.
+e em outro. e em outro.
+não dá para apagar uma ideia copiada.
+não sou mais só eu.
+chega código de todo lado:
+gente que conserta, traduz, desenha fases.
+o jogo virou um mutirão.
+a TORRE AURUM brilha no fim da rua.
+lá em cima, O SISTEMA se acha seguro.
+falta uma fase.
+e eu sei onde ele é fraco.
+O SISTEMA caiu tentando se reiniciar.
+por um segundo, a cidade ficou em silêncio.
+depois, as máquinas acordaram sozinhas.
+sem ninguém no comando, escolheram um lado.
+e não foi o nosso.
+> carregando NEON FIGHTERS...
+> salvo. o jogo continua.
+> abrindo diario/#.txt
+CAPÍTULO
+*** FALHA CRÍTICA ***
+O_SISTEMA.EXE parou de responder.
+erro #x#
+LUCRO não encontrado
+> reiniciando O SISTEMA...
+não há SISTEMA para reiniciar.
+O SISTEMA CAIU.
+ele só parecia grande demais para cair.
+OBRIGADO POR JOGAR
+(Matt McInerney), do Google Fonts
+SIL Open Font License #.
+Som do pato
+efeito livre de direitos, do canal Creative Commons Club (YouTube).
+gráficos, sons e músicas feitos por código; textos na fonte do sistema.
+Inspiração
+os quebra-blocos clássicos e o neon de Tron.
+ARQUIVOS DOS CHEFÕES
+toque num chefão derrotado para reler o diário
+Feito por
+Desenvolvido em vibe code
+versão
+© # Vinícius Costardi. Todos os direitos reservados.
+ASSETS DE TERCEIROS
+DE # A # LETRAS OU NÚMEROS
+APELIDO SALVO
+SALVAR
+CANCELAR
+AQUI
+GERAL
+SEMANA
+APELIDO
+PLACAR
+ESCOLHA SEU APELIDO
+de # a # letras ou números, aparece no placar online
+NENHUMA PARTIDA NO INFINITO AINDA
+chefão
+chefões
+Tempo sobrevivido no modo INFINITO.
+PLACAR ONLINE EM BREVE
+O servidor ainda não foi ligado.
+SEM CONEXÃO COM O PLACAR
+NINGUÉM NO PLACAR AINDA
+Escolha um apelido para aparecer aqui.
+VOCÊ
+Jogue o INFINITO para entrar no placar.
+Senha do modo dev
+MODO DEV ATIVADO
+SENHA INCORRETA
+O modo dev está ativo.
+O modo dev está desligado nas OPÇÕES.
+Digite a senha
+⚠️ Toque de novo para resetar
+🗑️ Resetar progresso
+JOGAR
+OPÇÕES
+JOGAR DE NOVO
+TENTAR DE NOVO
+CONTRA A IA
+# JOGADORES
+CONTINUAR
+RECOMEÇAR
+DESATIVAR
+MODO DEV DESATIVADO
+CONFIRMAR
+MAPA
+GUIA
+MOEDAS ×#
+PRÓXIMO CAPÍTULO
+FECHAR
+PULAR TUTORIAL
+MODO INFINITO
+Sobreviva o máximo que puder. Mecânicas novas entram com o tempo e um chefão vem a cada # minutos. Dúvidas? GUIA, na pausa.
+MECÂNICA EM JOGO
+CÁPSULA BOA
+CÁPSULA RUIM
+NOVO
+CIDADE
+MODO
+CÁPSULAS NOVAS
+CONGELADO
+RECORDE NO INFINITO
+ESCOLHA O MODO
+NO MESMO CELULAR
+PAUSA
+NOVIDADES
+NADA NOVO POR ENQUANTO
+COR
+FIM DE JOGO
+RECORDE DA FASE
+CONCLUÍDO
+NOVO FORMATO DE PLATAFORMA
+ASSISTA A UM ANÚNCIO PARA DOBRAR AS MOEDAS
+ARCO
+EQUILIBRADO
+LÂMINA
+PRECISO
+AGRESSIVO
+FERRADURA
+CURVA FORTE
+ASA
+PONTAS DEVOLVEM
+ONDA
+ONDULADO
+FUNIL
+CENTRALIZA
+DEGRAU
+TRÊS ÂNGULOS
+MAIS LARGO
+COROA
+IMPREVISÍVEL
+PULSO
+BRASA
+VENENO
+GELO
+SISTEMA
+NENHUM
+MIRA
+TRIÂNGULO
+HEXÁGONO
+RAIO
+SETAS
+GATINHO
+PATINHO
+PEIXINHO
+CIANO
+LARANJA
+VERMELHO
+VERDE
+VIOLETA
+AMARELO
+ROSA
+BRANCO
+MAIOR
+PLATAFORMA MAIOR
+IA COM PLATAFORMA MAIOR
+MENOR
+IA ENCOLHEU
+SUA PLATAFORMA ENCOLHEU
+O OUTRO ENCOLHEU
+VELOZ
+SEUS DISCOS MAIS RÁPIDOS
+DISCOS DA IA MAIS RÁPIDOS
+IA COM ESCUDO
+# DISCO
+MAIS UM DISCO
+IA LANÇOU MAIS UM DISCO
+INVERTE
+IA COM CONTROLE INVERTIDO
+SEU CONTROLE INVERTEU
+O OUTRO FICOU INVERTIDO
+DISCO PERFURANTE
+DISCO DA IA PERFURANTE
+PONTO!
+NOVA LEVA EM
+J# VENCEU
+O OUTRO FICOU SEM VIDAS
+VITÓRIA
+DERROTA
+A IA FICOU SEM VIDAS
+A IA VENCEU ESTA
+FASE BÔNUS
+VITÓRIAS
+DERROTAS
+IDIOMA
+DERROTE {} PARA LIBERAR
+O CHEFÃO DO CAPÍTULO #
+# PERKS PASSIVOS PARA COMPRAR
+# PERKS ATIVOS PARA COMPRAR
+e
+O resto
+Fonte Orbitron
+MENU
+TUTORIAL
+NORMAL
+CAPÍTULO #
+registro #

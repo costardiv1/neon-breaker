@@ -1,0 +1,579 @@
+1	SENTINELLE
+2	SINGULARITÉ
+3	LE SUPERVISEUR
+4	ACQUIS
+5	LA POINTEUSE
+6	ALARME
+7	A POINTÉ
+8	LE BREVET
+9	© DÉPOSÉ
+10	PORTAIL PRIVÉ
+11	POURSUIVI
+12	TOUS DROITS RÉSERVÉS
+13	L'ALGORITHME
+14	LE CENSEUR
+15	PANNE
+16	LE BLINDÉ
+17	LE CONSEIL
+18	ACHETEZ !
+19	LE MARCHÉ S'AUTORÉGULE
+20	PROFIT RECORD
+21	LA VOLATILITÉ EST UNE CHANCE
+22	RISQUE ZÉRO
+23	INVESTISSEZ EN VOUS
+24	ÇA NE FAIT QUE MONTER !
+25	FAITES CONFIANCE AU MARCHÉ
+26	VENDEZ TOUT !
+27	CE N'EST QU'UNE CORRECTION
+28	PAS DE PANIQUE
+29	SAUVETAGE MAINTENANT !
+30	L'ACTIONNAIRE
+31	AVALÉ
+32	VENDU !
+33	BÂILLONNÉ !
+34	PANIQUE EN BOURSE
+35	L'ACTIONNAIRE #%
+36	PROFIT INTROUVABLE
+37	CE N'EST PAS MA FAUTE !
+38	MAINTIENS
+39	LÂCHE
+40	BORD
+41	MILIEU
+42	AIDE
+43	GÊNE
+44	INCASSABLE
+45	TÉLÉCHARGEMENT DE LA MISE À JOUR
+46	MIS À JOUR
+47	TRAVERSE
+48	# VIE
+49	CENSURÉ
+50	LES BANDES TOMBENT
+51	BLINDÉ
+52	ACTIVÉ
+53	DÉSACTIVÉ
+54	VITESSE
+55	MAINTENU
+56	PLUS LARGE
+57	PRÊT
+58	CHARGEMENT
+59	DÉBUT DU NIVEAU
+60	DÉGÂTS ×#
+61	TOUCHE #×
+62	TOUJOURS ACTIF
+63	MAX
+64	NIVEAU
+65	> les machines ont pris le ciel.
+66	> le breaker est devenu vaisseau.
+67	> abats la RUCHE.
+68	VAGUE #
+69	VAGUE FINALE
+70	ALERTE
+71	VAISSEAU-MÈRE EN APPROCHE
+72	LASER #
+73	TIR RAPIDE
+74	BOUCLIER #
+75	ONDE CHARGÉE
+76	LA RUCHE
+77	VAISSEAU-MÈRE
+78	FUREUR
+79	NIVEAU #
+80	TOUCHE
+81	GLISSE POUR BOUGER
+82	LE TIR EST AUTOMATIQUE
+83	RAMASSE LES CAPSULES ?
+84	LE BOUTON LIBÈRE L'ONDE DE CHOC
+85	VAISSEAU-MÈRE ABATTU
+86	BIENTÔT
+87	FIN DE LA DÉMO
+88	TON VAISSEAU EST TOMBÉ
+89	POINTS
+90	NOUVEAU RECORD !
+91	RECORD
+92	RAQUETTE +
+93	Raquette plus grande.
+94	Chaque disque devient trois.
+95	La raquette tire des lasers.
+96	Une vie de plus.
+97	MISSILE
+98	Un missile cherche la cible et explose.
+99	PERFORER
+100	Le disque traverse les briques un moment.
+101	MÉGA DISQUE
+102	Disque plus gros, dégâts doublés.
+103	BOMBE
+104	La prochaine brique touchée explose.
+105	RAQUETTE -
+106	Raquette plus petite.
+107	RAPIDE
+108	Disque plus rapide pendant # s.
+109	MINI DISQUE
+110	Disque plus petit et plus faible.
+111	Le terrain s'éteint pendant # s.
+112	INVERSÉ
+113	Commandes inversées pendant # s.
+114	BOUCLIER
+115	Une barrière sous la raquette renvoie le disque.
+116	ONDE DE CHOC
+117	Une onde frappe les briques proches et éloigne le disque.
+118	RALENTI
+119	Le disque va à mi-vitesse.
+120	AIMANT
+121	Retient le disque sur la raquette. Lâche pour lancer.
+122	MÉGA LASER
+123	Un rayon détruit tout en ligne droite. La raquette se bloque.
+124	rayon fin
+125	rayon moyen
+126	rayon large
+127	ÉCLAIR
+128	Un éclair saute de brique en brique. Il touche le boss.
+129	RAQUETTE LARGE
+130	La raquette s'élargit.
+131	FRIC
+132	Plus de pièces tombent des briques.
+133	le double
+134	RECHARGE
+135	Le perk actif se charge plus vite.
+136	CHANCE
+137	Moins de capsules négatives.
+138	VIE BONUS
+139	Gagne # vie au début de chaque niveau.
+140	jusqu'à # vies
+141	DISQUE LOURD
+142	Les premiers coups après un lancer font double dégât.
+143	NOYAU
+144	ANNEAU
+145	ÉTOILE
+146	HÉLICE
+147	ATOME
+148	STANDARD
+149	ÉTINCELLES
+150	PALETTE
+151	DOUBLE HÉLICE
+152	BOSS
+153	BONUS
+154	INFINI
+155	SURVIS LE PLUS LONGTEMPS POSSIBLE
+156	NOUVELLE VAGUE
+157	PROCHAINE MISE À JOUR DANS
+158	NOUVELLE MÉCANIQUE
+159	# PIÈCE
+160	PIÈCES
+161	PIÈCE
+162	PRESSION
+163	FUITE !
+164	TOUCHÉ
+165	COMBO PERDU
+166	BOMBE !
+167	RAQUETTE
+168	MODE FUREUR
+169	VAINCU
+170	PERK PRÊT
+171	TOUCHE #X
+172	LÂCHE POUR LANCER
+173	LANCEMENT DANS
+174	FIN DU BONUS
+175	AUCUNE PIÈCE
+176	NETTOYÉ
+177	BOSS DANS
+178	COMBO x#
+179	GLISSEMENT
+180	Les rangées glissent d'un côté à l'autre.
+181	GRAVITÉ
+182	Les noyaux attirent et courbent le disque.
+183	MURAILLE
+184	Les briques rayées ne cassent pas.
+185	PORTAILS
+186	On entre par un portail, on sort par l'autre.
+187	RÉACTION
+188	Les briques avec un X font exploser leurs voisines.
+189	PHASE
+190	Le disque traverse les briques en pointillé.
+191	Les briques descendent. Ne les laisse pas toucher la ligne.
+192	CONTAGION
+193	Le virus crée des briques autour de lui. Casse-le d'abord.
+194	FUITE
+195	Les bandes renvoient le disque. Touche la goutte pour les faire tomber.
+196	BLINDAGE
+197	La plaque protège par-dessous. Frappe par-dessus ou sur le côté.
+198	MISE À JOUR
+199	Toutes les # s LE SYSTÈME change la mécanique du niveau. La barre en haut montre la suivante.
+200	BANLIEUE
+201	Touche le noyau quand l'iris s'ouvre.
+202	ARRIÈRE-COUR
+203	CHEMIN DE TERRE
+204	TOIT-TERRASSE
+205	TERMINUS
+206	Touche le noyau par l'ouverture de l'anneau.
+207	HEURE À L'UNITÉ
+208	PING ÉLEVÉ
+209	DERNIÈRE PARTIE
+210	NUIT BLANCHE
+211	HEURES SUP
+212	Touche l'œil quand il s'ouvre.
+213	JOURNÉE DE TRAVAIL
+214	OBJECTIF TRIMESTRIEL
+215	COUPES BUDGÉTAIRES
+216	BANQUE D'HEURES
+217	PETIT MATIN
+218	Passe entre les aiguilles et touche le centre.
+219	INSOMNIE
+220	ÉCRAN ALLUMÉ
+221	TROIS HEURES DU MATIN
+222	CAFÉ FROID
+223	CODE SOURCE
+224	Touche la serrure quand elle s'ouvre.
+225	Passe entre les satellites et touche le noyau.
+226	PREMIER PARTAGE
+227	CHAÎNE
+228	MILLE COPIES
+229	CENSURE
+230	Touche la lentille quand la bande s'ouvre.
+231	HORS LIGNE
+232	BANDE NOIRE
+233	SIGNALEMENT
+234	MIROIR
+235	RÉSISTANCE
+236	Le bouclier suit le disque. Frappe par le côté ouvert.
+237	ENTRAIDE
+238	RADIO PIRATE
+239	GARAGE
+240	POINT DE RENCONTRE
+241	Trois fauteuils, un seul maître. Touche celui à la couronne.
+242	HALL
+243	ASCENSEUR
+244	ÉTAGE #
+245	PENTHOUSE
+246	LE SYSTÈME
+247	Le maître de tout, derrière son bureau. Quand il se penche pour parler, touche sa bouche ; les promesses et les coups sur la table deviennent des bougies de graphique qui tombent comme des briques.
+248	Pluie de pièces ! Un bouclier retient le disque et un missile part de la raquette toutes les # s. Casse des briques sans laisser le disque toucher le bouclier pour monter le combo, et attrape les pièces avec la raquette. Ça dure # s.
+249	Pluie de pièces ! Un bouclier retient le disque et chaque brique cassée libère un disque de plus (jusqu'à #). Casse des briques sans laisser le disque toucher le bouclier pour monter le combo, et attrape les pièces avec la raquette. Ça dure # s.
+250	BARRICADE
+251	Pluie de pièces ! Un bouclier retient le disque, qui a PERFORER tout le niveau et traverse les briques. Casse des briques sans laisser le disque toucher le bouclier pour monter le combo, et attrape les pièces avec la raquette. Ça dure # s.
+252	BASSE
+253	MOYENNE
+254	HAUTE
+255	BAS
+256	MOYEN
+257	HAUT
+258	BIENVENUE
+259	Casse les briques. Ne laisse pas tomber le disque.
+260	BOUGER
+261	Glisse le doigt pour bouger.
+262	LANCER
+263	Lâche le doigt pour lancer.
+264	BRIQUES
+265	Les plus claires encaissent plus de coups.
+266	ANGLE
+267	Les bords inclinent le disque.
+268	CAPSULES
+269	Les rondes aident. Celles qui clignotent gênent.
+270	CHAPITRES
+271	Chaque chapitre a une nouvelle mécanique et un boss.
+272	NOUVEAU RECORD DU NIVEAU
+273	ACTIVÉE
+274	DÉSACTIVÉE
+275	SENSIBILITÉ
+276	QUALITÉ
+277	PERSO.
+278	MODE DEV
+279	PROGRESSION EFFACÉE
+280	EFFETS
+281	ACTIVÉS
+282	DÉSACTIVÉS
+283	MUSIQUE
+284	VIBRATION
+285	VOIR
+286	CRÉDITS
+287	OUVRIR
+288	EFFACER LA PROGRESSION
+289	CONFIRMER ?
+290	EFFACER
+291	GAGNE LE NIVEAU ## POUR DÉBLOQUER
+292	PAS ASSEZ DE CHIPS
+293	AMÉLIORÉ
+294	ACHETÉ
+295	ACTIFS
+296	PASSIFS
+297	AMÉLIORER
+298	ACHETER
+299	ÉQUIPÉ
+300	ÉQUIPER
+301	PERK PASSIF
+302	PERK ACTIF
+303	Équipe # passif
+304	il agit tout le temps.
+305	Équipe # actif
+306	il se charge en cassant des briques.
+307	NOUVELLE FORME DÉBLOQUÉE
+308	AMÉLIORE
+309	ACHÈTE
+310	PERKS PASSIFS
+311	PERKS ACTIFS
+312	À ACHETER
+313	À PARTIR DE
+314	TU PEUX ACHETER
+315	RETOUR
+316	Les chips achètent des perks dans le menu BREAKERS.
+317	# par brique, # par niveau, # par boss.
+318	Se charge en cassant des briques. Touche #× pour l'utiliser.
+319	Agit tout le temps, sans déclencheur.
+320	# niveaux par perk. Le ! prévient quand tu peux acheter.
+321	PERKS DÉBLOQUÉS
+322	Tu as déjà des chips à dépenser. Tu veux personnaliser ta raquette maintenant ?
+323	BOSS VAINCU
+324	PLUS TARD
+325	PERSONNALISER
+326	COMPRIS
+327	PASSER
+328	FORME
+329	COULEURS
+330	EMBLÈME
+331	DISQUE
+332	TRAÎNÉE
+333	BATS
+334	LE BOSS DU CHAPITRE
+335	PAS ASSEZ DE PIÈCES
+336	POINTILLÉ
+337	DÉTAILS
+338	DÉVIATION
+339	BLOQUÉ
+340	POUR DÉBLOQUER
+341	Des pièces tombent parfois des briques. Attrape-les avec la raquette.
+342	# CŒURS
+343	DOUBLÉES !
+344	PUB DE TEST
+345	RÉCOMPENSE DANS
+346	LE JEU À L'ORIGINE DE NEON BREAKER
+347	BRIQUE, BÉTON ET BOULET DE DÉMOLITION
+348	JOUE À QUEBRABLOCO
+349	VOTRE ARGENT TRAVAILLE. VOUS AUSSI.
+350	OUVREZ VOTRE COMPTE À LA TOUR AURUM
+351	*frais soumis à l'approbation du SYSTÈME
+352	CAFÉ DE NUIT
+353	POUR CEUX QUI CODENT À # H DU MATIN
+354	IL REFROIDIT PENDANT QUE TU DÉBOGUES
+355	un vieil ordinateur dans la chambre du fond.
+356	internet coupe à chaque fois qu'il pleut.
+357	la SENTINELLE surveille toute la rue,
+358	mais elle ne m'a pas vu écrire la 1re ligne.
+359	une heure de cybercafé coûte mon déjeuner.
+360	je paie, et j'écris le jeu dans un coin,
+361	à côté de ceux qui voulaient juste jouer.
+362	la SINGULARITÉ attire tout vers elle.
+363	moi, j'ai appris à esquiver.
+364	j'ai trouvé un boulot. huit heures, puis dix.
+365	le SUPERVISEUR compte chacune de mes minutes.
+366	sauf celles que je garde :
+367	le déjeuner, le bus, la queue à la banque.
+368	le jeu grandit dans ces creux.
+369	trois heures du matin. la maison dort.
+370	la POINTEUSE dit que ce temps
+371	n'existe pas, car personne ne le paie.
+372	c'est le seul temps qui est vraiment à moi.
+373	c'est là que le jeu se termine.
+374	le BREVET voulait enfermer mon idée
+375	et m'en faire payer un loyer.
+376	alors j'ai tout ouvert :
+377	le code est à qui veut le lire.
+378	on n'enferme pas ce qui est déjà à tous.
+379	quelqu'un a partagé le jeu.
+380	puis mille personnes de plus.
+381	soudain toute la ville joue,
+382	et chaque partie est un message.
+383	ils ont mis le jeu hors ligne.
+384	il est revenu à une autre adresse.
+385	et une autre. et une autre.
+386	on n'efface pas une idée copiée.
+387	je ne suis plus seul.
+388	du code arrive de partout :
+389	ils réparent, traduisent, créent des niveaux.
+390	le jeu est devenu une œuvre commune.
+391	la TOUR AURUM brille au bout de la rue.
+392	là-haut, LE SYSTÈME se croit à l'abri.
+393	il reste un niveau.
+394	et je sais où il est faible.
+395	LE SYSTÈME est tombé en voulant redémarrer.
+396	une seconde, la ville s'est tue.
+397	puis les machines se sont réveillées seules.
+398	sans personne aux commandes, elles ont choisi.
+399	et pas notre camp.
+400	> chargement de NEON FIGHTERS...
+401	> sauvegardé. le jeu continue.
+402	> ouverture journal/#.txt
+403	CHAPITRE
+404	*** ERREUR CRITIQUE ***
+405	LE_SYSTEME.EXE ne répond plus.
+406	erreur #x#
+407	PROFIT introuvable
+408	> redémarrage du SYSTÈME...
+409	il n'y a plus de SYSTÈME à redémarrer.
+410	LE SYSTÈME EST TOMBÉ.
+411	il avait juste l'air trop grand pour tomber.
+412	MERCI D'AVOIR JOUÉ
+413	(Matt McInerney), de Google Fonts
+414	SIL Open Font License #.
+415	Son du canard
+416	effet libre de droits, de la chaîne Creative Commons Club (YouTube).
+417	graphismes, sons et musiques faits en code ; textes dans la police du système.
+418	Inspiration
+419	les casse-briques classiques et le néon de Tron.
+420	DOSSIERS DES BOSS
+421	touche un boss vaincu pour relire le journal
+422	Créé par
+423	Développé en vibe code
+424	version
+425	© # Vinícius Costardi. Tous droits réservés.
+426	RESSOURCES DE TIERS
+427	DE # À # LETTRES OU CHIFFRES
+428	PSEUDO ENREGISTRÉ
+429	ENREGISTRER
+430	ANNULER
+431	ICI
+432	GÉNÉRAL
+433	SEMAINE
+434	PSEUDO
+435	CLASSEMENT
+436	CHOISIS TON PSEUDO
+437	de # à # lettres ou chiffres, visible dans le classement en ligne
+438	AUCUNE PARTIE EN INFINI POUR L'INSTANT
+439	boss
+440	boss
+441	Temps survécu en mode INFINI.
+442	CLASSEMENT EN LIGNE BIENTÔT
+443	Le serveur n'est pas encore allumé.
+444	PAS DE CONNEXION AU CLASSEMENT
+445	PERSONNE DANS LE CLASSEMENT
+446	Choisis un pseudo pour apparaître ici.
+447	TOI
+448	Joue en INFINI pour entrer dans le classement.
+449	Mot de passe du mode dev
+450	MODE DEV ACTIVÉ
+451	MOT DE PASSE INCORRECT
+452	Le mode dev est actif.
+453	Le mode dev est désactivé dans les OPTIONS.
+454	Saisis le mot de passe
+455	⚠️ Touche encore pour effacer
+456	🗑️ Effacer la progression
+457	JOUER
+458	OPTIONS
+459	REJOUER
+460	RÉESSAYER
+461	CONTRE L'IA
+462	# JOUEURS
+463	CONTINUER
+464	RECOMMENCER
+465	DÉSACTIVER
+466	MODE DEV DÉSACTIVÉ
+467	CONFIRMER
+468	CARTE
+469	GUIDE
+470	PIÈCES ×#
+471	CHAPITRE SUIVANT
+472	FERMER
+473	PASSER LE TUTORIEL
+474	MODE INFINI
+475	Survis le plus longtemps possible. De nouvelles mécaniques arrivent avec le temps et un boss vient toutes les # minutes. Des questions ? GUIDE, dans la pause.
+476	MÉCANIQUE EN JEU
+477	BONNE CAPSULE
+478	MAUVAISE CAPSULE
+479	NOUVEAU
+480	VILLE
+481	MODE
+482	NOUVELLES CAPSULES
+483	GELÉ
+484	RECORD EN INFINI
+485	CHOISIS LE MODE
+486	SUR LE MÊME TÉLÉPHONE
+487	PAUSE
+488	NOUVEAUTÉS
+489	RIEN DE NOUVEAU POUR L'INSTANT
+490	COULEUR
+491	PARTIE TERMINÉE
+492	RECORD DU NIVEAU
+493	TERMINÉ
+494	NOUVELLE FORME DE RAQUETTE
+495	REGARDE UNE PUB POUR DOUBLER LES PIÈCES
+496	ARC
+497	ÉQUILIBRÉ
+498	LAME
+499	PRÉCIS
+500	AGRESSIF
+501	FER À CHEVAL
+502	FORTE COURBE
+503	AILE
+504	BORDS RENVOIENT
+505	VAGUE
+506	ONDULÉ
+507	ENTONNOIR
+508	CENTRE
+509	MARCHE
+510	TROIS ANGLES
+511	PLUS LARGE
+512	COURONNE
+513	IMPRÉVISIBLE
+514	POULS
+515	BRAISE
+516	POISON
+517	GLACE
+518	SYSTÈME
+519	AUCUN
+520	VISEUR
+521	TRIANGLE
+522	HEXAGONE
+523	ÉCLAIR
+524	FLÈCHES
+525	CHATON
+526	CANETON
+527	POISSON
+528	CYAN
+529	ORANGE
+530	ROUGE
+531	VERT
+532	VIOLET
+533	JAUNE
+534	ROSE
+535	BLANC
+536	PLUS GRANDE
+537	RAQUETTE PLUS GRANDE
+538	IA AVEC RAQUETTE PLUS GRANDE
+539	PLUS PETITE
+540	L'IA A RÉTRÉCI
+541	TA RAQUETTE A RÉTRÉCI
+542	L'AUTRE A RÉTRÉCI
+543	VÉLOCE
+544	TES DISQUES PLUS RAPIDES
+545	DISQUES DE L'IA PLUS RAPIDES
+546	IA AVEC BOUCLIER
+547	# DISQUE
+548	UN DISQUE DE PLUS
+549	L'IA A LANCÉ UN DISQUE DE PLUS
+550	INVERSE
+551	IA AUX COMMANDES INVERSÉES
+552	TES COMMANDES SONT INVERSÉES
+553	L'AUTRE EST INVERSÉ
+554	DISQUE PERFORANT
+555	DISQUE DE L'IA PERFORANT
+556	POINT !
+557	NOUVELLE VAGUE DANS
+558	J# GAGNE
+559	L'AUTRE N'A PLUS DE VIES
+560	VICTOIRE
+561	DÉFAITE
+562	L'IA N'A PLUS DE VIES
+563	L'IA A GAGNÉ CELLE-CI
+564	NIVEAU BONUS
+565	VICTOIRES
+566	DÉFAITES
+567	LANGUE
+568	BATS {} POUR DÉBLOQUER
+569	LE BOSS DU CHAPITRE #
+570	# PERKS PASSIFS À ACHETER
+571	# PERKS ACTIFS À ACHETER
+572	et
+573	Le reste
+574	Police Orbitron
+575	MENU
+576	TUTORIEL
+577	NORMAL
+578	CHAPITRE #
+579	entrée #

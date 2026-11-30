@@ -3,6 +3,7 @@
 // breaker (curved wings) with the player's emblem and colors, fires on its own
 // (1 laser, up to 4 with the ? capsules) while the player drags it around. Hordes of enemies come
 // in for about two and a half minutes, then the mother ship, A COLMEIA.
+import { tr, raw } from './i18n.js';
 import { TAU, rgba, mix, neonStroke, glowText, neonTitle, view } from './render.js';
 import { drawShip } from './platform.js';
 import { drawAbilityIcon } from './game.js';
@@ -590,8 +591,9 @@ export class Fighters {
       c.font = '22px Consolas, "Courier New", monospace'; c.textAlign = 'left';
       INTRO.forEach((ln, i) => {
         if (left <= 0) return;
+        ln = tr(ln);   // translated before it is typed
         c.fillStyle = rgba(col, 0.95);
-        c.fillText(ln.slice(0, Math.floor(left)), 70, H * 0.2 + i * 36);
+        raw(() => c.fillText(ln.slice(0, Math.floor(left)), 70, H * 0.2 + i * 36));
         left -= ln.length + 8;
       });
       neonTitle(c, 'NEON', W / 2, H * 0.4, 96, col, col, 14);

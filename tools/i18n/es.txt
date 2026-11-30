@@ -1,0 +1,579 @@
+1	CENTINELA
+2	SINGULARIDAD
+3	EL SUPERVISOR
+4	ADQUIRIDO
+5	EL RELOJ CHECADOR
+6	ALARMA
+7	FICHÓ
+8	LA PATENTE
+9	© REGISTRADO
+10	PORTAL PRIVADO
+11	DEMANDADO
+12	TODOS LOS DERECHOS RESERVADOS
+13	EL ALGORITMO
+14	EL CENSOR
+15	APAGÓN
+16	EL BLINDADO
+17	EL CONSEJO
+18	¡COMPRA!
+19	EL MERCADO SE AUTORREGULA
+20	GANANCIA RÉCORD
+21	LA VOLATILIDAD ES OPORTUNIDAD
+22	RIESGO CERO
+23	INVIERTE EN TI
+24	¡SOLO SUBE!
+25	CONFÍA EN EL MERCADO
+26	¡VENDAN TODO!
+27	ES SOLO UNA CORRECCIÓN
+28	QUE NADIE ENTRE EN PÁNICO
+29	¡RESCATE YA!
+30	EL ACCIONISTA
+31	TRAGADO
+32	¡VENDIDO!
+33	¡CALLADO!
+34	PÁNICO EN LA BOLSA
+35	EL ACCIONISTA #%
+36	GANANCIA NO ENCONTRADA
+37	¡NO FUE MI CULPA!
+38	MANTÉN
+39	SUELTA
+40	PUNTA
+41	CENTRO
+42	AYUDA
+43	ESTORBA
+44	NO SE ROMPE
+45	DESCARGANDO ACTUALIZACIÓN
+46	ACTUALIZADO
+47	ATRAVIESA
+48	# VIDA
+49	CENSURADO
+50	CAEN LAS FRANJAS
+51	BLINDADO
+52	ACTIVADO
+53	DESACTIVADO
+54	VELOCIDAD
+55	SOSTENIENDO
+56	MÁS ANCHA
+57	LISTO
+58	CARGANDO
+59	INICIO DE LA FASE
+60	DAÑO ×#
+61	TOCA #×
+62	SIEMPRE ACTIVO
+63	MÁXIMO
+64	NIVEL
+65	> las máquinas tomaron el cielo.
+66	> el breaker se volvió nave.
+67	> derriba la COLMENA.
+68	OLEADA #
+69	OLEADA FINAL
+70	ALERTA
+71	NAVE NODRIZA EN CAMINO
+72	LÁSER #
+73	DISPARO RÁPIDO
+74	ESCUDO #
+75	ONDA CARGADA
+76	LA COLMENA
+77	NAVE NODRIZA
+78	FURIA
+79	FASE #
+80	TOCA
+81	ARRASTRA PARA MOVER
+82	EL DISPARO ES AUTOMÁTICO
+83	RECOGE LAS CÁPSULAS ?
+84	EL BOTÓN SUELTA LA ONDA EXPANSIVA
+85	NAVE NODRIZA DERRIBADA
+86	PRÓXIMAMENTE
+87	FIN DE LA DEMO
+88	TU NAVE CAYÓ
+89	PUNTOS
+90	¡NUEVO RÉCORD!
+91	RÉCORD
+92	PLATAFORMA +
+93	Plataforma más grande.
+94	Cada disco se vuelve tres.
+95	La plataforma dispara láseres.
+96	Una vida más.
+97	MISIL
+98	Un misil busca el objetivo y explota.
+99	PERFORAR
+100	El disco atraviesa los bloques por un rato.
+101	MEGADISCO
+102	Disco más grande, con daño doble.
+103	BOMBA
+104	El próximo bloque golpeado explota.
+105	PLATAFORMA -
+106	Plataforma más pequeña.
+107	RÁPIDO
+108	Disco más rápido durante # s.
+109	MINIDISCO
+110	Disco más pequeño y más débil.
+111	El campo se apaga durante # s.
+112	INVERTIDO
+113	Controles invertidos durante # s.
+114	ESCUDO
+115	Una barrera bajo la plataforma devuelve el disco.
+116	ONDA EXPANSIVA
+117	Una onda golpea los bloques más cercanos y aleja el disco.
+118	CÁMARA LENTA
+119	El disco va a la mitad de velocidad.
+120	IMÁN
+121	Sujeta el disco en la plataforma. Suelta para lanzar.
+122	MEGALÁSER
+123	Un rayo destruye todo en línea recta. La plataforma se traba.
+124	rayo fino
+125	rayo medio
+126	rayo ancho
+127	RELÁMPAGO
+128	Un rayo salta de bloque en bloque. Golpea al jefe.
+129	PLATAFORMA ANCHA
+130	La plataforma se ensancha.
+131	PLATA
+132	Caen más monedas de los bloques.
+133	el doble
+134	RECARGA
+135	El perk activo carga más rápido.
+136	SUERTE
+137	Caen menos cápsulas malas.
+138	VIDA EXTRA
+139	Ganas # vida al inicio de cada fase.
+140	hasta # vidas
+141	DISCO PESADO
+142	Los primeros golpes tras lanzar hacen daño doble.
+143	NÚCLEO
+144	ANILLO
+145	ESTRELLA
+146	HÉLICE
+147	ÁTOMO
+148	ESTÁNDAR
+149	CHISPAS
+150	PALETA
+151	DOBLE HÉLICE
+152	JEFE
+153	BONUS
+154	INFINITO
+155	SOBREVIVE TODO LO QUE PUEDAS
+156	NUEVA TANDA
+157	PRÓXIMA ACTUALIZACIÓN EN
+158	NUEVA MECÁNICA
+159	# MONEDA
+160	MONEDAS
+161	MONEDA
+162	PRESIÓN
+163	¡SE FILTRÓ!
+164	GOLPEADO
+165	COMBO PERDIDO
+166	¡BOMBA!
+167	PLATAFORMA
+168	MODO FURIA
+169	DERROTADO
+170	PERK LISTO
+171	TOCA #X
+172	SUELTA PARA LANZAR
+173	LANZANDO EN
+174	FIN DEL BONUS
+175	NINGUNA MONEDA
+176	LIMPIO
+177	JEFE EN
+178	COMBO x#
+179	DESLIZAR
+180	Las filas se deslizan de un lado a otro.
+181	GRAVEDAD
+182	Los núcleos atraen y curvan el disco.
+183	MURALLA
+184	Los bloques rayados no se rompen.
+185	PORTALES
+186	Entra por un portal, sale por el otro.
+187	REACCIÓN
+188	Los bloques con X explotan a sus vecinos.
+189	FASE
+190	El disco atraviesa los bloques punteados.
+191	Los bloques bajan. No dejes que toquen la línea.
+192	CONTAGIO
+193	El virus crea bloques a su alrededor. Rómpelo primero.
+194	FUGA
+195	Las franjas rebotan el disco. Golpea la gota para tumbarlas.
+196	BLINDAJE
+197	La placa protege por debajo. Golpea por arriba o por el lado.
+198	ACTUALIZACIÓN
+199	Cada # s EL SISTEMA cambia la mecánica de la fase. La barra de arriba muestra cuál viene.
+200	SUBURBIO
+201	Golpea el núcleo cuando el iris se abra.
+202	PATIO
+203	CAMINO DE TIERRA
+204	AZOTEA
+205	FIN DE LÍNEA
+206	Golpea el núcleo por la abertura del anillo.
+207	HORA SUELTA
+208	PING ALTO
+209	ÚLTIMA PARTIDA
+210	TRASNOCHE
+211	HORAS EXTRA
+212	Golpea el ojo cuando se abra.
+213	JORNADA
+214	META DEL TRIMESTRE
+215	RECORTE DE GASTOS
+216	BANCO DE HORAS
+217	MADRUGADA
+218	Pasa entre las agujas y golpea el centro.
+219	INSOMNIO
+220	PANTALLA ENCENDIDA
+221	LAS TRES DE LA MAÑANA
+222	CAFÉ FRÍO
+223	CÓDIGO FUENTE
+224	Golpea la cerradura cuando se abra.
+225	Pasa entre los satélites y golpea el núcleo.
+226	PRIMER SHARE
+227	CADENA
+228	MIL COPIAS
+229	CENSURA
+230	Golpea la lente cuando la franja se abra.
+231	FUERA DEL AIRE
+232	FRANJA NEGRA
+233	DENUNCIA
+234	ESPEJO
+235	RESISTENCIA
+236	El escudo sigue al disco. Golpea por el lado abierto.
+237	MINGA
+238	RADIO PIRATA
+239	GARAJE
+240	PUNTO DE ENCUENTRO
+241	Tres sillas, un dueño. Golpea la de la corona.
+242	VESTÍBULO
+243	ASCENSOR
+244	PISO #
+245	ÁTICO
+246	EL SISTEMA
+247	El dueño de todo, detrás del escritorio. Cuando se inclina para hablar, golpea la boca; las promesas y los golpes en la mesa se vuelven velas de gráfico que caen como bloques.
+248	¡Lluvia de monedas! Un escudo sujeta el disco y sale un misil de la plataforma cada # s. Rompe bloques sin dejar que el disco toque el escudo para subir el combo y atrapa las monedas con la plataforma. Son # s.
+249	¡Lluvia de monedas! Un escudo sujeta el disco y cada bloque roto suelta otro disco (hasta #). Rompe bloques sin dejar que el disco toque el escudo para subir el combo y atrapa las monedas con la plataforma. Son # s.
+250	BARRICADA
+251	¡Lluvia de monedas! Un escudo sujeta el disco, que tiene PERFORAR toda la fase y atraviesa los bloques. Rompe bloques sin dejar que el disco toque el escudo para subir el combo y atrapa las monedas con la plataforma. Son # s.
+252	BAJA
+253	MEDIA
+254	ALTA
+255	BAJO
+256	MEDIO
+257	ALTO
+258	BIENVENIDO
+259	Rompe los bloques. No dejes caer el disco.
+260	MOVER
+261	Arrastra el dedo para mover.
+262	LANZAR
+263	Suelta el dedo para lanzar.
+264	BLOQUES
+265	Los más claros aguantan más golpes.
+266	ÁNGULO
+267	Las puntas inclinan el disco.
+268	CÁPSULAS
+269	Las redondas ayudan. Las que parpadean estorban.
+270	CAPÍTULOS
+271	Cada capítulo tiene una mecánica nueva y un jefe.
+272	NUEVO RÉCORD DE LA FASE
+273	ACTIVADA
+274	DESACTIVADA
+275	SENSIBILIDAD
+276	CALIDAD
+277	PERSONAL.
+278	MODO DEV
+279	PROGRESO BORRADO
+280	EFECTOS
+281	ACTIVADOS
+282	DESACTIVADOS
+283	MÚSICA
+284	VIBRACIÓN
+285	VER
+286	CRÉDITOS
+287	ABRIR
+288	BORRAR PROGRESO
+289	¿CONFIRMAR?
+290	BORRAR
+291	GANA LA FASE ## PARA DESBLOQUEAR
+292	CHIPS INSUFICIENTES
+293	MEJORADO
+294	COMPRADO
+295	ACTIVOS
+296	PASIVOS
+297	MEJORAR
+298	COMPRAR
+299	EQUIPADO
+300	EQUIPAR
+301	PERK PASIVO
+302	PERK ACTIVO
+303	Equipa # pasivo
+304	funciona todo el tiempo.
+305	Equipa # activo
+306	se carga rompiendo bloques.
+307	NUEVA FORMA DESBLOQUEADA
+308	MEJORA
+309	COMPRA
+310	PERKS PASIVOS
+311	PERKS ACTIVOS
+312	PARA COMPRAR
+313	DESDE
+314	PUEDES COMPRAR
+315	VOLVER
+316	Los chips compran perks en el menú BREAKERS.
+317	# por bloque, # por fase, # por jefe.
+318	Se carga rompiendo bloques. Toca #× para usarlo.
+319	Funciona todo el tiempo, sin activarlo.
+320	# niveles por perk. El ! avisa cuando puedes comprar.
+321	PERKS DESBLOQUEADOS
+322	Ya tienes chips para gastar. ¿Quieres personalizar tu plataforma ahora?
+323	JEFE DERROTADO
+324	DESPUÉS
+325	PERSONALIZAR
+326	ENTENDIDO
+327	SALTAR
+328	FORMA
+329	COLORES
+330	EMBLEMA
+331	DISCO
+332	ESTELA
+333	DERROTA A
+334	EL JEFE DEL CAPÍTULO
+335	MONEDAS INSUFICIENTES
+336	PUNTEADA
+337	DETALLES
+338	DESVÍO
+339	BLOQUEADO
+340	PARA DESBLOQUEAR
+341	A veces caen monedas de los bloques. Atrápalas con la plataforma.
+342	# CORAZONES
+343	¡DUPLICADAS!
+344	ANUNCIO DE PRUEBA
+345	RECOMPENSA EN
+346	EL JUEGO QUE DIO ORIGEN A NEON BREAKER
+347	LADRILLO, CONCRETO Y BOLA DE DEMOLICIÓN
+348	JUEGA QUEBRABLOCO
+349	TU DINERO TRABAJA. TÚ TAMBIÉN.
+350	ABRE TU CUENTA EN LA TORRE AURUM
+351	*tasas sujetas a la aprobación de EL SISTEMA
+352	CAFÉ DE MADRUGADA
+353	PARA QUIEN PROGRAMA A LAS # DE LA MAÑANA
+354	SE ENFRÍA MIENTRAS DEPURAS
+355	una computadora vieja en el cuarto del fondo.
+356	internet se cae cada vez que llueve.
+357	el CENTINELA vigila toda la calle,
+358	pero no me vio escribir la primera línea.
+359	una hora de cíber cuesta mi almuerzo.
+360	pago, y escribo el juego en un rincón,
+361	al lado de quien solo quería jugar.
+362	la SINGULARIDAD lo atrae todo hacia ella.
+363	yo aprendí a esquivar.
+364	conseguí un empleo. ocho horas que son diez.
+365	el SUPERVISOR cuenta cada minuto mío.
+366	solo no cuenta los que guardo:
+367	el almuerzo, el bus, la fila del banco.
+368	el juego crece en esos ratos.
+369	las tres de la mañana. toda la casa duerme.
+370	el RELOJ CHECADOR dice que este tiempo
+371	no existe, porque nadie paga por él.
+372	es el único tiempo que es mío de verdad.
+373	es en él que el juego queda listo.
+374	la PATENTE quería encerrar mi idea
+375	y cobrarme alquiler por ella.
+376	entonces lo abrí todo:
+377	el código ahora es de quien lo quiera leer.
+378	no se puede encerrar lo que ya es de todos.
+379	alguien compartió el juego.
+380	después, mil personas más.
+381	de pronto la ciudad entera juega,
+382	y cada partida es un mensaje.
+383	sacaron el juego del aire.
+384	volvió en otra dirección.
+385	y en otra. y en otra.
+386	no se puede borrar una idea copiada.
+387	ya no soy solo yo.
+388	llega código de todas partes:
+389	gente que arregla, traduce, diseña fases.
+390	el juego se volvió una minga.
+391	la TORRE AURUM brilla al final de la calle.
+392	allá arriba, EL SISTEMA se cree seguro.
+393	falta una fase.
+394	y yo sé dónde es débil.
+395	EL SISTEMA cayó intentando reiniciarse.
+396	por un segundo, la ciudad quedó en silencio.
+397	después, las máquinas despertaron solas.
+398	sin nadie al mando, eligieron un bando.
+399	y no fue el nuestro.
+400	> cargando NEON FIGHTERS...
+401	> guardado. el juego sigue.
+402	> abriendo diario/#.txt
+403	CAPÍTULO
+404	*** FALLA CRÍTICA ***
+405	EL_SISTEMA.EXE dejó de responder.
+406	error #x#
+407	GANANCIA no encontrada
+408	> reiniciando EL SISTEMA...
+409	no hay SISTEMA que reiniciar.
+410	EL SISTEMA CAYÓ.
+411	solo parecía demasiado grande para caer.
+412	GRACIAS POR JUGAR
+413	(Matt McInerney), de Google Fonts
+414	SIL Open Font License #.
+415	Sonido del pato
+416	efecto libre de derechos, del canal Creative Commons Club (YouTube).
+417	gráficos, sonidos y música hechos con código; textos en la fuente del sistema.
+418	Inspiración
+419	los rompebloques clásicos y el neón de Tron.
+420	ARCHIVOS DE LOS JEFES
+421	toca un jefe derrotado para releer el diario
+422	Hecho por
+423	Desarrollado con vibe code
+424	versión
+425	© # Vinícius Costardi. Todos los derechos reservados.
+426	RECURSOS DE TERCEROS
+427	DE # A # LETRAS O NÚMEROS
+428	APODO GUARDADO
+429	GUARDAR
+430	CANCELAR
+431	AQUÍ
+432	GENERAL
+433	SEMANA
+434	APODO
+435	CLASIFICACIÓN
+436	ELIGE TU APODO
+437	de # a # letras o números, aparece en la clasificación online
+438	NINGUNA PARTIDA EN INFINITO AÚN
+439	jefe
+440	jefes
+441	Tiempo sobrevivido en el modo INFINITO.
+442	CLASIFICACIÓN ONLINE PRÓXIMAMENTE
+443	El servidor aún no está encendido.
+444	SIN CONEXIÓN CON LA CLASIFICACIÓN
+445	NADIE EN LA CLASIFICACIÓN AÚN
+446	Elige un apodo para aparecer aquí.
+447	TÚ
+448	Juega INFINITO para entrar en la clasificación.
+449	Contraseña del modo dev
+450	MODO DEV ACTIVADO
+451	CONTRASEÑA INCORRECTA
+452	El modo dev está activo.
+453	El modo dev está desactivado en OPCIONES.
+454	Escribe la contraseña
+455	⚠️ Toca de nuevo para borrar
+456	🗑️ Borrar progreso
+457	JUGAR
+458	OPCIONES
+459	JUGAR DE NUEVO
+460	INTENTAR DE NUEVO
+461	CONTRA LA IA
+462	# JUGADORES
+463	CONTINUAR
+464	REINICIAR
+465	DESACTIVAR
+466	MODO DEV DESACTIVADO
+467	CONFIRMAR
+468	MAPA
+469	GUÍA
+470	MONEDAS ×#
+471	SIGUIENTE CAPÍTULO
+472	CERRAR
+473	SALTAR TUTORIAL
+474	MODO INFINITO
+475	Sobrevive todo lo que puedas. Entran mecánicas nuevas con el tiempo y llega un jefe cada # minutos. ¿Dudas? GUÍA, en la pausa.
+476	MECÁNICA EN JUEGO
+477	CÁPSULA BUENA
+478	CÁPSULA MALA
+479	NUEVO
+480	CIUDAD
+481	MODO
+482	CÁPSULAS NUEVAS
+483	CONGELADO
+484	RÉCORD EN INFINITO
+485	ELIGE EL MODO
+486	EN EL MISMO CELULAR
+487	PAUSA
+488	NOVEDADES
+489	NADA NUEVO POR AHORA
+490	COLOR
+491	FIN DEL JUEGO
+492	RÉCORD DE LA FASE
+493	COMPLETADO
+494	NUEVA FORMA DE PLATAFORMA
+495	MIRA UN ANUNCIO PARA DUPLICAR LAS MONEDAS
+496	ARCO
+497	EQUILIBRADO
+498	CUCHILLA
+499	PRECISO
+500	AGRESIVO
+501	HERRADURA
+502	CURVA FUERTE
+503	ALA
+504	PUNTAS DEVUELVEN
+505	ONDA
+506	ONDULADO
+507	EMBUDO
+508	CENTRA
+509	ESCALÓN
+510	TRES ÁNGULOS
+511	MÁS ANCHO
+512	CORONA
+513	IMPREDECIBLE
+514	PULSO
+515	BRASA
+516	VENENO
+517	HIELO
+518	SISTEMA
+519	NINGUNO
+520	MIRA
+521	TRIÁNGULO
+522	HEXÁGONO
+523	RAYO
+524	FLECHAS
+525	GATITO
+526	PATITO
+527	PECECITO
+528	CIAN
+529	NARANJA
+530	ROJO
+531	VERDE
+532	VIOLETA
+533	AMARILLO
+534	ROSA
+535	BLANCO
+536	MAYOR
+537	PLATAFORMA MAYOR
+538	IA CON PLATAFORMA MAYOR
+539	MENOR
+540	LA IA SE ENCOGIÓ
+541	TU PLATAFORMA SE ENCOGIÓ
+542	EL OTRO SE ENCOGIÓ
+543	VELOZ
+544	TUS DISCOS MÁS RÁPIDOS
+545	DISCOS DE LA IA MÁS RÁPIDOS
+546	IA CON ESCUDO
+547	# DISCO
+548	UN DISCO MÁS
+549	LA IA LANZÓ OTRO DISCO
+550	INVIERTE
+551	IA CON CONTROL INVERTIDO
+552	TU CONTROL SE INVIRTIÓ
+553	EL OTRO QUEDÓ INVERTIDO
+554	DISCO PERFORANTE
+555	DISCO DE LA IA PERFORANTE
+556	¡PUNTO!
+557	NUEVA TANDA EN
+558	J# GANÓ
+559	EL OTRO SE QUEDÓ SIN VIDAS
+560	VICTORIA
+561	DERROTA
+562	LA IA SE QUEDÓ SIN VIDAS
+563	LA IA GANÓ ESTA
+564	FASE BONUS
+565	VICTORIAS
+566	DERROTAS
+567	IDIOMA
+568	DERROTA A {} PARA DESBLOQUEAR
+569	EL JEFE DEL CAPÍTULO #
+570	# PERKS PASIVOS PARA COMPRAR
+571	# PERKS ACTIVOS PARA COMPRAR
+572	y
+573	El resto
+574	Fuente Orbitron
+575	MENÚ
+576	TUTORIAL
+577	NORMAL
+578	CAPÍTULO #
+579	registro #

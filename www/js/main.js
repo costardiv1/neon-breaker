@@ -1,3 +1,4 @@
+import { tr, raw, keep, LANGS, getLang, setLang, missed } from './i18n.js';   // first: every canvas text goes through it
 import { view, rgba, mix, roundRectPath, neonStroke, neonTitle, glowText, drawSprite, TAU, drawVirus, drawHeart } from './render.js';
 import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon, gfx, HIT_T, coinSprite, DISCS, TRAILS, discSprite, drawTrail, trimTrail, clearSprites, tierTone, dropSprite, fmtTime, drawChipIcon } from './game.js';
 import { drawDemo, hasDemo } from './demo.js';
@@ -22,7 +23,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.13.2';
+export const VERSION = '1.14.0';
 
 let H = 1280;
 let safeTop = 0;
@@ -299,7 +300,7 @@ game.mechIcon = drawMechIcon;   // ATUALIZAÇÃO shows the next mechanic's icon
 game.wallet = () => coins;
 game.chipWallet = () => chips;
 game.setColor(col());
-window.__nb = { game, render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; } }; // debug handle
+window.__nb = { game, render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; }, lang: (c) => (c ? setLang(c).then(langChanged) : getLang()), missed }; // debug handle
 
 // Without "unlock everything", a platform piece the player doesn't own goes back to a free one
 // (the dev mode may have picked anything).
@@ -454,6 +455,10 @@ function optionRows() {
         const i = neonIndex(), n = NEON.length;
         presetGfx({ glow: NEON[i < 0 ? 2 : (i + d + n) % n].v });
       }, wide: true },
+      { label: 'IDIOMA', icon: 'lang', val: () => (LANGS.find((l) => l.code === getLang()) || LANGS[0]).name, step: (d) => {
+        const n = LANGS.length, i = Math.max(0, LANGS.findIndex((l) => l.code === getLang()));
+        setLang(LANGS[(i + d + n) % n].code).then(langChanged);
+      }, wide: true },
     ];
     if (opts.dev || opts.devKnown) {   // the dev settings are in the floating panel
       rows.push({ label: 'MODO DEV', icon: 'dev', val: () => onOff(opts.dev), tap: () => { opts.dev = !opts.dev; } });
@@ -482,12 +487,12 @@ function optionIcons() {
   const done = (fn) => () => { fn(); applyOpts(); };
   // every button the same: a rectangle with the icon, the name and, under it, the value;
   // the settings with a value change with the arrows on each side (each half of the button)
-  const [sens, quality, neon, ...dev] = optionRows();
+  const [sens, quality, neon, lang, ...dev] = optionRows();
   const all = [
     { label: 'EFEITOS', fn: done(toggleSfx), icon: sfx.enabled ? 'sfx' : 'sfxOff', dim: !sfx.enabled, val: sfx.enabled ? 'LIGADOS' : 'DESLIGADOS', sw: sfx.enabled },
     { label: 'MÚSICA', fn: done(toggleMusic), icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, val: onOff(sfx.musicOn, true), sw: sfx.musicOn },
     { label: 'VIBRAÇÃO', fn: done(() => { opts.vibe = !opts.vibe; }), icon: opts.vibe ? 'vibe' : 'vibeOff', dim: !opts.vibe, val: onOff(opts.vibe, true), sw: opts.vibe },
-    ...[sens, quality, neon].map((row) => ({ label: row.label, icon: row.icon, val: row.val(), step: (d) => done(() => row.step(d)) })),
+    ...[sens, quality, neon, lang].map((row) => ({ label: row.label, icon: row.icon, val: row.val(), step: (d) => done(() => row.step(d)) })),
     { label: 'TUTORIAL', fn: () => openTutView(0), icon: 'help', val: 'VER' },
     { label: 'CRÉDITOS', fn: () => setScene('credits'), icon: 'star', val: 'ABRIR' },
     // the first tap arms it (for 3 s), the second wipes everything
@@ -1457,7 +1462,7 @@ let story = { w: 0, t0: 0, lines: [], skip: false };
 function startStory(w, back = null) {
   const body = STORY[w] || [];
   const end = w === STORY.length - 1 ? ['> qua.', '> carregando NEON FIGHTERS...'] : ['> salvo. o jogo continua.'];
-  const lines = ['> abrindo diario/' + String(w + 1).padStart(2, '0') + '.txt', ''].concat(body, [''], end);
+  const lines = ['> abrindo diario/' + String(w + 1).padStart(2, '0') + '.txt', ''].concat(body, [''], end).map(tr);   // translated before it is typed
   story = { w, back, t0: performance.now() / 1000, lines, skip: false, total: lines.reduce((a, l) => a + l.length + 6, 0) };
   setScene('story');
 }
@@ -1475,8 +1480,8 @@ function renderStory(c, now) {
     if (left <= 0) break;
     const shown = ln.slice(0, Math.max(0, Math.floor(left)));
     c.fillStyle = ln.startsWith('>') ? rgba(k, 0.95) : '#c8c8c8';
-    c.fillText(shown, 40, y);
-    cx = 40 + c.measureText(shown).width + 4; cy = y;
+    raw(() => { c.fillText(shown, 40, y); cx = 40 + c.measureText(shown).width + 4; });   // already translated
+    cy = y;
     left -= ln.length + 6;   // a short pause at the end of each line
     y += 41;
   }
@@ -1568,6 +1573,7 @@ const CREDITS = [
 ];
 // wraps a bold lead + regular text; returns the y after the last line
 function richWrap(c, lead, rest, x, y, maxW, size, lh) {
+  lead = tr(lead); rest = tr(rest);
   const words = [];
   for (const w of lead.split(' ')) words.push([w, 700]);
   rest.split(' ').forEach((w, i) => { if (i === 0 && words.length) words[words.length - 1][0] += w; else words.push([w, 400]); });
@@ -1575,10 +1581,10 @@ function richWrap(c, lead, rest, x, y, maxW, size, lh) {
   c.textAlign = 'left';
   for (const [w, wt] of words) {
     c.font = `${wt} ${size}px ${BODY_FONT}`;
-    const ww = c.measureText(w + ' ').width;
+    const ww = raw(() => c.measureText(w + ' ').width);   // the words are already translated
     if (cx + ww - x > maxW && cx > x) { cx = x; y += lh; }
     c.fillStyle = wt === 700 ? '#ffffff' : 'rgba(255,255,255,0.78)';
-    c.fillText(w, cx, y);
+    raw(() => c.fillText(w, cx, y));
     cx += ww;
   }
   return y + lh;
@@ -1701,7 +1707,7 @@ function showNameInput(on) {
     nameInput.autocomplete = 'off';
     nameInput.spellcheck = false;
     nameInput.maxLength = 10;
-    nameInput.setAttribute('aria-label', 'Apelido');
+    nameInput.setAttribute('aria-label', tr('APELIDO'));
     nameInput.style.cssText = 'position:fixed;z-index:5;display:none;box-sizing:border-box;background:#000;color:#fff;text-align:center;text-transform:uppercase;'
       + 'font-family:Orbitron,"Segoe UI",sans-serif;letter-spacing:0.2em;outline:none;border-radius:12px;padding:0 12px;';
     nameInput.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') saveName(); });
@@ -1961,6 +1967,13 @@ function drawMenuIcon(c, kind, x, y, k) {
     c.moveTo(x - 9, y - 3); c.lineTo(x - 3, y + 3); c.lineTo(x + 9, y - 9);
     c.lineCap = 'round'; c.lineJoin = 'round';
     neonStroke(c, k, k, 3, x - 22, y, x + 22, y, 0.8);
+  } else if (kind === 'lang') {   // a globe
+    c.arc(x, y, 17, 0, TAU);
+    c.moveTo(x - 17, y); c.lineTo(x + 17, y);
+    c.moveTo(x - 14, y - 9); c.lineTo(x + 14, y - 9); c.moveTo(x - 14, y + 9); c.lineTo(x + 14, y + 9);
+    c.moveTo(x + 7, y); c.ellipse(x, y, 7, 17, 0, 0, TAU);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    neonStroke(c, k, k, 3, x - 22, y, x + 22, y, 0.8);
   } else if (kind === 'neon') {   // a light bulb
     c.arc(x, y - 6, 13, Math.PI * 0.8, Math.PI * 2.2);
     c.lineTo(x + 6, y + 12); c.lineTo(x - 6, y + 12); c.closePath();
@@ -2090,7 +2103,7 @@ function showGateInput(on) {
     gateInput.autocomplete = 'off';
     gateInput.spellcheck = false;
     gateInput.maxLength = 16;
-    gateInput.setAttribute('aria-label', 'Senha do modo dev');
+    gateInput.setAttribute('aria-label', tr('Senha do modo dev'));
     gateInput.style.cssText = 'position:fixed;z-index:5;display:none;box-sizing:border-box;background:#000;color:#fff;text-align:center;'
       + 'font-family:Orbitron,"Segoe UI",sans-serif;letter-spacing:0.3em;outline:none;border-radius:12px;padding:0 12px;';
     gateInput.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') tryDevPassword(); });
@@ -2680,14 +2693,14 @@ function renderDemo(c) {
 
 // ---------- drawing ----------
 function wrap(c, text, maxW) {
-  const words = text.split(' ');
+  const words = tr(text).split(' ');   // translated whole, before it is cut into lines
   const lines = [];
   let cur = '';
   for (const w of words) {
     const t = cur ? cur + ' ' + w : w;
-    if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    if (raw(() => c.measureText(t).width) > maxW && cur) { lines.push(keep(cur)); cur = w; } else cur = t;
   }
-  if (cur) lines.push(cur);
+  if (cur) lines.push(keep(cur));
   return lines;
 }
 
@@ -3244,6 +3257,7 @@ function fountainLive(c, x, y, now, alpha) {
 }
 
 let isoLayerCache = null;
+function langChanged() { isoLayerCache = null; isoCache = null; }
 function isoLayer() {
   const k = col(), D = isoData();
   const res = Math.min(view.res, 1.6);
