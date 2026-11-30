@@ -572,4 +572,4 @@ export default {"SENTINELA":"SENTINEL",
 "CAPÍTULO #":"CHAPTER #",
 "registro #":"log #",
 "AGRADECIMENTOS":"THANKS",
-"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"To my sister, who supported me from the very start; to the teachers at IFPR, especially Iara and Goiano; and to my cats, Amuno and Kiki."};
+"À minha irmã Nubia, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"To my sister Nubia, who supported me from the very start; to the teachers at IFPR, especially Iara and Goiano; and to my cats, Amuno and Kiki."};

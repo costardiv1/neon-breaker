@@ -11,6 +11,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Em português, tudo continua igual.
 - [ ] Textos longos (alemão) cabem nos botões e cartões.
 - [x] CRÉDITOS rola com o dedo e o texto some atrás do VOLTAR; GitHub e Instagram embaixo dos AGRADECIMENTOS. *(testado pelo Claude)*
+- [x] AGRADECIMENTOS com o nome da irmã (Nubia) nos 8 idiomas. *(testado pelo Claude)*
 - [ ] No celular, a rolagem dos CRÉDITOS com o dedo fica suave e tocar num chefão ainda abre o diário.
 
 ## 1.13.2 (30/11/2026)

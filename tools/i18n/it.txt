@@ -578,4 +578,4 @@
 578	CAPITOLO #
 579	voce #
 580	RINGRAZIAMENTI
-581	A mia sorella, che mi ha sostenuto fin dall'inizio; ai professori dell'IFPR, in particolare Iara e Goiano; e ai miei gatti, Amuno e Kiki.
+581	A mia sorella Nubia, che mi ha sostenuto fin dall'inizio; ai professori dell'IFPR, in particolare Iara e Goiano; e ai miei gatti, Amuno e Kiki.

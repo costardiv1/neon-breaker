@@ -1663,7 +1663,7 @@ function creditButtons() {
   list.push(backBtn('VOLTAR', () => setScene('options')));
   return list;
 }
-const THANKS = 'À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.';
+const THANKS = 'À minha irmã Nubia, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.';
 var creditsEnd = 1000;   // var: may be read before this line runs; where the credits text ends (page coordinates)
 var credScroll = 0;      // CRÉDITOS scrolls: the page slides up and goes behind VOLTAR
 var credDrag = null;

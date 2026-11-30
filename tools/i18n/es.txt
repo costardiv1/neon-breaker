@@ -578,4 +578,4 @@
 578	CAPÍTULO #
 579	registro #
 580	AGRADECIMIENTOS
-581	A mi hermana, que me apoyó desde el principio; a los profesores del IFPR, en especial Iara y Goiano; y a mis gatos, Amuno y Kiki.
+581	A mi hermana Nubia, que me apoyó desde el principio; a los profesores del IFPR, en especial Iara y Goiano; y a mis gatos, Amuno y Kiki.
