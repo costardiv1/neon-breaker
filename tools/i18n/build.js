@@ -1,6 +1,6 @@
 // node build.js <outdir> : checks every <code>.txt against keys.txt and writes <outdir>/<code>.js
 const fs = require('fs'), path = require('path');
-const keys = fs.readFileSync(path.join(__dirname, 'keys.txt'), 'utf8').split('\n').filter((l) => l !== '');
+const keys = fs.readFileSync(path.join(__dirname, 'keys.txt'), 'utf8').split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l !== '');
 const outDir = process.argv[2];
 let bad = 0;
 const cnt = (s, t) => s.split(t).length - 1;
