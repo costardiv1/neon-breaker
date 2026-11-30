@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.costardiv1.neonbreaker",
+  "appName": "Neon Breaker",
+  "webDir": "www",
+  "android": { "backgroundColor": "#000000" }
+}

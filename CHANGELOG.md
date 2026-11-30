@@ -2,6 +2,19 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.15.0] · 30/11/2026 · O app Android
+
+### Adicionado
+
+- Versão Android do jogo para a Google Play, com o ícone do pato e tela de abertura em preto.
+- No app, MOEDAS ×2 e +3 CORAÇÕES mostram um anúncio premiado de verdade (AdMob). Se não houver anúncio, aparece o de teste do jogo e o prêmio vem do mesmo jeito. No site nada muda.
+- Botão voltar do Android: pausa a fase, continua na tela de pausa, faz o VOLTAR das outras telas e, no menu, deixa o jogo em segundo plano.
+- Política de privacidade, em português e inglês, numa página do site.
+
+### Alterado
+
+- No app da loja não existe MODO DEV.
+
 ## [1.14.0] · 30/11/2026 · Neon Breaker em 8 idiomas
 
 ### Adicionado

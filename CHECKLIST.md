@@ -2,6 +2,17 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.15.0 (30/11/2026)
+
+- [x] O app abre no emulador, com ícone e tela de abertura. *(testado pelo Claude)*
+- [x] +3 CORAÇÕES no app mostra o anúncio de teste do Google e, depois de fechar, a fase volta com 3 corações. *(testado pelo Claude)*
+- [ ] MOEDAS ×2 no app mostra o anúncio e dobra as moedas; fechar o anúncio antes do fim não dá o prêmio.
+- [x] Botão voltar: pausa a fase, continua na pausa, VOLTAR no mapa e, no menu, o jogo vai para segundo plano sem perder nada. *(testado pelo Claude)*
+- [x] GitHub e Instagram nos CRÉDITOS abrem o navegador do celular. *(testado pelo Claude)*
+- [ ] No app, 5 toques na versão não abrem o MODO DEV; no site continua abrindo.
+- [ ] No celular de verdade, o jogo roda liso (FPS) e o som para ao sair do app.
+- [ ] A página de privacidade abre no site.
+
 ## 1.14.0 (30/11/2026)
 
 - [x] OPÇÕES › IDIOMA troca o idioma na hora, com as setas. *(testado pelo Claude)*

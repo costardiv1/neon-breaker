@@ -11,6 +11,8 @@ import { createDevPanel } from './devpanel.js';
 import { ONLINE, submitRun, fetchTop, getName, setName, NAME_RE } from './online.js';
 import { Fighters } from './fighters.js';
 import { Versus } from './versus.js';
+import { realAds, showReward } from './ads.js';
+import { onBack, minimize, isApp } from './native.js';
 
 // ---------- persistence ----------
 const store = {
@@ -23,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.14.0';
+export const VERSION = '1.15.0';
 
 let H = 1280;
 let safeTop = 0;
@@ -86,6 +88,7 @@ const DROP_STEPS = [0, 0.13, 0.25, 0.5, 1];   // random drops on common bricks (
 const opts = Object.assign({ vibe: true, sens: 1.25, dev: false, inf: false, speed: 1, startStage: 0, fps: false, drop: 0, unlock: false },
   store.get('opts', {}));
 if (oldLayout || !(opts.startStage >= 0 && opts.startStage < TOTAL_STAGES)) opts.startStage = 0;
+if (isApp) Object.assign(opts, { dev: false, devKnown: false, inf: false, speed: 1, startStage: 0, drop: 0, unlock: false });   // the Play Store app has no MODO DEV
 
 // graphics quality (dev panel > VISUAL). Phones start lighter: less neon glow,
 // lower render resolution and fewer particles.
@@ -1212,7 +1215,21 @@ const AD_T = 5;   // seconds before the ad can be closed
 const ADS = ['quebrabloco', 'aurum', 'cafe'];
 let reward = null;   // { n: coins won, back: scene to return to, done }
 let ad = null, adN = 0;
-function startAd(revive = false) { ad = { kind: ADS[adN++ % ADS.length], t0: performance.now() / 1000, revive }; setScene('ad'); }
+function houseAd(revive) { ad = { kind: ADS[adN++ % ADS.length], t0: performance.now() / 1000, revive }; setScene('ad'); }
+// in the Android app a real AdMob ad plays on top; if none can be shown, the made-up one plays instead
+function startAd(revive = false) {
+  revive = revive === true;
+  if (!realAds) { houseAd(revive); return; }
+  if (ad) return;
+  const back = scene;
+  ad = { native: true, t0: Infinity, revive };
+  setScene('ad');
+  showReward().then((r) => {
+    if (r === 'rewarded') finishAd();
+    else if (r === 'failed') houseAd(revive);
+    else { ad = null; setScene(back); }   // closed early: no prize
+  });
+}
 // on FIM DE JOGO in the campaign, once per try: an ad brings the 3 hearts back and the stage goes on
 let lifeAd = false;
 const canLifeAd = () => !game.endless && !game.bonus && !lifeAd;
@@ -1248,6 +1265,11 @@ function renderCoinsWon(c, y, k) {
 }
 
 function renderAd(c, now) {
+  if (ad.native) {   // the real ad is on top of the game; this shows only while it loads
+    c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    glowText(c, 'CARREGANDO', W / 2, H / 2, 18, '#ffffff', col(), 'center', 700, 4);
+    return;
+  }
   const t = now - ad.t0, left = Math.ceil(AD_T - t);
   c.save();
   if (ad.kind === 'quebrabloco') adQuebrabloco(c, t);
@@ -2551,8 +2573,8 @@ canvas.addEventListener('pointerdown', (e) => {
     drag = { id: e.pointerId, lastX: p.x, type: e.pointerType };
     game.paddle.tx = game.mirror ? W - p.x : p.x;   // the platform rushes to where the finger touched, then follows the drag
   } else {
-    // secret: 5 taps on the version number open the dev mode gate
-    if (scene === 'menu' && p.x > W - 150 && p.y > H - 60) {
+    // secret: 5 taps on the version number open the dev mode gate (only on the site: the Play Store app has no MODO DEV)
+    if (scene === 'menu' && !isApp && p.x > W - 150 && p.y > H - 60) {
       const tn = performance.now();
       verTaps.n = tn - verTaps.t < 1500 ? verTaps.n + 1 : 1;
       verTaps.t = tn;
@@ -2648,6 +2670,17 @@ window.addEventListener('keyup', (e) => {
   if (e.key === 'ArrowRight' || e.key === 'd') game.keys.right = false;
 });
 
+// Android back button: pauses a running game, CONTINUAR on a pause screen, otherwise the screen's VOLTAR; on the menu it leaves the game in the background
+onBack(() => {
+  if (scene === 'play' || (scene === 'fighters' && fighters && fighters.state === 'play') || (scene === 'versus' && versus && versus.state === 'play')) {
+    onFocusChange(false); sfx.setFocus(true); sfx.click(); return;
+  }
+  if (scene === 'menu') { minimize(); return; }
+  if (scene === 'ad') return;   // a running ad finishes or closes on its own button
+  const pick = (f) => buttons.find((x) => x.fn && f(x));
+  const b = pick((x) => x.label === 'CONTINUAR' || x.back) || pick((x) => x.label === 'MAPA') || pick((x) => x.label === 'MENU') || (scene === 'card' ? { fn: closeCard } : null);
+  if (b) { sfx.click(); b.fn(); }
+});
 function onFocusChange(on) {
   sfx.setFocus(on);
   if (!on && scene === 'play') setScene('pause');
