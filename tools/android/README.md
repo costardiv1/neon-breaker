@@ -29,10 +29,12 @@ O nome do pacote é `io.github.costardiv1.neonbreaker` e não pode mudar depois 
 ## AdMob
 
 Os anúncios com prêmio (MOEDAS ×2 e +3 CORAÇÕES) usam o AdMob no app; no site continuam os anúncios de mentira.
-Por enquanto estão os ids de TESTE do Google. Antes de publicar, trocar pelos ids reais da conta AdMob:
+Já estão os ids reais da conta AdMob (editor pub-1540551645874926):
 
-- `www/js/ads.js`: `REWARD_ID` (bloco de anúncio "Premiado") e `TESTING = false`;
-- `android/app/src/main/AndroidManifest.xml`: `APPLICATION_ID` (id do app no AdMob, com `~`).
+- `www/js/ads.js`: `REWARD_ID` = bloco "Premiado" `ca-app-pub-1540551645874926/3768172735`; `TESTING = true` volta aos anúncios de teste do Google;
+- `android/app/src/main/AndroidManifest.xml`: `APPLICATION_ID` = `ca-app-pub-1540551645874926~7707417748`.
+
+Nunca toque nos seus próprios anúncios reais: o AdMob pode bloquear a conta. Para testar no seu celular, cadastre-o em AdMob › Configurações › Dispositivos de teste.
 
 ## app-ads.txt (AdMob)
 
@@ -40,11 +42,10 @@ O AdMob confere se o app é seu lendo um arquivo `app-ads.txt` na **raiz** do si
 (o site informado no Play Console). Como o jogo fica em `costardiv1.github.io/neon-breaker/`, a raiz é outro repositório:
 
 1. No GitHub, criar o repositório público **costardiv1.github.io**.
-2. Colocar nele um arquivo `app-ads.txt` com esta linha, trocando o número pelo seu ID de editor do AdMob
-   (AdMob › Configurações › Informações da conta, começa com `pub-`):
+2. Colocar nele um arquivo `app-ads.txt` com esta linha:
 
    ```
-   google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+   google.com, pub-1540551645874926, DIRECT, f08c47fec0942fa0
    ```
 
 3. Esperar o GitHub Pages publicar (abre em https://costardiv1.github.io/app-ads.txt).

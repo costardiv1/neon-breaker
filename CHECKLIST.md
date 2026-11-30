@@ -12,6 +12,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] No app, 5 toques na versão não abrem o MODO DEV; no site continua abrindo.
 - [ ] No celular de verdade, o jogo roda liso (FPS) e o som para ao sair do app.
 - [ ] A página de privacidade abre no site.
+- [ ] Com os ids reais do AdMob, o anúncio carrega no app (cadastre o celular como dispositivo de teste e não toque nos anúncios reais).
 
 ## 1.14.0 (30/11/2026)
 

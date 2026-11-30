@@ -1,11 +1,11 @@
 // Real rewarded ads (AdMob) when the game runs as the Android app. On the web there is no
 // ad account, so main.js keeps showing its made-up "ANÚNCIO DE TESTE" screens.
 //
-// The ids below are Google's public TEST ids: they always show a sample ad and pay nothing.
-// Before publishing, swap REWARD_ID (and the APPLICATION_ID in android/app/src/main/AndroidManifest.xml)
-// for the real ones from the AdMob account, and set TESTING to false.
-const REWARD_ID = 'ca-app-pub-3940256099942544/5224354917';
-const TESTING = true;
+// Real AdMob ids (account pub-1540551645874926). The app id is in android/app/src/main/AndroidManifest.xml.
+// To try ads without risking the account, set TESTING to true: Google then serves sample ads that pay nothing.
+// Never tap your own real ads.
+const REWARD_ID = 'ca-app-pub-1540551645874926/3768172735';
+const TESTING = false;
 
 const Cap = window.Capacitor;
 let AdMob = null;

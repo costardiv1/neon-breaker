@@ -14,6 +14,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 ### Alterado
 
 - No app da loja não existe MODO DEV.
+- Os anúncios do app passam a ser os reais, da conta AdMob do jogo.
 
 ## [1.14.0] · 30/11/2026 · Neon Breaker em 8 idiomas
 
