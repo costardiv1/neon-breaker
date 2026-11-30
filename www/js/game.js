@@ -2117,7 +2117,7 @@ export class Game {
     this.balls = [];
     this.drops = []; this.bolts = []; this.missiles = []; this.shots = [];
     this.collectCoins();
-    const bonus = this.endless ? 10 : 20 + 5 * this.stage.w;   // bosses pay in coins too (less in INFINITO)
+    const bonus = this.endless ? 8 : 15 + 3 * this.stage.w;   // bosses pay in coins too (less in INFINITO)
     this.stageCoins += bonus;
     this.emit('coin', bonus);
     this.float('+' + bonus + ' MOEDAS', boss.cx, boss.cy + 110, 26);

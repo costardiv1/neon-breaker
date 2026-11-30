@@ -332,6 +332,8 @@ let drag = null;
 const IN_GAME = ['play', 'pause', 'over', 'card', 'world', 'crash', 'story', 'reward', 'ad', 'guide', 'fighters', 'fpause', 'versus', 'vpause'];
 function setScene(s) {
   if (s !== 'play') saveChips();
+  // a RELÂMPAGO still on screen when the stage ends (the hit that finished a boss) would stay frozen behind the end screens
+  if (s !== 'play' && s !== 'pause' && s !== 'guide' && game.abil && game.abil.type === 'bolt') game.abil = null;
   if (s === 'map' && scene !== 'map') focusMap();
   if (scene === 'map' && s !== 'map') store.set('mapY', Math.round(mapScroll));   // the map remembers where it was
   if (s === 'plat' && scene !== 'plat') openPlat();

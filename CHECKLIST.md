@@ -10,6 +10,8 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] O rastro do disco some por igual numa reta longa e nas curvas da gravidade, sem bolinhas. *(testado pelo Claude)*
 - [ ] No celular, o rastro perto da SINGULARIDADE (2-5) e depois de bater na parede ficou igual ao resto.
 - [ ] Depois de reinstalar o app, a tela de abertura mostra o patinho.
+- [x] Matando o chefão com o RELÂMPAGO, a tela CONCLUÍDO fica sem o raio congelado. *(testado pelo Claude)*
+- [ ] Chefões pagam menos moedas (SINGULARIDADE: 18, ou 36 com o anúncio).
 
 ## 1.13.1 (27/11/2026)
 
