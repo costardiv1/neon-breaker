@@ -542,4 +542,6 @@ export default {"SENTINELA":"SENTINELLA",
 "Fonte Orbitron":"Font Orbitron",
 "NORMAL":"NORMALE",
 "CAPÍTULO #":"CAPITOLO #",
-"registro #":"voce #"};
+"registro #":"voce #",
+"AGRADECIMENTOS":"RINGRAZIAMENTI",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"A mia sorella, che mi ha sostenuto fin dall'inizio; ai professori dell'IFPR, in particolare Iara e Goiano; e ai miei gatti, Amuno e Kiki."};

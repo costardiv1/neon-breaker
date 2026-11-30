@@ -577,3 +577,5 @@
 577	NORMAL
 578	CHAPITRE #
 579	entrée #
+580	REMERCIEMENTS
+581	À ma sœur, qui me soutient depuis le début ; aux professeurs de l'IFPR, en particulier Iara et Goiano ; et à mes chats, Amuno et Kiki.

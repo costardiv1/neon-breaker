@@ -494,7 +494,7 @@ function optionIcons() {
     { label: 'VIBRAÇÃO', fn: done(() => { opts.vibe = !opts.vibe; }), icon: opts.vibe ? 'vibe' : 'vibeOff', dim: !opts.vibe, val: onOff(opts.vibe, true), sw: opts.vibe },
     ...[sens, quality, neon, lang].map((row) => ({ label: row.label, icon: row.icon, val: row.val(), step: (d) => done(() => row.step(d)) })),
     { label: 'TUTORIAL', fn: () => openTutView(0), icon: 'help', val: 'VER' },
-    { label: 'CRÉDITOS', fn: () => setScene('credits'), icon: 'star', val: 'ABRIR' },
+    { label: 'CRÉDITOS', fn: () => { credScroll = 0; setScene('credits'); }, icon: 'star', val: 'ABRIR' },
     // the first tap arms it (for 3 s), the second wipes everything
     { label: 'RESETAR PROGRESSO', icon: 'trash', val: performance.now() - resetArm < 3000 ? 'CONFIRMAR?' : 'ZERAR', fn: () => {
       if (performance.now() - resetArm < 3000) { resetArm = 0; resetProgress(); } else resetArm = performance.now();
@@ -1650,14 +1650,32 @@ function creditButtons() {
     list.push({ x: x0 + (w % ARCH_COLS) * (ARCH_S + ARCH_GAP), y: safeTop + 232 + Math.floor(w / ARCH_COLS) * (ARCH_S + ARCH_GAP), w: ARCH_S, h: ARCH_S,
       label: '', arch: bossOf(w), fn: ok ? () => startStory(w, 'credits') : null, off: !ok });
   }
-  const ly = H - 100;   // on each side of VOLTAR, so they never cover the credits on short screens
-  list.push({ x: cx - 44 - 205, y: ly - 44, w: 88, h: 88, label: 'GITHUB', icon: 'github', fn: () => openUrl(REPO_URL) });
-  list.push({ x: cx - 44 + 205, y: ly - 44, w: 88, h: 88, label: 'INSTAGRAM', icon: 'insta', fn: () => openUrl(INSTA_URL) });
+  // under the credits text, side by side
+  const top = creditsEnd + 24;
+  list.push({ x: cx - 44 - 80, y: top, w: 88, h: 88, label: 'GITHUB', icon: 'github', fn: () => openUrl(REPO_URL) });
+  list.push({ x: cx - 44 + 80, y: top, w: 88, h: 88, label: 'INSTAGRAM', icon: 'insta', fn: () => openUrl(INSTA_URL) });
+  // they all scroll with the page; behind VOLTAR (or above the screen) they can't be tapped
+  const bot = credBottom();
+  for (const b of list) {
+    b.y -= credScroll; b.clip = bot;
+    if (b.y + b.h * 0.5 > bot || b.y + b.h < 0) b.fn = null;
+  }
   list.push(backBtn('VOLTAR', () => setScene('options')));
   return list;
 }
+const THANKS = 'À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.';
+var creditsEnd = 1000;   // var: may be read before this line runs; where the credits text ends (page coordinates)
+var credScroll = 0;      // CRÉDITOS scrolls: the page slides up and goes behind VOLTAR
+var credDrag = null;
+const credBottom = () => H - 134 - 14;   // the page is cut here, just above VOLTAR
+const credMax = () => Math.max(0, creditsEnd + 24 + 88 + 40 + 60 - credBottom());   // down past the labels under GITHUB / INSTAGRAM, clear of the fade
+const clampCred = (v) => Math.max(0, Math.min(credMax(), v));
 function renderCredits(c) {
   const k = col(), cx = W / 2;
+  credScroll = clampCred(credScroll);
+  c.save();
+  c.beginPath(); c.rect(0, 0, W, credBottom()); c.clip();
+  c.translate(0, -credScroll);
   neonTitle(c, 'CRÉDITOS', cx, safeTop + 105, 46, k, k, 12);
   glowText(c, 'ARQUIVOS DOS CHEFÕES', cx, safeTop + 180, 16, k, k, 'center', 700, 5);
   glowText(c, 'toque num chefão derrotado para reler o diário', cx, safeTop + 206, 13, rgba('#ffffff', 0.6), k, 'center', 500, 1);
@@ -1682,7 +1700,21 @@ function renderCredits(c) {
     c.beginPath(); c.arc(58, y - 2, 4, 0, TAU); c.fillStyle = '#ffffff'; c.fill();
     y = richWrap(c, lead, rest, 76, y, W - 76 - 52, 19, 27) + 10;
   }
+  y += 30;
+  glowText(c, 'AGRADECIMENTOS', cx, y, 16, k, k, 'center', 700, 5);
+  y += 40;
+  c.font = `400 19px ${BODY_FONT}`; c.fillStyle = 'rgba(255,255,255,0.78)'; c.textAlign = 'center';
+  for (const ln of wrap(c, THANKS, W - 120)) { c.fillText(ln, cx, y); y += 27; }
+  creditsEnd = y;
+  c.restore();
   c.textBaseline = 'alphabetic';
+}
+// the bottom edge of the page fades out into the black behind VOLTAR (drawn over the scrolled buttons)
+function credFade(c) {
+  if (credMax() <= 0) return;
+  const b = credBottom(), g = c.createLinearGradient(0, b - 70, 0, b);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+  c.fillStyle = g; c.fillRect(0, b - 70, W, 70);
 }
 
 // ---------- leaderboard ----------
@@ -2533,6 +2565,7 @@ canvas.addEventListener('pointerdown', (e) => {
     pressed = buttons.find((b) => b.fn && inside(b, p)) || null;
     swipe = scene === 'plat' && p.y > safeTop + 330 && p.y < H - 220 ? { x: p.x, y: p.y } : null;
     if (scene === 'map' && p.y > mapViewTop() && p.y < mapViewTop() + mapViewH()) mapDrag = { y: p.y, s0: mapScroll, moved: false };
+    if (scene === 'credits' && p.y < credBottom()) credDrag = { y: p.y, s0: credScroll, moved: false };
   }
 });
 
@@ -2542,6 +2575,12 @@ canvas.addEventListener('pointermove', (e) => {
     const dy = toLogical(e).y - mapDrag.y;
     if (Math.abs(dy) > 10) mapDrag.moved = true;
     if (mapDrag.moved) mapScroll = clampScroll(mapDrag.s0 - dy);
+    return;
+  }
+  if (scene === 'credits' && credDrag) {
+    const dy = toLogical(e).y - credDrag.y;
+    if (Math.abs(dy) > 10) credDrag.moved = true;
+    if (credDrag.moved) credScroll = clampCred(credDrag.s0 - dy);
     return;
   }
   if (scene === 'fighters' && fighters) { const q = toLogical(e); fighters.move(q.x, q.y, e.pointerType === 'mouse'); return; }
@@ -2565,6 +2604,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (scene === 'fighters' && fighters) fighters.release();
   if (scene === 'versus' && versus && (versus.state === 'play' || versus.endT < 1.4)) { versus.release(e.pointerId); return; }
   if (mapDrag) { const moved = mapDrag.moved; mapDrag = null; if (moved) { pressed = null; return; } }
+  if (credDrag) { const moved = credDrag.moved; credDrag = null; if (moved) { pressed = null; return; } }
   if (swipe && scene === 'plat') {
     const dx = p.x - swipe.x, dy = p.y - swipe.y;
     swipe = null;
@@ -2578,8 +2618,8 @@ canvas.addEventListener('pointerup', (e) => {
   pressed = null;
 });
 
-canvas.addEventListener('pointercancel', (e) => { drag = null; pressed = null; mapDrag = null; slide = null; if (versus) versus.cancel(e.pointerId); });
-canvas.addEventListener('wheel', (e) => { if (scene === 'map') { mapScroll = clampScroll(mapScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); } }, { passive: false });
+canvas.addEventListener('pointercancel', (e) => { drag = null; pressed = null; mapDrag = null; credDrag = null; slide = null; if (versus) versus.cancel(e.pointerId); });
+canvas.addEventListener('wheel', (e) => { if (scene === 'credits') { credScroll = clampCred(credScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); return; } if (scene === 'map') { mapScroll = clampScroll(mapScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); } }, { passive: false });
 let lastTap = { t: 0, x: 0, y: 0 };
 const verTaps = { n: 0, t: 0 };
 let mapDrag = null;
@@ -3975,10 +4015,16 @@ function render() {
   }
 
   for (const b of buttons) {
+    if (b.back && scene === 'credits') credFade(ctx);
+    if (b.clip) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, b.clip); ctx.clip(); }
+    drawOne(b);
+    if (b.clip) ctx.restore();
+  }
+  function drawOne(b) {
     if (b.node !== undefined) drawNode(ctx, b, now);
     else if (b.bonusNode !== undefined) drawBonusNode(ctx, b, now);
     else if (b.modeNode) drawModeNode(ctx, b, now);
-    else if (b.duck) continue;   // drawn with the map (or the menu logo)
+    else if (b.duck) return;   // drawn with the map (or the menu logo)
     else if (b.theme !== undefined) drawColorTile(ctx, b);
     else if (b.bell) drawBell(ctx, b);
     else if (b.arch) drawArchive(ctx, b);

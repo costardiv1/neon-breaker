@@ -570,4 +570,6 @@ export default {"SENTINELA":"SENTINELLE",
 "Fonte Orbitron":"Police Orbitron",
 "TUTORIAL":"TUTORIEL",
 "CAPÍTULO #":"CHAPITRE #",
-"registro #":"entrée #"};
+"registro #":"entrée #",
+"AGRADECIMENTOS":"REMERCIEMENTS",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"À ma sœur, qui me soutient depuis le début ; aux professeurs de l'IFPR, en particulier Iara et Goiano ; et à mes chats, Amuno et Kiki."};

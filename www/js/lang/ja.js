@@ -576,4 +576,6 @@ export default {"SENTINELA":"センチネル",
 "TUTORIAL":"チュートリアル",
 "NORMAL":"ノーマル",
 "CAPÍTULO #":"チャプター #",
-"registro #":"記録 #"};
+"registro #":"記録 #",
+"AGRADECIMENTOS":"謝辞",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"最初から支えてくれた妹に。 IFPRの先生方、 とくにIaraとGoianoに。 そして愛猫の Amuno と Kiki に。"};

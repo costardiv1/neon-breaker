@@ -8,6 +8,11 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - O jogo inteiro em inglês, espanhol, francês, alemão, italiano, japonês e chinês, além do português: menus, fases, chefões, cápsulas, perks, o diário, os anúncios, o 1x1, o NEON FIGHTERS e os créditos.
 - OPÇÕES › IDIOMA, com as setas para trocar na hora. Na primeira vez o jogo abre no idioma do celular (em inglês se ele não estiver na lista).
+- CRÉDITOS: seção AGRADECIMENTOS.
+
+### Alterado
+
+- CRÉDITOS: a tela rola e o texto some atrás do VOLTAR; os botões do GitHub e do Instagram ficam embaixo do texto.
 
 ## [1.13.2] · 30/11/2026 · Corações de volta e rastro uniforme
 

@@ -577,3 +577,5 @@
 577	NORMAL
 578	KAPITEL #
 579	eintrag #
+580	DANKSAGUNG
+581	Meiner Schwester, die mich von Anfang an unterstützt hat; den Lehrkräften am IFPR, besonders Iara und Goiano; und meinen Katzen Amuno und Kiki.

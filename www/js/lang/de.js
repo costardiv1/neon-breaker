@@ -572,4 +572,6 @@ export default {"SENTINELA":"WÄCHTER",
 "Fonte Orbitron":"Schrift Orbitron",
 "MENU":"MENÜ",
 "CAPÍTULO #":"KAPITEL #",
-"registro #":"eintrag #"};
+"registro #":"eintrag #",
+"AGRADECIMENTOS":"DANKSAGUNG",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"Meiner Schwester, die mich von Anfang an unterstützt hat; den Lehrkräften am IFPR, besonders Iara und Goiano; und meinen Katzen Amuno und Kiki."};

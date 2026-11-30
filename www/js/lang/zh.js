@@ -576,4 +576,6 @@ export default {"SENTINELA":"哨兵",
 "TUTORIAL":"教程",
 "NORMAL":"普通",
 "CAPÍTULO #":"第 # 章",
-"registro #":"记录 #"};
+"registro #":"记录 #",
+"AGRADECIMENTOS":"致谢",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"献给从一开始就支持我的妹妹； 献给 IFPR 的老师们， 特别是 Iara 和 Goiano； 还有我的猫 Amuno 和 Kiki。"};

@@ -10,6 +10,8 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Num celular em outro idioma (ou depois de limpar os dados do site), o jogo abre no idioma do celular.
 - [ ] Em português, tudo continua igual.
 - [ ] Textos longos (alemão) cabem nos botões e cartões.
+- [x] CRÉDITOS rola com o dedo e o texto some atrás do VOLTAR; GitHub e Instagram embaixo dos AGRADECIMENTOS. *(testado pelo Claude)*
+- [ ] No celular, a rolagem dos CRÉDITOS com o dedo fica suave e tocar num chefão ainda abre o diário.
 
 ## 1.13.2 (30/11/2026)
 

@@ -486,4 +486,6 @@ export default {"SENTINELA":"CENTINELA",
 "e":"y",
 "O resto":"El resto",
 "Fonte Orbitron":"Fuente Orbitron",
-"MENU":"MENÚ"};
+"MENU":"MENÚ",
+"AGRADECIMENTOS":"AGRADECIMIENTOS",
+"À minha irmã, que me apoiou desde o começo; aos professores do IFPR, em especial Iara e Goiano; e aos meus gatos, Amuno e Kiki.":"A mi hermana, que me apoyó desde el principio; a los profesores del IFPR, en especial Iara y Goiano; y a mis gatos, Amuno y Kiki."};
