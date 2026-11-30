@@ -467,6 +467,35 @@ export function drawTrail(c, path, hx, hy, col, maxLen = TRAIL_LEN, r = BALL_R, 
       }
     }
   };
+  // the trail cut into short pieces of equal length from the head back, each one path:
+  // the fade runs evenly along it (a long straight piece used to be one flat tone) and the
+  // pieces don't overlap (many short ones, in a curve, used to leave bright beads at the joints)
+  const CH = 18, chunks = [];
+  {
+    let cur = [pts[n - 1]], s0 = 0;
+    for (let i = n - 1; i > first && s0 < maxLen; i--) {
+      const a = pts[i], b = pts[i - 1], L = d[i - 1] - d[i];
+      if (L < 0.01) continue;
+      while (s0 + CH < d[i - 1] && s0 < maxLen) {
+        const u = (s0 + CH - d[i]) / L, q = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+        cur.push(q); chunks.push({ p: cur, dm: s0 + CH / 2 }); cur = [q]; s0 += CH;
+      }
+      cur.push(b);
+    }
+    if (cur.length > 1 && s0 < maxLen) chunks.push({ p: cur, dm: s0 + CH / 2 });
+  }
+  const strokeChunks = (w, styleAt) => {
+    c.lineWidth = w; c.lineCap = 'butt'; c.lineJoin = 'round';
+    for (const ch of chunks) {
+      const m = fade(ch.dm);
+      if (m <= 0) continue;
+      c.strokeStyle = styleAt(ch.dm, m);
+      c.beginPath(); c.moveTo(ch.p[0].x, ch.p[0].y);
+      for (let j = 1; j < ch.p.length; j++) c.lineTo(ch.p[j].x, ch.p[j].y);
+      c.stroke();
+    }
+    c.lineCap = 'round';
+  };
   // classic tapered tube; colorAt(dist) picks the color of the wide passes
   // with the neon glow off or low there is no bloom around it, so the tube is drawn stronger
   const bare = Math.max(0, 1 - (view.glow || 0) / 0.75);
@@ -474,27 +503,9 @@ export function drawTrail(c, path, hx, hy, col, maxLen = TRAIL_LEN, r = BALL_R, 
     const passes = lite
       ? [[r * (0.9 + 0.2 * bare), 0.7 + 0.25 * bare, false], [Math.max(2, r * 0.19), 0.9, true]]
       : [[r * 1.7, 0.16 + 0.24 * bare, false], [r * (0.8 + 0.2 * bare), 0.8 + 0.2 * bare, false], [Math.max(2, r * (0.19 + 0.06 * bare)), 0.9 + 0.1 * bare, true]];
-    for (const [w, alpha, core] of passes) {
-      c.lineWidth = w;
-      for (let i = first; i < n - 1; i++) {
-        const a = pts[i], b = pts[i + 1];
-        if (d[i] - d[i + 1] < 0.5) continue;
-        const dm = (d[i] + d[i + 1]) / 2, m = fade(dm);
-        if (m <= 0) continue;
-        c.strokeStyle = core ? rgba(tint, alpha * m) : colorAt(dm, alpha * m);
-        c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
-      }
-    }
+    for (const [w, alpha, core] of passes) strokeChunks(w, (dm, m) => (core ? rgba(tint, alpha * m) : colorAt(dm, alpha * m)));
   };
-  const line = (w, color, alpha) => {
-    c.lineWidth = w;
-    for (let i = first; i < n - 1; i++) {
-      const m = fade((d[i] + d[i + 1]) / 2);
-      if (m <= 0 || d[i] - d[i + 1] < 0.5) continue;
-      c.strokeStyle = rgba(color, alpha * m);
-      c.beginPath(); c.moveTo(pts[i].x, pts[i].y); c.lineTo(pts[i + 1].x, pts[i + 1].y); c.stroke();
-    }
-  };
+  const line = (w, color, alpha) => strokeChunks(w, (dm, m) => rgba(color, alpha * m));
   switch (style) {
     case 1: // FAÍSCAS: a thin line and jittering sparks
       line(Math.max(2, r * 0.25), col, 0.6);

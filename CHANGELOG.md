@@ -2,6 +2,16 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.13.2] · 30/11/2026 · Corações de volta e rastro uniforme
+
+### Adicionado
+
+- FIM DE JOGO na campanha: o botão +3 CORAÇÕES mostra um anúncio e, no fim, a fase continua de onde parou, com 3 corações. Vale uma vez por tentativa (não aparece no INFINITO nem nos bônus).
+
+### Corrigido
+
+- O rastro do disco some por igual em qualquer caminho: uma reta longa não fica mais com um tom só, e as curvas (perto da gravidade e da SINGULARIDADE) não formam mais bolinhas.
+
 ## [1.13.1] · 27/11/2026 · Blocos maiores e fases mais cheias
 
 ### Adicionado

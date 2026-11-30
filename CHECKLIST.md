@@ -2,6 +2,15 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.13.2 (30/11/2026)
+
+- [x] FIM DE JOGO na campanha mostra +3 CORAÇÕES; depois do anúncio a fase continua com 3 corações e o disco na plataforma. *(testado pelo Claude)*
+- [x] Perdendo de novo na mesma tentativa, o +3 CORAÇÕES não aparece mais. *(testado pelo Claude)*
+- [ ] No INFINITO e nas fases bônus o +3 CORAÇÕES não aparece.
+- [x] O rastro do disco some por igual numa reta longa e nas curvas da gravidade, sem bolinhas. *(testado pelo Claude)*
+- [ ] No celular, o rastro perto da SINGULARIDADE (2-5) e depois de bater na parede ficou igual ao resto.
+- [ ] Depois de reinstalar o app, a tela de abertura mostra o patinho.
+
 ## 1.13.1 (27/11/2026)
 
 - [x] Emblemas GATINHO, PATINHO e PEIXINHO no BREAKERS, animados. *(testado pelo Claude)*

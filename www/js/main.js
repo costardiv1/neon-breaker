@@ -1,4 +1,4 @@
-import { view, rgba, mix, roundRectPath, neonStroke, neonTitle, glowText, drawSprite, TAU, drawVirus } from './render.js';
+import { view, rgba, mix, roundRectPath, neonStroke, neonTitle, glowText, drawSprite, TAU, drawVirus, drawHeart } from './render.js';
 import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon, gfx, HIT_T, coinSprite, DISCS, TRAILS, discSprite, drawTrail, trimTrail, clearSprites, tierTone, dropSprite, fmtTime, drawChipIcon } from './game.js';
 import { drawDemo, hasDemo } from './demo.js';
 import { createBoss } from './boss.js';
@@ -22,7 +22,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.13.1';
+export const VERSION = '1.13.2';
 
 let H = 1280;
 let safeTop = 0;
@@ -1205,9 +1205,20 @@ const AD_T = 5;   // seconds before the ad can be closed
 const ADS = ['quebrabloco', 'aurum', 'cafe'];
 let reward = null;   // { n: coins won, back: scene to return to, done }
 let ad = null, adN = 0;
-function startAd() { ad = { kind: ADS[adN++ % ADS.length], t0: performance.now() / 1000 }; setScene('ad'); }
+function startAd(revive = false) { ad = { kind: ADS[adN++ % ADS.length], t0: performance.now() / 1000, revive }; setScene('ad'); }
+// on FIM DE JOGO in the campaign, once per try: an ad brings the 3 hearts back and the stage goes on
+let lifeAd = false;
+const canLifeAd = () => !game.endless && !game.bonus && !lifeAd;
+function reviveAfterAd() {
+  lifeAd = true; ad = null;
+  game.lives = 3; game.resetBall();
+  game.float('+3 CORAÇÕES', W / 2, game.H - 260, 24);
+  sfx.coin();
+  setScene('play');
+}
 const adDone = (now) => !!ad && now - ad.t0 >= AD_T;
 function finishAd() {
+  if (ad && ad.revive) { reviveAfterAd(); return; }
   if (reward && !reward.done) { coins += reward.n; reward.done = true; saveChips(); sfx.coin(); }
   ad = null;
   setScene(reward && reward.back === 'world' ? 'world' : 'reward');
@@ -1875,13 +1886,14 @@ function drawMenuIcon(c, kind, x, y, k) {
     if (kind === 'vibeOff') { c.moveTo(x - 22, y - 20); c.lineTo(x + 22, y + 22); }
     c.lineJoin = 'round'; c.lineCap = 'round';
     neonStroke(c, k, k, 2.6, x - 22, y, x + 22, y, 0.8);
-  } else if (kind === 'ad') {
-    // an ad: a little screen with play, and x2
+  } else if (kind === 'ad' || kind === 'adLife') {
+    // an ad: a little screen with play, and x2 (or a heart, for the hearts back)
     roundRectPath(c, x - 24, y - 18, 48, 34, 7);
     neonStroke(c, k, k, 3, x - 24, y, x + 24, y, 0.8);
     c.beginPath(); c.moveTo(x - 6, y - 9); c.lineTo(x + 8, y - 1); c.lineTo(x - 6, y + 7); c.closePath();
     c.fillStyle = k; c.fill();
-    glowText(c, '×2', x + 18, y + 22, 14, '#ffffff', k, 'center', 800, 1);
+    if (kind === 'adLife') drawHeart(c, x + 20, y + 20, 8, k);
+    else glowText(c, '×2', x + 18, y + 22, 14, '#ffffff', k, 'center', 800, 1);
   } else if (kind === 'github') {
     // the octocat's head inside a ring
     c.arc(x, y, 23, 0, TAU);
@@ -2309,10 +2321,14 @@ function layoutRaw() {
         backBtn('VOLTAR', () => setScene('pause'), 'back', Math.min(H - 86, b.y + b.h + 120)),
       ];
     }
-    case 'over':
-      return iconMenu(H * 0.56, { label: 'TENTAR DE NOVO', fn: game.endless ? startEndless : () => startGame(game.index), icon: 'restart' },
+    case 'over': {
+      const retry = { label: 'TENTAR DE NOVO', fn: game.endless ? startEndless : () => startGame(game.index), icon: 'restart' };
+      if (canLifeAd()) return iconMenu(H * 0.56, { label: '+3 CORAÇÕES', fn: () => startAd(true), icon: 'adLife' },
+        [retry, { label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
+      return iconMenu(H * 0.56, retry,
         game.endless ? [{ label: 'PLACAR', fn: openScores, icon: 'trophy' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]
           : [{ label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
+    }
     case 'story':
       return [storyDone(performance.now() / 1000)
         ? backBtn(story.back ? 'VOLTAR' : 'CONTINUAR', () => { if (story.back) setScene(story.back); else if (story.w === STORY.length - 1) startFighters(); else if (!seen.perkTut && !seen.perkOffer) startPerkOffer(); else setScene('world'); }, story.back ? 'back' : 'play', H - 140)
@@ -2419,6 +2435,7 @@ function startGame(index = 0, bonus = null, endless = false) {
   game.passive = equipP && perkLvl(equipP) ? { type: equipP, lvl: perkLvl(equipP) } : null;
   newShape = null;
   reward = null;
+  lifeAd = false;
   const firstTime = !bonus && !endless && index === 0 && !store.get('tutDone', false);   // never in the INFINITO
   tut = firstTime ? { fired: new Set(), shown: new Set(), hist: [] } : null;
   game.tutorial = firstTime;

@@ -289,7 +289,6 @@ class Sfx {
   count(last = false) {
     this.voice({ f: last ? 1320 : 880, dur: last ? 0.22 : 0.14, type: 'triangle', detune: [-4, 4], vol: 0.2, ff: 5000, fto: 1800, q: 2, send: 0.35 });
   }
-  // two short nasal honks
   // recorded sounds (www/sfx): a royalty-free duck quack. Credits in the CRÉDITOS screen.
   loadSamples() {
     this.samples = {};
@@ -310,6 +309,7 @@ class Sfx {
     src.start();
     return true;
   }
+  // the recorded quack; without it (still loading, or no network), two short nasal honks
   quack() {
     if (this.sample('quack', 0.6, 0.94 + Math.random() * 0.14)) return;   // a little higher or lower each time
     for (let i = 0; i < 2; i++) this.voice({ f: 560, to: 330, dur: 0.12, type: 'sawtooth', detune: [-18, 18], vol: 0.16,
