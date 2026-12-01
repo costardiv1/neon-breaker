@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/01_menu.png" width="260" alt="Menu do Neon Breaker">
+<img src="docs/img/readme/menu.png" width="260" alt="Menu do Neon Breaker">
 
 # NEON BREAKER
 
@@ -22,9 +22,9 @@ Neon Breaker é um *brick breaker* com estética de Tron: fundo preto, linhas ne
 <div align="center">
 <table>
 <tr>
-<td align="center"><img src="docs/img/02_mapa.png" width="220"><br><sub>O mapa da cidade</sub></td>
-<td align="center"><img src="docs/img/03_jogo.png" width="220"><br><sub>Uma fase</sub></td>
-<td align="center"><img src="docs/img/19_censor.png" width="220"><br><sub>O CENSOR, um dos chefões</sub></td>
+<td align="center"><img src="docs/img/readme/mapa.png" width="220"><br><sub>O mapa da cidade</sub></td>
+<td align="center"><img src="docs/img/readme/fase.png" width="220"><br><sub>Uma fase</sub></td>
+<td align="center"><img src="docs/img/readme/chefao.png" width="220"><br><sub>SINGULARIDADE, um dos chefões</sub></td>
 </tr>
 </table>
 </div>
