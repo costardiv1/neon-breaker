@@ -1240,8 +1240,8 @@ class Censor extends Boss {
     this.cx = W / 2;
     this.y0 = g.top + 160;
     this.hw = 150;
-    this.hh = 24;
-    this.coreR = 26;
+    this.hh = 28;
+    this.coreR = 31;
     this.open = 0;
     this.cycle = 0;
     this.ph = 0;
@@ -1259,9 +1259,9 @@ class Censor extends Boss {
   }
 
   move(dt) {
-    this.ph += dt * (this.fury ? 0.75 : 0.45);
+    this.ph += dt * (this.fury ? 0.75 : 0.45) * (1 - 0.45 * this.open);   // slows down while the lens is open
     this.cx = W / 2 + 180 * Math.sin(this.ph);
-    const openT = this.fury ? 2.6 : 3.6, closedT = this.fury ? 1.6 : 1.3;
+    const openT = this.fury ? 2.9 : 4.2, closedT = this.fury ? 1.6 : 1.3;
     this.cycle = (this.cycle + dt) % (openT + closedT);
     const target = this.cycle < openT && !this.charge ? 1 : 0;
     this.open += (target - this.open) * Math.min(1, dt * 8);

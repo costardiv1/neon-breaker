@@ -31,7 +31,8 @@ const WHITE = '#ffffff';
 const COIN_COL = '#ffd84a';
 const CORE_R = 20;
 const MISSILE_R = 125;
-const COIN_CHANCE = 0.07;   // coins: rare drops, caught with the platform, spent on cosmetics
+const COIN_CHANCE = 0.08;   // coins: rare drops, caught with the platform, spent on cosmetics
+const BOSS_COIN = 0.6;     // boss fights: the band refills, so its bricks drop fewer coins
 const ENDLESS_COIN = 0.3;   // INFINITO: the bricks never end, so coins drop much less
 const MULTI_MAX = 4;        // MULTI stops dropping with this many discs in play
 const FORK_MAX = 8;         // FORK BOMB (bonus): at most this many discs
@@ -870,7 +871,7 @@ export class Game {
   // turns the field pieces of a mechanic on or off in the middle of a stage
   updFeature(m, on) {
     const fy = (k) => this.dangerY - k;
-    const plain = () => this.bricks.filter((b) => !b.dead && b.kind === 'n' && !b.inf && !b.armor && b.row < 99);
+    const plain = () => this.bricks.filter((b) => !b.dead && b.kind === 'n' && !b.inf && !b.armor && !b.mark && b.row < 99);
     const pick = (n) => { const l = plain(); const out = []; while (out.length < n && l.length) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]); return out; };
     if (m === 'slide') {
       if (on) { for (const br of this.bricks) if (br.row < 99 && !this.rows[br.row]) this.rows[br.row] = this.rowMotion(br.row); }
@@ -1442,7 +1443,7 @@ export class Game {
 
   // Boss ability: one of the common bricks of the boss stage becomes infected.
   infectBand() {
-    const list = this.bricks.filter((b) => b.row >= 100 && !b.dead && !b.inf);
+    const list = this.bricks.filter((b) => b.row >= 100 && !b.dead && !b.inf && !b.mark);
     if (!list.length) return;
     const br = list[Math.floor(Math.random() * list.length)];
     br.inf = true; br.hp = Math.max(br.hp, 2); br.flash = 1;
@@ -1927,7 +1928,7 @@ export class Game {
       if (br.kind === 'exp') this.blasts.push({ br, t: 0.12 });
       if (this.bonus && this.bonus.kind === 'fork' && this.balls.length < FORK_MAX) this.forkBall(cx, cy);
       if (this.bonus) this.rainBrick(cx, cy);   // bonus stages: the coin rain, and no capsules
-      else if (!this.tutorial && Math.random() < COIN_CHANCE * GRANA_MUL[this.pLvl('grana')] * (this.endless ? ENDLESS_COIN : 1)) this.coins.push({ x: cx, y: cy, vy: -140, t: Math.random() * 3 });
+      else if (!this.tutorial && Math.random() < COIN_CHANCE * GRANA_MUL[this.pLvl('grana')] * (this.endless ? ENDLESS_COIN : this.boss ? BOSS_COIN : 1)) this.coins.push({ x: cx, y: cy, vy: -140, t: Math.random() * 3 });
       if (this.tutorial && this.breaks === 3) this.spawnDrop(cx, cy, 'wide');
       else if (br.mark && !this.tutorial) { this.spawnDrop(cx, cy, null, Math.random() < MARK_BAD * SORTE_MUL[this.pLvl('sorte')] ? 'bad' : 'good'); this.markT = BOSS_MARK_WAIT; }
       else if (!this.tutorial && !this.bonus && Math.random() < this.dropChance) this.spawnDrop(cx, cy);
@@ -1973,7 +1974,7 @@ export class Game {
   // Marks the capsule bricks (see MARK_BAD): the front row is reached first, the back row last,
   // and the middle in between; each in a different column when it can.
   markBricks() {
-    const ok = this.bricks.filter((b) => counts(b) && b.kind === 'n' && b.phase === undefined);
+    const ok = this.bricks.filter((b) => counts(b) && b.kind === 'n' && !b.inf && b.phase === undefined);
     if (ok.length < 6) return;
     const rows = [...new Set(ok.map((b) => b.row))].sort((a, b) => b - a);   // front (lowest row) first
     const pickRow = (f) => rows[Math.min(rows.length - 1, Math.round(f * (rows.length - 1)))];
@@ -1996,18 +1997,20 @@ export class Game {
   // broken a new one comes in a few seconds, and an untouched one jumps to another brick.
   updateBossMark(dt) {
     const live = this.bricks.filter((b) => !b.dead && counts(b) && b.kind === 'n' && b.phase === undefined);
+    for (const b of live) if (b.mark && b.inf) b.mark = null;   // a ? never sits under a virus
+    const open = live.filter((b) => !b.inf);
     const marked = live.filter((b) => b.mark);
     this.markT = (this.markT ?? 2) - dt;
     this.hopT = (this.hopT ?? BOSS_MARK_HOP) - dt;
     if (this.hopT <= 0 && marked.length) {   // jump to a brick it was not on
       this.hopT = BOSS_MARK_HOP;
-      const b = marked[0], to = live.filter((q) => !q.mark);
+      const b = marked[0], to = open.filter((q) => !q.mark);
       if (to.length) { b.mark = null; to[Math.floor(Math.random() * to.length)].mark = '?'; }
       return;
     }
     const want = BOSS_MARKS + (this.boss.fury ? 1 : 0);
     if (this.markT > 0 || marked.length >= want) return;
-    const free = live.filter((b) => !b.mark);
+    const free = open.filter((b) => !b.mark);
     if (!free.length) return;
     free[Math.floor(Math.random() * free.length)].mark = '?';
     this.markT = marked.length + 1 < want ? 1 : BOSS_MARK_WAIT; this.hopT = BOSS_MARK_HOP;
@@ -2126,7 +2129,7 @@ export class Game {
     this.balls = [];
     this.drops = []; this.bolts = []; this.missiles = []; this.shots = [];
     this.collectCoins();
-    const bonus = this.endless ? 8 : 15 + 3 * this.stage.w;   // bosses pay in coins too (less in INFINITO)
+    const bonus = this.endless ? 8 : 12 + 2 * this.stage.w;   // bosses pay in coins too (less in INFINITO)
     this.stageCoins += bonus;
     this.emit('coin', bonus);
     this.float('+' + bonus + ' MOEDAS', boss.cx, boss.cy + 110, 26);

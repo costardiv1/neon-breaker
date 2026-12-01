@@ -2,6 +2,14 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.15.2 (01/12/2026)
+
+- [x] Nos 10 chefões e nas fases de contágio, 2 minutos simulados em cada: nenhum bloco ? com vírus. *(testado pelo Claude)*
+- [x] A lente maior do O CENSOR cabe na barra. *(testado pelo Claude)*
+- [ ] O CENSOR passa num tempo razoável e a lente é fácil de acertar quando abre.
+- [ ] As fases dão um pouco mais de moedas e os chefões um pouco menos (o O CENSOR não deve passar de uns 40).
+- [ ] No O ALGORITMO, nenhum bloco ? aparece com vírus.
+
 ## 1.15.1 (30/11/2026)
 
 - [x] Nenhum bloco sobreposto nas 50 fases, com 1 minuto de jogo simulado em cada uma (3 minutos no O ACIONISTA). *(testado pelo Claude)*

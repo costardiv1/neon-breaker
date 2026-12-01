@@ -2,6 +2,17 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.15.2] · 01/12/2026 · O CENSOR e as moedas
+
+### Alterado
+
+- O CENSOR ficou mais justo: a lente é maior, ele anda mais devagar enquanto ela está aberta e fica aberto mais tempo (4,2 s em vez de 3,6 s; 2,9 s em vez de 2,6 s na fúria).
+- Moedas: as fases soltam um pouco mais (8% por bloco em vez de 7%) e os chefões um pouco menos (os blocos da faixa soltam 40% menos e o prêmio por derrotar caiu de 15 + 3 por capítulo para 12 + 2 por capítulo).
+
+### Corrigido
+
+- Nos chefões que infectam blocos, o bloco ? não fica mais com um vírus por cima: o vírus não pega no ? e o ? não pula para bloco infectado.
+
 ## [1.15.1] · 30/11/2026 · Blocos no lugar
 
 ### Corrigido
