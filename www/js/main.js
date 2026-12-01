@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.15.0';
+export const VERSION = '1.15.1';
 
 let H = 1280;
 let safeTop = 0;
@@ -303,7 +303,7 @@ game.mechIcon = drawMechIcon;   // ATUALIZAÇÃO shows the next mechanic's icon
 game.wallet = () => coins;
 game.chipWallet = () => chips;
 game.setColor(col());
-window.__nb = { game, render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; }, lang: (c) => (c ? setLang(c).then(langChanged) : getLang()), missed }; // debug handle
+window.__nb = { game, start: (i) => startGame(i), render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; }, lang: (c) => (c ? setLang(c).then(langChanged) : getLang()), missed }; // debug handle
 
 // Without "unlock everything", a platform piece the player doesn't own goes back to a free one
 // (the dev mode may have picked anything).

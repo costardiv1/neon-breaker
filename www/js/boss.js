@@ -633,7 +633,7 @@ class Supervisor extends Boss {
           vx: (Math.random() - 0.5) * 110, vy: (Math.random() - 0.5) * 70, t: 7 });
       }
       sfx.charge();
-    } else if (a === 'summon') g.summonRow(this.baseY + 24);
+    } else if (a === 'summon') g.summonRow(Math.min(this.baseY + 24, this.bandY - 46));   // the tower sinks: keep the row above the band
     else if (a === 'shots') this.shootAtPlayer(5);
   }
 
@@ -1713,15 +1713,16 @@ class Shareholder extends Boss {
 
   // a candlestick hit the bricks' band: up to 3 bricks under it
   drop(L) {
-    const g = this.g, BWd = (W - 64 - 8 * 8) / 9, cols = [];
-    for (let c = 0; c < 9; c++) { const x = 32 + c * (BWd + 8); if (x + BWd > L.x && x < L.x + L.w) cols.push(c); }
+    // the same grid as the band (game.js: MARGIN 18, GAP 6, BH 36), or the new bricks land half on top of the old ones
+    const g = this.g, M = 18, GP = 6, BHd = 36, BWd = (W - 2 * M - 8 * GP) / 9, cols = [];
+    for (let c = 0; c < 9; c++) { const x = M + c * (BWd + GP); if (x + BWd > L.x && x < L.x + L.w) cols.push(c); }
     let n = 0;
     for (const c of cols) {
       if (n >= 3) break;
       for (const r of [100, 101]) {
         if (g.bricks.some((b) => !b.dead && b.row === r && b.col === c)) continue;
-        const x = 32 + c * (BWd + 8);
-        g.bricks.push({ x, baseX: x, y: this.bandY + (r - 100) * 36, w: BWd, h: 28, hp: this.fury ? 2 : 1, kind: 'n', row: r, col: c, flash: 1, dead: false });
+        const x = M + c * (BWd + GP);
+        g.bricks.push({ x, baseX: x, y: this.bandY + (r - 100) * (BHd + GP), w: BWd, h: BHd, hp: this.fury ? 2 : 1, kind: 'n', row: r, col: c, flash: 1, dead: false });
         g.alive++; n++;
         break;
       }

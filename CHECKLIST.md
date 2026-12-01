@@ -2,6 +2,13 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.15.1 (30/11/2026)
+
+- [x] Nenhum bloco sobreposto nas 50 fases, com 1 minuto de jogo simulado em cada uma (3 minutos no O ACIONISTA). *(testado pelo Claude)*
+- [ ] Na 6-3, os blocos que nascem da CONTÁGIO ficam na mesma linha dos outros enquanto deslizam.
+- [ ] No A PATENTE, a fileira de escudos aparece acima da faixa de blocos, mesmo com a torre baixa.
+- [ ] No O ACIONISTA, as velas que caem viram blocos alinhados com a faixa.
+
 ## 1.15.0 (30/11/2026)
 
 - [x] O app abre no emulador, com ícone e tela de abertura. *(testado pelo Claude)*

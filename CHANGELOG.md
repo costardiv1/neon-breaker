@@ -2,6 +2,14 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.15.1] · 30/11/2026 · Blocos no lugar
+
+### Corrigido
+
+- Blocos sobrepostos: nas fases com CONTÁGIO e DESLIZE (como a 6-3), quando um bloco novo completava uma fileira, os blocos dela ficavam parados fora do lugar e o novo nascia por cima.
+- O chefão A PATENTE chamava a fileira de escudos em cima da faixa de blocos quando a torre afundava.
+- As velas do O ACIONISTA viravam blocos fora da grade, meio por cima dos outros.
+
 ## [1.15.0] · 30/11/2026 · O app Android
 
 ### Adicionado

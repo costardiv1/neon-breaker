@@ -1341,7 +1341,9 @@ export class Game {
     if (this.mechs.includes('slide') || this.rows[99] || this.bonus) {
       for (const br of this.bricks) {
         const r = this.rows[br.row];
-        if (r && r.A) br.x = br.baseX + r.A * Math.sin(this.mt * r.sp + r.ph);
+        // a row that stopped sliding (a new brick filled it: A = 0) goes back to its cells,
+        // or the bricks would stay where they froze and the new one would land on top of them
+        if (r) br.x = br.baseX + (r.A ? r.A * Math.sin(this.mt * r.sp + r.ph) : 0);
       }
     }
     // PRESSÃO: every brick creeps down; touching the alert line costs a life
@@ -1428,7 +1430,11 @@ export class Game {
       this.bricks.push({ x: src.x + step, baseX: src.baseX + step, y, w: BW, h: BH, hp: 1, kind: 'n', inf: false, row: r, col, flash: 1, dead: false });
       if (this.endless && r < this.endless.rowTop) { this.endless.rowTop = r; this.endless.rowY = Math.min(this.endless.rowY, y); }
       this.alive++;
-      if (!this.boss && this.mechs.includes('slide')) this.rows[r] = this.rowMotion(r);
+      if (!this.boss && this.mechs.includes('slide')) {
+        // the row's slide changes with the new brick: put the whole row where it belongs now
+        const m = this.rows[r] = this.rowMotion(r);
+        for (const b of this.bricks) if (b.row === r) b.x = b.baseX + (m.A ? m.A * Math.sin(this.mt * m.sp + m.ph) : 0);
+      }
       this.ring(src.x + step + BW / 2, y + BH / 2, 60);
       return;
     }
@@ -1530,6 +1536,9 @@ export class Game {
 
   // Boss spawns a sliding row of 1-hit shield bricks.
   summonRow(y) {
+    // never on top of bricks already there: move up until the row is clear
+    const clash = (yy) => this.bricks.some((b) => !b.dead && b.row !== 99 && yy < b.y + b.h + 4 && yy + BH + 4 > b.y);
+    for (let k = 0; k < 12 && clash(y); k++) y -= 12;
     const rb = [];
     for (let c = 2; c <= 6; c++) {
       const x = MARGIN + c * (BW + GAP);
