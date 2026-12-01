@@ -17,6 +17,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria.
 - [ ] Os cartões dos blocos novos aparecem uma vez só.
 - [ ] Em inglês, os textos novos aparecem traduzidos.
+- [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas". *(subiu sem atualizar)*
 
 ## 1.15.2 (01/12/2026)
 

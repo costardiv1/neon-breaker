@@ -63,7 +63,7 @@
 63	MAX
 64	LIVELLO
 65	> le macchine hanno preso il cielo.
-66	> il breaker è diventato nave.
+66	> il breaker ha messo le ali.
 67	> abbatti l'ALVEARE.
 68	ONDATA #
 69	ONDATA FINALE

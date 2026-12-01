@@ -63,7 +63,7 @@
 63	MAX
 64	STUFE
 65	> die maschinen nahmen den himmel.
-66	> der breaker wurde zum schiff.
+66	> der breaker bekam flügel.
 67	> hol den SCHWARM runter.
 68	WELLE #
 69	LETZTE WELLE

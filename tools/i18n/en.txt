@@ -63,7 +63,7 @@
 63	MAX
 64	LEVEL
 65	> the machines took the sky.
-66	> the breaker became a ship.
+66	> the breaker grew wings.
 67	> take down the HIVE.
 68	WAVE #
 69	FINAL WAVE

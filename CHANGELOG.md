@@ -20,6 +20,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
 - PERFURAR já aparece desde o capítulo 1.
+- NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".
 
 ## [1.15.2] · 01/12/2026 · O CENSOR e as moedas
 

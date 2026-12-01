@@ -63,7 +63,7 @@
 63	MAX
 64	NIVEAU
 65	> les machines ont pris le ciel.
-66	> le breaker est devenu vaisseau.
+66	> le breaker a pris des ailes.
 67	> abats la RUCHE.
 68	VAGUE #
 69	VAGUE FINALE

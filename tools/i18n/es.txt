@@ -63,7 +63,7 @@
 63	MÁXIMO
 64	NIVEL
 65	> las máquinas tomaron el cielo.
-66	> el breaker se volvió nave.
+66	> el breaker ganó alas.
 67	> derriba la COLMENA.
 68	OLEADA #
 69	OLEADA FINAL

@@ -44,7 +44,7 @@ const WAVES = [
   [110, 140, 4.5, 'tank'],
 ];
 const INTRO_T = 4.6;
-const INTRO = ['> as máquinas tomaram o céu.', '> o breaker virou nave.', '> derrube a COLMEIA.'];
+const INTRO = ['> as máquinas tomaram o céu.', '> o breaker ganhou asas.', '> derrube a COLMEIA.'];
 const HORDES = [[0, 'HORDA 1'], [30, 'HORDA 2'], [60, 'HORDA 3'], [95, 'HORDA 4'], [120, 'HORDA FINAL']];
 
 export class Fighters {
