@@ -2,6 +2,22 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.16.0 (01/12/2026)
+
+- [x] As 50 fases, as 10 secretas, o PESADELO, 5 dias do DESAFIO DO DIA, o INFINITO, o 1x1 e o FIGHTERS rodam sem erro, e nenhum bloco fica sobreposto. *(testado pelo Claude)*
+- [x] Estrelas: 3 passando rápido sem perder vida, 2 perdendo uma vida ou demorando; no chefão também. *(testado pelo Claude)*
+- [x] Triângulo desvia o disco para o lado e o pino rebate sem o disco entrar nele. *(testado pelo Claude)*
+- [x] AMPULHETA: no nível 3, PERFURAR dura 12,8 s em vez de 8 e RÁPIDO, 5 s em vez de 10. *(testado pelo Claude)*
+- [x] BREAKERS na pausa abre e o VOLTAR volta para a pausa. *(testado pelo Claude)*
+- [x] Toque duplo no NEON FIGHTERS solta a onda. *(testado pelo Claude)*
+- [ ] As fases do capítulo 4 em diante parecem cheias o bastante.
+- [ ] O tempo da 3ª estrela está justo (nem fácil nem impossível).
+- [ ] Com 12 estrelas num capítulo, o portão abre e a fase secreta é divertida.
+- [ ] O DESAFIO DO DIA muda no dia seguinte.
+- [ ] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria.
+- [ ] Os cartões dos blocos novos aparecem uma vez só.
+- [ ] Em inglês, os textos novos aparecem traduzidos.
+
 ## 1.15.2 (01/12/2026)
 
 - [x] Nos 10 chefões e nas fases de contágio, 2 minutos simulados em cada: nenhum bloco ? com vírus. *(testado pelo Claude)*

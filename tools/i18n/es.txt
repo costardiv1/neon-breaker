@@ -579,3 +579,46 @@
 579	registro #
 580	AGRADECIMIENTOS
 581	A mi hermana Nubia, que me apoyó desde el principio; a los profesores del IFPR, en especial Iara y Goiano; y a mis gatos, Amuno y Kiki.
+582	RELOJ DE ARENA
+583	Los poderes duran más y las desventajas, menos.
+584	+#% Y −#%
+585	MÁS TIEMPO
+586	MENOS TIEMPO
+587	MEDIO BLOQUE
+588	Pequeño y más difícil de acertar.
+589	BARRA
+590	Ocupa dos casillas y aguanta tres golpes.
+591	La cara inclinada desvía el disco hacia un lado. Úsala para apuntar.
+592	BUMPER
+593	Rebota el disco como en un pinball.
+594	BLOQUE NUEVO
+595	FASE SECRETA
+596	SECRETA
+597	DESAFÍO DEL DÍA
+598	DESAFÍO
+599	PESADILLA
+600	MODO PESADILLA
+601	MODO PESADILLA ACTIVADO
+602	MODO PESADILLA DESACTIVADO
+603	CONSIGUE # ESTRELLAS EN EL CAPÍTULO PARA ABRIR
+604	DESBLOQUEADO
+605	COMETA
+606	DORADO
+607	SIN PERDER VIDA
+608	EN MENOS DE #:#
+609	CONSIGUE ★ # PARA DESBLOQUEAR
+610	TIENES ★ #
+611	DESPUÉS DEL FINAL
+612	Las mismas # fases con una mecánica más, bloques más fuertes y jefes que empiezan en furia. El progreso es aparte.
+613	La mecánica del capítulo llevada al extremo. La primera victoria da # monedas.
+614	Una fase nueva cada día, igual para todos. La primera victoria del día da # monedas.
+615	MURO ALTO
+616	LAG TOTAL
+617	CAMBIO DE TURNO
+618	SONÁMBULO
+619	ESPAGUETI
+620	PANDEMIA
+621	APAGÓN TOTAL
+622	PRIMERA LÍNEA
+623	AGUJERO NEGRO
+624	PANTALLA AZUL

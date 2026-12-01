@@ -579,3 +579,46 @@
 579	log #
 580	THANKS
 581	To my sister Nubia, who supported me from the very start; to the teachers at IFPR, especially Iara and Goiano; and to my cats, Amuno and Kiki.
+582	HOURGLASS
+583	Power-ups last longer and debuffs, shorter.
+584	+#% AND −#%
+585	MORE TIME
+586	LESS TIME
+587	HALF BRICK
+588	Small and harder to hit.
+589	BAR
+590	Takes two cells and three hits.
+591	The slanted side turns the disc sideways. Use it to aim.
+592	BUMPER
+593	Bounces the disc like a pinball bumper.
+594	NEW BRICK
+595	SECRET STAGE
+596	SECRET
+597	DAILY CHALLENGE
+598	CHALLENGE
+599	NIGHTMARE
+600	NIGHTMARE MODE
+601	NIGHTMARE MODE ON
+602	NIGHTMARE MODE OFF
+603	GET # STARS IN THIS CHAPTER TO OPEN IT
+604	UNLOCKED
+605	COMET
+606	GOLDEN
+607	NO LIFE LOST
+608	UNDER #:#
+609	GET ★ # TO UNLOCK
+610	YOU HAVE ★ #
+611	AFTER THE ENDING
+612	The same # stages with one more mechanic, stronger bricks and bosses that start in fury. Progress is kept apart.
+613	The chapter's mechanic taken to the extreme. The first win pays # coins.
+614	A new stage every day, the same for everyone. The first win of the day pays # coins.
+615	HIGH WALL
+616	TOTAL LAG
+617	SHIFT CHANGE
+618	SLEEPWALKER
+619	SPAGHETTI
+620	PANDEMIC
+621	TOTAL BLACKOUT
+622	FRONT LINE
+623	BLACK HOLE
+624	BLUE SCREEN

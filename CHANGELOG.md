@@ -2,6 +2,25 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.16.0] · 01/12/2026 · Estrelas, segredos e pesadelos
+
+### Adicionado
+
+- Estrelas: cada fase e cada chefão dá até 3, uma por passar, uma por passar sem perder vida e uma por passar dentro do tempo. A tela LIMPO mostra o que cada uma pede, o mapa mostra as estrelas de cada fase e o total (até 150). As fases já vencidas começam com 1 estrela.
+- 10 fases secretas, uma por capítulo, com a mecânica do capítulo levada ao extremo. Abrem com 12 das 15 estrelas do capítulo, no portão ao lado do VOLTAR do mapa. A primeira vitória vale 30 moedas.
+- Cosméticos de estrela: o rastro COMETA (50 estrelas), o emblema ESTRELA (100) e o disco DOURADO (150).
+- MODO PESADELO, depois de zerar: as 50 fases com uma mecânica a mais, blocos mais fortes e chefões que já começam na fúria. O botão fica no canto do mapa, e o progresso é separado.
+- DESAFIO DO DIA: uma fase nova a cada dia, igual para todo mundo, com duas mecânicas sorteadas. A primeira vitória do dia vale 20 moedas.
+- Blocos de outros formatos: MEIO BLOCO, BARRA (duas casas, 3 batidas), TRIÂNGULO (desvia o disco para o lado) e PINO (rebate como fliperama), cada um com um cartão na primeira vez.
+- Perk passivo AMPULHETA: os poderes duram até 60% mais e as desvantagens até 50% menos.
+- Botão BREAKERS na pausa: troca o visual e os perks sem sair da fase.
+- NEON FIGHTERS: toque duplo em qualquer lugar solta a ONDA DE CHOQUE.
+
+### Alterado
+
+- A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
+- PERFURAR já aparece desde o capítulo 1.
+
 ## [1.15.2] · 01/12/2026 · O CENSOR e as moedas
 
 ### Alterado

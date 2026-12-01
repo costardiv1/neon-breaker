@@ -1,10 +1,10 @@
 import { tr, raw, keep, LANGS, getLang, setLang, missed } from './i18n.js';   // first: every canvas text goes through it
 import { view, rgba, mix, roundRectPath, neonStroke, neonTitle, glowText, drawSprite, TAU, drawVirus, drawHeart } from './render.js';
-import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon, gfx, HIT_T, coinSprite, DISCS, TRAILS, discSprite, drawTrail, trimTrail, clearSprites, tierTone, dropSprite, fmtTime, drawChipIcon } from './game.js';
+import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon, gfx, HIT_T, coinSprite, DISCS, TRAILS, discSprite, drawTrail, trimTrail, clearSprites, tierTone, dropSprite, fmtTime, drawChipIcon, drawStars } from './game.js';
 import { drawDemo, hasDemo } from './demo.js';
 import { createBoss } from './boss.js';
 import { SHAPES, PALETTES, EMBLEMS, drawPlatform, outAngle, paletteColors } from './platform.js';
-import { MECHS, WORLDS, TOTAL_STAGES, getStage, stageLabel, districtMechs, worldStart, worldCount, BONUS, bonusIndex } from './levels.js';
+import { MECHS, WORLDS, TOTAL_STAGES, getStage, stageLabel, districtMechs, worldStart, worldCount, BONUS, bonusIndex, stageShapes, SECRET_NEED, dayKey } from './levels.js';
 import { THEMES } from './themes.js';
 import { sfx, music, haptics } from './audio.js';
 import { createDevPanel } from './devpanel.js';
@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.15.2';
+export const VERSION = '1.16.0';
 
 let H = 1280;
 let safeTop = 0;
@@ -49,6 +49,23 @@ let bestT = store.get('bestT', 0);
 let eruns = store.get('eruns', []);        // best endless runs on this device: { t, bosses, date }
 // bonus stages already cleared ({ district: true }): the first clear pays the full reward
 let bonusWon = store.get('bonus', {});
+// stars: 1 for the clear, 1 without losing a life, 1 within the stage's time (Game.par); { stage: n }
+let stars = store.get('stars', {});
+const STAR_MAX = TOTAL_STAGES * 3;
+const starsTotal = () => Object.values(stars).reduce((s, n) => s + n, 0);
+const chapterStars = (w) => { let n = 0; for (let i = worldStart(w); i < worldStart(w) + worldCount(w); i++) n += stars[i] || 0; return n; };
+let secretWon = store.get('secret', {});          // secret stages cleared ({ chapter: true })
+const secretOpen = (w) => chapterStars(w) >= SECRET_NEED || devAll();
+// MODO PESADELO: opens after the ending, with its own progress and records
+let nprog = store.get('nprog', 0), nbest = store.get('nbest', {});
+let nightOn = store.get('nightOn', false);
+const nightOpen = () => prog >= TOTAL_STAGES || devAll();
+const night = () => nightOn && nightOpen();
+// DESAFIO DO DIA: the stage of the day; the first win of each day pays DAILY_COINS
+let daily = store.get('daily', { key: 0, best: 0, won: false });
+const DAILY_COINS = 20, SECRET_COINS = 30;
+let lastMode = {};          // the mode of the stage being played (TENTAR DE NOVO keeps it)
+let starItem = null;        // a cosmetic the stars just unlocked
 let devUI = null;                          // in-game dev panel (created further down)
 const REPO_URL = 'https://github.com/costardiv1/neon-breaker';
 const INSTA_URL = 'https://www.instagram.com/v.costardi';
@@ -62,10 +79,11 @@ if (oldLayout) {
   if (prog > 0) { prog = Math.floor(prog / 4) * 5 + (prog % 4); store.set('prog', prog); }
   store.set('layout', 2);
 }
+if (!store.get('starsV', 0)) { for (let i = 0; i < Math.min(prog, TOTAL_STAGES); i++) stars[i] = Math.max(stars[i] || 0, 1); store.set('stars', stars); store.set('starsV', 1); }   // 1.16: the stages already cleared start with 1 star
 let seen = store.get('seen', {});         // mechanic / boss intro cards already shown
 let chips = store.get('chips', 0);        // currency for the perks
 const upg = Object.assign({ megalaser: 0, shock: 0, shield: 0, magnet: 0, slow: 0, bolt: 0,
-  width: 0, grana: 0, recarga: 0, sorte: 0, vida: 0, pesado: 0 }, store.get('upg', {}));
+  width: 0, grana: 0, recarga: 0, sorte: 0, vida: 0, pesado: 0, tempo: 0 }, store.get('upg', {}));
 let equip = store.get('equip', null);     // equipped active perk
 // equipped passive perk (PLATAFORMA LARGA used to be always on: it stays equipped)
 let equipP = store.get('equipP', upg.width > 0 ? 'width' : null);
@@ -117,7 +135,7 @@ function applyGfx() {
 applyGfx();
 
 const col = () => THEMES[colorIndex].c;
-const unlocked = (i) => i <= prog || (opts.dev && opts.unlock);
+const unlocked = (i) => (night() ? i <= nprog : i <= prog) || (opts.dev && opts.unlock);
 // each boss beaten unlocks the next platform shape
 function bossesBeaten() {
   let n = 0;
@@ -147,6 +165,13 @@ const TUT = [
 ];
 let tut = null;
 let card = null;
+// the shaped bricks, introduced the first time a stage has them
+const SHAPE_INFO = {
+  half: { name: 'MEIO BLOCO', text: 'Pequeno e mais difícil de acertar.' },
+  bar: { name: 'BARRA', text: 'Ocupa duas casas e aguenta três batidas.' },
+  tri: { name: 'TRIÂNGULO', text: 'A face inclinada desvia o disco para o lado. Use para mirar.' },
+  pin: { name: 'PINO', text: 'Rebate o disco como num fliperama.' },
+};
 
 function fire(e) {
   tut.fired.add(e);
@@ -237,6 +262,24 @@ const game = new Game({
       if (devUI) devUI.refresh();
       if (tut && game.index === 0) { fire('start'); return; }
       const st = game.stage;
+      if (game.nightmare && !seen.nightmare) {
+        markSeen('nightmare');
+        card = { kicker: 'DEPOIS DO FINAL', title: 'MODO PESADELO', demo: 'phase', text: 'As mesmas 50 fases com uma mecânica a mais, blocos mais fortes e chefões que já começam na fúria. O progresso é separado.' };
+        showCard();
+        return;
+      }
+      if (st.secret && !seen.secret) {
+        markSeen('secret');
+        card = { kicker: `CAPÍTULO ${st.w + 1}  ·  FASE SECRETA`, title: st.name, text: 'A mecânica do capítulo levada ao extremo. A primeira vitória vale ' + SECRET_COINS + ' moedas.' };
+        showCard();
+        return;
+      }
+      if (st.daily && !seen.daily) {
+        markSeen('daily');
+        card = { kicker: 'DESAFIO DO DIA', title: 'DESAFIO DO DIA', text: 'Uma fase nova a cada dia, igual para todo mundo. A primeira vitória do dia vale ' + DAILY_COINS + ' moedas.' };
+        showCard();
+        return;
+      }
       if (st.bonus && !seen['bonus_' + st.w]) {
         markSeen('bonus_' + st.w);
         card = { kicker: `CAPÍTULO ${st.w + 1}  ·  FASE BÔNUS`, title: st.bonus.name, text: st.bonus.text, demo: st.bonus.demo };
@@ -252,6 +295,13 @@ const game = new Game({
         const caps = st.w > 0 ? Object.keys(POWERS).filter((q) => POWERS[q].d === st.w + 1) : [];
         card = { kicker: `CAPÍTULO ${st.w + 1}  ·  NOVA MECÂNICA`, title: MECHS[st.mech].name, text: MECHS[st.mech].text, focus: 'mech', demo: st.mech, caps };
         showCard();
+      } else {
+        const sh = stageShapes(st.rows).find((q) => !seen['shape_' + q]);
+        if (sh && !game.endless) {
+          markSeen('shape_' + sh);
+          card = { kicker: `CAPÍTULO ${st.w + 1}  ·  BLOCO NOVO`, title: SHAPE_INFO[sh].name, text: SHAPE_INFO[sh].text, demo: 'shape:' + sh };
+          showCard();
+        }
       }
       return;
     }
@@ -266,8 +316,19 @@ const game = new Game({
     }
     if (e === 'chip') { chips += data; return; }
     if (e === 'coin') { coins += data; return; }
+    if (e === 'stageClear' && game.nightmare) {
+      nprog = Math.max(nprog, data + 1); store.set('nprog', nprog);
+      lastScore = game.score; game.starsWon = null;
+      if (game.score > (nbest[data] || 0)) { nbest[data] = game.score; store.set('nbest', nbest); }
+      saveChips();
+      return;
+    }
     if (e === 'stageClear') {
       const nb0 = bossesBeaten();
+      const was = starsTotal(), fast = game.stageT <= game.par, n = 1 + (game.lostLife ? 0 : 1) + (fast ? 1 : 0);
+      game.starsWon = { n, lost: game.lostLife, fast, par: game.par };
+      if (n > (stars[data] || 0)) { stars[data] = n; store.set('stars', stars); }
+      starUnlocks(was);
       prog = Math.max(prog, data + 1); store.set('prog', prog);
       lastScore = game.score;
       if (game.score > (sbest[data] || 0)) {
@@ -284,14 +345,27 @@ const game = new Game({
       saveChips();
       return;
     }
-    if (e === 'bonusDone') { setScene('map'); return; }
+    if (e === 'bonusDone' || e === 'specialDone') { setScene('map'); return; }
+    if (e === 'specialClear') {
+      lastScore = game.score; game.starsWon = null;
+      let pay = 0;
+      if (game.secret !== null) { if (!secretWon[game.secret]) { secretWon[game.secret] = true; store.set('secret', secretWon); pay = SECRET_COINS; } }
+      else if (game.daily) {
+        if (daily.key !== game.daily) daily = { key: game.daily, best: 0, won: false };
+        if (!daily.won) { daily.won = true; pay = DAILY_COINS; }
+        daily.best = Math.max(daily.best, game.score); store.set('daily', daily);
+      }
+      if (pay) { coins += pay; game.stageCoins += pay; game.float('+' + pay + ' MOEDAS', W / 2, game.paddle.y - 200, 22); }
+      saveChips();
+      return;
+    }
     if (e === 'reward') { reward = { n: data, back: 'play', done: false }; setScene('reward'); return; }
     if (e === 'worldClear') {
       saveChips();
       reward = game.stageCoins > 0 ? { n: game.stageCoins, back: 'world', done: false } : null;
       // the end: the coins (and the ad that doubles them) first, then the game crashes
-      if (game.world.final) { if (reward) { reward.back = 'crash'; setScene('reward'); } else startCrash(); return; }
-      if (game.stage.boss && STORY[game.stage.w]) startStory(game.stage.w);
+      if (game.world.final && !game.nightmare) { if (reward) { reward.back = 'crash'; setScene('reward'); } else startCrash(); return; }
+      if (game.stage.boss && STORY[game.stage.w] && !game.nightmare) startStory(game.stage.w);
       else setScene('world');
       return;
     }
@@ -303,7 +377,7 @@ game.mechIcon = drawMechIcon;   // ATUALIZAÇÃO shows the next mechanic's icon
 game.wallet = () => coins;
 game.chipWallet = () => chips;
 game.setColor(col());
-window.__nb = { game, start: (i) => startGame(i), render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; }, lang: (c) => (c ? setLang(c).then(langChanged) : getLang()), missed }; // debug handle
+window.__nb = { game, start: (i) => startGame(i), secret: (w) => startSecret(w), daily: () => startDaily(), night: (on) => { nightOn = on; }, get stars() { return stars; }, render: () => render(), iso: () => isoData(), go: (s) => setScene(s), crash: () => startCrash(), nf: () => startFighters(), get fighters() { return fighters; }, vs: (two = false) => startVersus(two), get versus() { return versus; }, scroll: (v) => { if (v !== undefined) mapScroll = v; return mapScroll; }, get scene() { return scene; }, lang: (c) => (c ? setLang(c).then(langChanged) : getLang()), missed }; // debug handle
 
 // Without "unlock everything", a platform piece the player doesn't own goes back to a free one
 // (the dev mode may have picked anything).
@@ -341,14 +415,15 @@ function setScene(s) {
   if (s === 'map' && scene !== 'map') focusMap();
   if (scene === 'map' && s !== 'map') store.set('mapY', Math.round(mapScroll));   // the map remembers where it was
   if (s === 'plat' && scene !== 'plat') openPlat();
+  if (s === 'pause' && scene === 'plat') refreshPerks();   // BREAKERS from the pause: the new perks and look count right away
   showGateInput(s === 'devgate' && !devUnlocked());
   if (s !== 'scores') showNameInput(false);
   if (s !== scene) sceneT0 = performance.now() / 1000;
   scene = s;
   sfx.setPlaying(s === 'play' || s === 'fighters' || s === 'versus');
   if (s === 'crash') music.play(null);
-  else if (!IN_GAME.includes(s)) music.play('map');
-  music.duck(s === 'pause' || s === 'fpause' || s === 'guide' || s === 'card' || s === 'over' || s === 'story' || s === 'reward' || s === 'ad');
+  else if (!IN_GAME.includes(s) && !(s === 'plat' && platBack === 'pause')) music.play('map');
+  music.duck(s === 'pause' || (s === 'plat' && platBack === 'pause') || s === 'fpause' || s === 'guide' || s === 'card' || s === 'over' || s === 'story' || s === 'reward' || s === 'ad');
   if (s !== 'play') devOpen = false;
 }
 setScene('menu');
@@ -795,6 +870,18 @@ function mapButtons() {
     const y = D.endless.y + top - mapScroll;
     if (y > top + 24 && y < bot - 24) list.push({ x: D.endless.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'inf', fn: endlessOpen() ? startEndless : lockedInf });
   }
+  // the corners: DESAFIO DO DIA on the left, MODO PESADELO on the right (after the ending)
+  const s = 64, ty = safeTop + 40;
+  list.push({ x: 22, y: ty, w: s, h: s, label: daily.key === dayKey() && daily.won ? 'DESAFIO  ✓' : 'DESAFIO', fn: startDaily, icon: 'cal', round: true, tag: true, bang: !(daily.key === dayKey() && daily.won) });
+  if (nightOpen()) list.push({ x: W - 22 - s, y: ty, w: s, h: s, label: 'PESADELO', fn: toggleNight, icon: 'moon', round: true, tag: true, dim: !nightOn });
+  // next to VOLTAR: the secret stage of the chapter in the strip
+  const sw = mapStrip.w;
+  if (sw >= 0 && !night() && districtOpen(sw)) {
+    const open = secretOpen(sw);
+    list.push({ x: W - 30 - 76, y: H - 86 - 52, w: 76, h: 76, icon: 'gate', round: true, tag: true, dim: !open,
+      label: open ? (secretWon[sw] ? 'SECRETA  ✓' : 'FASE SECRETA') : '★ ' + chapterStars(sw) + ' / ' + SECRET_NEED,
+      fn: open ? () => startSecret(sw) : () => { menuMsg = { text: 'JUNTE ' + SECRET_NEED + ' ESTRELAS NO CAPÍTULO PARA ABRIR', t: performance.now() / 1000 }; } });
+  }
   const duck = mapDuck();
   if (duck) { const y = duck.y + top - mapScroll; if (y > top + 24 && y < bot - 24) list.push({ x: duck.x - 22, y: y - 22, w: 44, h: 44, duck: true, quiet: true, fn: () => { sfx.quack(); duckQua = performance.now() / 1000; } }); }
   if (store.get('nf', false)) {   // the easter egg: only there after the ending
@@ -809,7 +896,7 @@ function mapButtons() {
 // both in order of price (cheapest first)
 const byPrice = (keys, info) => keys.slice().sort((a, b) => info[a].cost[0] - info[b].cost[0]);
 const ACTIVE_KEYS = byPrice(['shield', 'magnet', 'shock', 'megalaser', 'slow', 'bolt'], ABILITIES);
-const PASSIVE_KEYS = byPrice(['grana', 'sorte', 'recarga', 'pesado', 'width', 'vida'], PASSIVES);
+const PASSIVE_KEYS = byPrice(['grana', 'sorte', 'recarga', 'pesado', 'width', 'vida', 'tempo'], PASSIVES);
 let buyMsg = null;
 let perkKind = 0;                  // 0 ATIVOS, 1 PASSIVOS
 const perkSel = [0, 0];
@@ -929,7 +1016,7 @@ const shapeAlert = () => !devAll() && topShape() > seenShape;
 function markShapesSeen() { if (topShape() > seenShape) { seenShape = topShape(); store.set('seenShape', seenShape); } }
 const cheapest = (key) => {
   let best = -1;
-  for (let i = 0; i < catN(key); i++) if (!itemOpen(key, i) && coins >= itemCost(key, i) && (best < 0 || itemCost(key, i) < itemCost(key, best))) best = i;
+  for (let i = 0; i < catN(key); i++) if (!itemOpen(key, i) && !starNeed(key, i) && coins >= itemCost(key, i) && (best < 0 || itemCost(key, i) < itemCost(key, best))) best = i;
   return best;
 };
 const itemAlert = (key) => !devAll() && cheapest(key) >= 0;
@@ -1065,7 +1152,7 @@ const PLAT_TABS = ['FORMATO', 'CORES', 'EMBLEMA', 'DISCO', 'RASTRO', 'PERKS'];
 const PERK_TAB = 5;
 const PLAT_ICONS = ['breakers', 'pal', 'emblem', 'disc', 'trail', 'card'];
 const PAL_COST = [10, 15, 20, 25, 30, 55, 35, 0];
-const EMB_COST = [0, 0, 90, 110, 130, 160, 270, 190, 220, 250, 220];
+const EMB_COST = [0, 0, 90, 110, 130, 160, 270, 190, 220, 250, 220, 0];   // ESTRELA comes with the stars
 let platTab = 0;
 const browse = { shape: 0, pal: 0, emb: 0, disc: 0, trail: 0 };
 const CATS = {
@@ -1081,13 +1168,16 @@ const catName = (key, i) => CATS[key].name(i);
 const itemCost = (key, i) => CATS[key].cost(i);
 optsReady = true;   // fixPlat can run from here on
 // the carousel goes in order of price (cheapest first); the shapes in the order they unlock
-const lastOf = (key, i) => (key === 'trail' && TRAILS[i].name === 'DESLIGADO' ? 1 : 0);   // "no trail" at the end
+const lastOf = (key, i) => (key === 'trail' && TRAILS[i].name === 'DESLIGADO' ? 1 : starNeed(key, i) ? 0.5 : 0);   // the star prizes, then "no trail", at the end
 const catOrder = (key) => {
   const ix = [...Array(catN(key)).keys()];
   return key === 'shape' ? ix : ix.sort((a, b) => lastOf(key, a) - lastOf(key, b) || itemCost(key, a) - itemCost(key, b) || a - b);
 };
+// cosmetics the stars unlock (they cannot be bought)
+const starNeed = (key, i) => (key === 'trail' ? TRAILS[i].star : key === 'disc' ? DISCS[i].star : key === 'emb' && EMBLEMS[i] === 'ESTRELA' ? 100 : 0) || 0;
 function itemOpen(key, i) {
   if (opts.dev && opts.unlock) return true;
+  if (starNeed(key, i)) return starsTotal() >= starNeed(key, i);
   return key === 'shape' ? i <= bossesBeaten() : itemCost(key, i) === 0 || owned[key].includes(i);
 }
 function shapeNeed(i) {
@@ -1122,7 +1212,7 @@ function platButtons() {
     const y = platSelY(), key = catKey(), i = browse[key];
     list.push(btn(cx - 270, y, 84, 84, '', () => browseItem(-1), { arrow: -1 }));
     list.push(btn(cx + 270, y, 84, 84, '', () => browseItem(1), { arrow: 1 }));
-    if (key !== 'shape' && !itemOpen(key, i)) list.push(btn(cx, y + 135, 360, 96, 'COMPRAR  ·  ' + itemCost(key, i) + ' MOEDAS', buyItem, { licon: 'coin', bang: coins >= itemCost(key, i) }));
+    if (key !== 'shape' && !starNeed(key, i) && !itemOpen(key, i)) list.push(btn(cx, y + 135, 360, 96, 'COMPRAR  ·  ' + itemCost(key, i) + ' MOEDAS', buyItem, { licon: 'coin', bang: coins >= itemCost(key, i) }));
     if (key === 'shape') {   // two switches, like the OPÇÕES
       const tog = (k2) => () => { plat[k2] = !plat[k2]; store.set('plat', plat); };
       list.push(btn(cx - 150, y + 190, 284, 68, 'TRACEJADA', tog('dash'), { licon: 'dash', optLine: true, sw: !!plat.dash }));
@@ -1198,9 +1288,10 @@ function renderPlatScreen(c, now) {
     if (key !== 'shape' && !itemOpen(key, q) && coins >= itemCost(key, q)) drawBang(c, x + 7, yy - 9, 6);
   }
   if (open) glowText(c, 'EQUIPADO', W / 2, y + 100, 16, k, k, 'center', 700, 6);
-  else if (key === 'shape') {
+  else if (key === 'shape' || starNeed(key, i)) {
     glowText(c, 'BLOQUEADO', W / 2, y + 96, 16, rgba(k, 0.9), k, 'center', 700, 6);
-    glowText(c, shapeNeed(i) + ' PARA LIBERAR', W / 2, y + 126, 13, '#ffffff', k, 'center', 500, 3);
+    glowText(c, (key === 'shape' ? shapeNeed(i) : 'JUNTE ★ ' + starNeed(key, i)) + ' PARA LIBERAR', W / 2, y + 126, 13, '#ffffff', k, 'center', 500, 3);
+    if (key !== 'shape') glowText(c, 'VOCÊ TEM ★ ' + starsTotal(), W / 2, y + 152, 12, rgba('#ffffff', 0.7), k, 'center', 500, 3);
   }
   if (!platMsg(c, now, y + 200) && key !== 'shape') {
     c.font = `500 14px ${BODY_FONT}`; c.fillStyle = 'rgba(255,255,255,0.6)'; c.textAlign = 'center';
@@ -1880,6 +1971,20 @@ function drawMenuIcon(c, kind, x, y, k) {
     c.moveTo(x, y + 7); c.lineTo(x, y + 15);
     c.moveTo(x - 11, y + 21); c.lineTo(x + 11, y + 21); c.lineTo(x + 8, y + 15); c.lineTo(x - 8, y + 15); c.closePath();
     neonStroke(c, k, k, 3, x - 22, y, x + 22, y, 0.8);
+  } else if (kind === 'cal') {   // DESAFIO DO DIA: a calendar page
+    roundRectPath(c, x - 20, y - 16, 40, 36, 5); neonStroke(c, k, k, 3, x - 20, y, x + 20, y, 0.8);
+    c.beginPath(); c.moveTo(x - 20, y - 5); c.lineTo(x + 20, y - 5); c.moveTo(x - 10, y - 22); c.lineTo(x - 10, y - 11); c.moveTo(x + 10, y - 22); c.lineTo(x + 10, y - 11);
+    neonStroke(c, k, k, 3, x - 20, y, x + 20, y, 0.8);
+    c.fillStyle = '#ffffff'; c.fillRect(x - 5, y + 3, 10, 10);
+  } else if (kind === 'moon') {   // MODO PESADELO: a crescent moon
+    c.arc(x, y, 20, Math.PI * 0.3, Math.PI * 1.7);
+    c.arc(x + 11, y - 6, 15, Math.PI * 1.55, Math.PI * 0.45, true);
+    c.closePath(); neonStroke(c, k, k, 3, x - 20, y, x + 20, y, 0.8);
+  } else if (kind === 'gate') {   // a secret stage: an arched gate
+    c.moveTo(x - 18, y + 20); c.lineTo(x - 18, y - 4); c.arc(x, y - 4, 18, Math.PI, 0); c.lineTo(x + 18, y + 20);
+    neonStroke(c, k, k, 3, x - 18, y, x + 18, y, 0.8);
+    c.beginPath(); c.moveTo(x - 8, y + 20); c.lineTo(x - 8, y); c.arc(x, y, 8, Math.PI, 0); c.lineTo(x + 8, y + 20);
+    c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
   } else if (kind === 'star') {
     for (let i = 0; i < 10; i++) {
       const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 10 : 24;
@@ -2376,6 +2481,7 @@ function layoutRaw() {
       return [
         ...iconMenu(H * 0.42, { label: 'CONTINUAR', fn: () => setScene('play'), icon: 'play' }, [
           { label: game.endless ? 'RECOMEÇAR' : 'MAPA', fn: () => (game.endless ? startEndless() : setScene('map')), icon: game.endless ? 'restart' : 'pin' },
+          { label: 'BREAKERS', fn: () => openBreakers(null, 'pause'), icon: 'breakers', bang: breakersAlert() },
           { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]),
         { x: W - 24 - 3 * s - 2 * 18, y: sy, w: s, h: s, label: 'EFEITOS', fn: toggleSfx, icon: sfx.enabled ? 'sfx' : 'sfxOff', dim: !sfx.enabled, bare: true },
         { x: W - 24 - 2 * s - 18, y: sy, w: s, h: s, label: 'MÚSICA', fn: toggleMusic, icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, bare: true },
@@ -2391,7 +2497,7 @@ function layoutRaw() {
       ];
     }
     case 'over': {
-      const retry = { label: 'TENTAR DE NOVO', fn: game.endless ? startEndless : () => startGame(game.index), icon: 'restart' };
+      const retry = { label: 'TENTAR DE NOVO', fn: game.endless ? startEndless : () => startGame(game.index, null, false, lastMode), icon: 'restart' };
       if (canLifeAd()) return iconMenu(H * 0.56, { label: '+3 CORAÇÕES', fn: () => startAd(true), icon: 'adLife' },
         [retry, { label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
       return iconMenu(H * 0.56, retry,
@@ -2495,8 +2601,34 @@ function renderGuide(c, now) {
   glowText(c, (guide.i + 1) + ' / ' + guide.items.length, W / 2, b.y + b.h + 34, 14, rgba('#ffffff', 0.7), k, 'center', 600, 3);
 }
 
-function startGame(index = 0, bonus = null, endless = false) {
-  mapBack = bonus ? { bonus: BONUS.indexOf(bonus) } : { node: index };
+function refreshPerks() {
+  game.setColor(col());
+  if (game.bonus) return;   // no perks in the bonus stages
+  const was = game.ability && game.ability.type;
+  game.ability = equip && perkLvl(equip) ? { type: equip, lvl: perkLvl(equip) } : null;
+  game.passive = equipP && perkLvl(equipP) ? { type: equipP, lvl: perkLvl(equipP) } : null;
+  if (game.ability && game.ability.type !== was) game.energy = Math.min(game.energy, 0.5);   // a new perk starts half charged
+}
+// the stars just reached a cosmetic's mark: it is unlocked
+function starUnlocks(was) {
+  const now = starsTotal();
+  for (const key of ['trail', 'emb', 'disc']) for (let i = 0; i < catN(key); i++) {
+    const need = starNeed(key, i);
+    if (need && was < need && now >= need) { starItem = catName(key, i); game.float('LIBERADO: ' + starItem, W / 2, game.paddle.y - 240, 22); }
+  }
+}
+function startDaily() { startGame(0, null, false, { daily: dayKey() }); }
+function startSecret(w) { startGame(0, null, false, { secret: w }); }
+function toggleNight() {
+  nightOn = !nightOn; store.set('nightOn', nightOn);
+  menuMsg = { text: nightOn ? 'MODO PESADELO LIGADO' : 'MODO PESADELO DESLIGADO', t: performance.now() / 1000 };
+}
+function startGame(index = 0, bonus = null, endless = false, mode = null) {
+  if (!mode) mode = bonus || endless ? {} : { nightmare: night() };
+  lastMode = mode;
+  starItem = null;
+  const special = mode.secret !== undefined || !!mode.daily;
+  mapBack = bonus ? { bonus: BONUS.indexOf(bonus) } : special ? null : { node: index };
   game.plat = plat;
   game.setColor(col());
   applyOpts();
@@ -2505,13 +2637,14 @@ function startGame(index = 0, bonus = null, endless = false) {
   newShape = null;
   reward = null;
   lifeAd = false;
-  const firstTime = !bonus && !endless && index === 0 && !store.get('tutDone', false);   // never in the INFINITO
+  const firstTime = !bonus && !endless && !special && !mode.nightmare && index === 0 && !store.get('tutDone', false);   // never in the INFINITO
   tut = firstTime ? { fired: new Set(), shown: new Set(), hist: [] } : null;
   game.tutorial = firstTime;
   card = null;
   freeze = false;
   setScene('play');
-  if (bonus) game.newBonus(bonus, !!bonusWon[bonus.w]); else game.newGame(index);
+  game.starsWon = null;
+  if (bonus) game.newBonus(bonus, !!bonusWon[bonus.w]); else game.newGame(index, mode);
 }
 const startBonus = (b) => startGame(0, b);
 
@@ -3746,14 +3879,15 @@ function renderMap(c, now) {
   // scrollbar
   const total = D.height, bh = Math.max(40, vh * (vh / total)), by = top + (vh - bh) * (mapScroll / Math.max(1, total - vh));
   c.fillStyle = rgba(k, 0.4); c.fillRect(W - 8, by, 3, bh);
-  neonTitle(c, 'CIDADE', W / 2, safeTop + 84, 52, k, k, 14);
+  neonTitle(c, night() ? 'PESADELO' : 'CIDADE', W / 2, safeTop + 84, night() ? 42 : 52, k, k, 14);
+  if (!night()) glowText(c, '★ ' + starsTotal() + ' / ' + STAR_MAX, 30, H - 86, 15, '#ffffff', k, 'left', 700, 3);   // the stars, left of VOLTAR
   renderMapStrip(c, now, k, top + vh);
 }
 
 function drawNode(c, b, now) {
   const k = col(), i = b.node;
   const p = nodePos(i);
-  const done = i < prog, open = unlocked(i), next = i === prog && open;
+  const P = night() ? nprog : prog, done = i < P, open = unlocked(i), next = i === P && open;
   const r = p.boss ? 36 : 28;
   const w = isoData().nodes[i].w;
   c.globalAlpha = (open ? 1 : 0.5) * (1 - (mapDim[w] || 0) * 0.6);
@@ -3786,11 +3920,17 @@ function drawNode(c, b, now) {
     c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke();
   }
   if (!open) { c.strokeStyle = rgba(k, 0.9); c.lineWidth = 2; c.strokeRect(p.x - 7, p.y + r * 0.35, 14, 10); }
-  if (sbest[i]) {   // the stage's best score, under it
+  const best = (night() ? nbest : sbest)[i];
+  if (best) {   // the stage's best score, under it
     c.font = `700 12px "Orbitron", sans-serif`;
-    const t = String(sbest[i]), tw = c.measureText(t).width + 14;
+    const t = String(best), tw = c.measureText(t).width + 14;
     c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillRect(p.x - tw / 2, p.y + r + 6, tw, 18);
     glowText(c, t, p.x, p.y + r + 16, 12, rgba('#ffffff', 0.85), k, 'center', 700, 1);
+  }
+  if (!night() && done) {   // its stars, under the score
+    const sy = p.y + r + (best ? 36 : 14);
+    c.fillStyle = 'rgba(0,0,0,0.75)'; c.fillRect(p.x - 30, sy - 9, 60, 18);
+    drawStars(c, p.x, sy, stars[i] || 0, 8, k);
   }
   c.globalAlpha = 1;
 }
@@ -4030,6 +4170,7 @@ function render() {
       dim(ctx, 0.7);
       glowText(ctx, `CAPÍTULO ${game.stage.w + 1}  ·  ${game.world.name}`, W / 2, (H * 0.28 + cdy), 22, rgba(k, 0.9), k, 'center', 700, 8);
       neonTitle(ctx, 'CONCLUÍDO', W / 2, (H * 0.34 + cdy), 62, k, k, 10);
+      if (game.starsWon) drawStars(ctx, W / 2, H * 0.34 + cdy + 44, game.starsWon.n, 14, k);
       glowText(ctx, String(countUp(lastScore, now)), W / 2, (H * 0.45 + cdy), 52, '#ffffff', k, 'center', 700, 3);
       if (newShape) glowText(ctx, 'NOVO FORMATO DE PLATAFORMA: ' + newShape, W / 2, (H * 0.575 + cdy), 15, '#ffffff', k, 'center', 700, 3);
       if (reward) renderCoinsWon(ctx, (H * 0.49 + cdy), k);
@@ -4037,6 +4178,8 @@ function render() {
     } else if (scene === 'reward') {
       dim(ctx, 0.72);
       neonTitle(ctx, game.bonus ? 'FIM DO BÔNUS' : game.boss ? 'DERROTADO' : 'LIMPO', W / 2, (H * 0.32 + cdy), game.bonus || game.boss ? 54 : 66, k, k, 10);
+      if (game.starsWon) drawStars(ctx, W / 2, H * 0.32 + cdy + 52, game.starsWon.n, 16, k);
+      if (starItem) glowText(ctx, 'LIBERADO: ' + starItem, W / 2, H * 0.32 + cdy + 84, 14, '#ffffff', k, 'center', 700, 3);
       if (reward) renderCoinsWon(ctx, (H * 0.43 + cdy), k);
       renderChipsWon(ctx, (H * 0.43 + cdy) + 38, k);
       if (reward && !reward.done) glowText(ctx, 'ASSISTA A UM ANÚNCIO PARA DOBRAR AS MOEDAS', W / 2, (H * 0.49 + cdy) + 18, 15, rgba(k, 0.9), k, 'center', 500, 4);

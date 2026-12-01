@@ -579,3 +579,46 @@
 579	eintrag #
 580	DANKSAGUNG
 581	Meiner Schwester Nubia, die mich von Anfang an unterstützt hat; den Lehrkräften am IFPR, besonders Iara und Goiano; und meinen Katzen Amuno und Kiki.
+582	SANDUHR
+583	Power-ups halten länger, Nachteile kürzer.
+584	+#% UND −#%
+585	MEHR ZEIT
+586	WENIGER ZEIT
+587	HALBER STEIN
+588	Klein und schwerer zu treffen.
+589	BALKEN
+590	Belegt zwei Felder und hält drei Treffer aus.
+591	Die schräge Seite lenkt die Scheibe zur Seite ab. Nutze sie zum Zielen.
+592	BUMPER
+593	Lässt die Scheibe abprallen wie im Flipper.
+594	NEUER STEIN
+595	GEHEIMES LEVEL
+596	GEHEIM
+597	TAGES-CHALLENGE
+598	CHALLENGE
+599	ALBTRAUM
+600	ALBTRAUM-MODUS
+601	ALBTRAUM-MODUS AN
+602	ALBTRAUM-MODUS AUS
+603	SAMMLE # STERNE IM KAPITEL ZUM ÖFFNEN
+604	FREIGESCHALTET
+605	KOMET
+606	GOLDEN
+607	OHNE LEBENSVERLUST
+608	IN UNTER #:#
+609	SAMMLE ★ # ZUM FREISCHALTEN
+610	DU HAST ★ #
+611	NACH DEM ENDE
+612	Dieselben # Level mit einer Mechanik mehr, stärkeren Steinen und Bossen, die schon in Raserei beginnen. Der Fortschritt ist getrennt.
+613	Die Mechanik des Kapitels auf die Spitze getrieben. Der erste Sieg bringt # Münzen.
+614	Jeden Tag ein neues Level, für alle gleich. Der erste Sieg des Tages bringt # Münzen.
+615	HOHE MAUER
+616	TOTALER LAG
+617	SCHICHTWECHSEL
+618	SCHLAFWANDLER
+619	SPAGHETTI
+620	PANDEMIE
+621	TOTALER STROMAUSFALL
+622	FRONTLINIE
+623	SCHWARZES LOCH
+624	BLUESCREEN

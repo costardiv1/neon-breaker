@@ -76,6 +76,10 @@ export class Fighters {
   press(x, y, mouse) {
     const r = this.perkRect();
     if (this.state === 'play' && x > r.x - 10 && x < r.x + r.w + 10 && y > r.y - 10 && y < r.y + r.h + 10) { this.usePerk(); this.btnTap = true; return; }
+    // a double tap anywhere fires the perk too, like in the BREAKER
+    const tn = performance.now(), lt = this.lastTap;
+    if (this.state === 'play' && lt && tn - lt.t < 300 && Math.hypot(x - lt.x, y - lt.y) < 90) { this.usePerk(); this.lastTap = null; }
+    else this.lastTap = { t: tn, x, y };
     if (this.t < 0 && Math.hypot(x - this.ship.x, y - this.ship.y) < 60 && ++this.shipTaps >= 5) {   // 5 taps on the ship in the opening
       this.shipTaps = 0; sfx.quack(); this.float('qua!', this.ship.x, this.ship.y - 50);
     }

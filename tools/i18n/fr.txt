@@ -579,3 +579,46 @@
 579	entrée #
 580	REMERCIEMENTS
 581	À ma sœur Nubia, qui me soutient depuis le début ; aux professeurs de l'IFPR, en particulier Iara et Goiano ; et à mes chats, Amuno et Kiki.
+582	SABLIER
+583	Les bonus durent plus longtemps et les malus, moins.
+584	+#% ET −#%
+585	PLUS DE TEMPS
+586	MOINS DE TEMPS
+587	DEMI-BRIQUE
+588	Petite et plus difficile à toucher.
+589	BARRE
+590	Occupe deux cases et encaisse trois coups.
+591	La face inclinée dévie le disque sur le côté. Sers-t'en pour viser.
+592	BUMPER
+593	Renvoie le disque comme un flipper.
+594	NOUVELLE BRIQUE
+595	NIVEAU SECRET
+596	SECRET
+597	DÉFI DU JOUR
+598	DÉFI
+599	CAUCHEMAR
+600	MODE CAUCHEMAR
+601	MODE CAUCHEMAR ACTIVÉ
+602	MODE CAUCHEMAR DÉSACTIVÉ
+603	OBTIENS # ÉTOILES DANS LE CHAPITRE POUR OUVRIR
+604	DÉBLOQUÉ
+605	COMÈTE
+606	DORÉ
+607	SANS PERDRE DE VIE
+608	EN MOINS DE #:#
+609	OBTIENS ★ # POUR DÉBLOQUER
+610	TU AS ★ #
+611	APRÈS LA FIN
+612	Les # mêmes niveaux avec une mécanique en plus, des briques plus solides et des boss déjà en furie. La progression est séparée.
+613	La mécanique du chapitre poussée à l'extrême. La première victoire rapporte # pièces.
+614	Un nouveau niveau chaque jour, le même pour tous. La première victoire du jour rapporte # pièces.
+615	HAUT MUR
+616	LAG TOTAL
+617	CHANGEMENT D'ÉQUIPE
+618	SOMNAMBULE
+619	SPAGHETTI
+620	PANDÉMIE
+621	BLACK-OUT TOTAL
+622	LIGNE DE FRONT
+623	TROU NOIR
+624	ÉCRAN BLEU

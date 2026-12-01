@@ -1,5 +1,5 @@
 import { view, TAU, rgba, mix, roundRectPath, neonStroke, makeSprite, drawSprite, glowText, neonTitle, drawVirus, drawHeart } from './render.js';
-import { getStage, stageLabel, MECHS, TOTAL_STAGES, worldStart, worldCount, WORLDS, getBonus, bonusIndex } from './levels.js';
+import { getStage, stageLabel, MECHS, TOTAL_STAGES, worldStart, worldCount, WORLDS, getBonus, bonusIndex, getSecret, nightmareStage, dailyStage } from './levels.js';
 import { SHAPES, drawPlatform, hitTransform, paletteColors, samplePal, shapePoints } from './platform.js';
 import { createBoss, collideRect } from './boss.js';
 import { sfx, music, vibrate } from './audio.js';
@@ -15,6 +15,7 @@ const BOTTOM_OFF = 62;
 const COLS = 9, MARGIN = 18, GAP = 6, BH = 36;   // big bricks: the wall fills more of the tall field
 const BRICK_TOP = 130;                          // the first row, below the top of the field
 const BW = (W - MARGIN * 2 - GAP * (COLS - 1)) / COLS;
+export const BRICK_W = BW, BRICK_H = BH;
 const TRAIL_LEN = 560;
 const MAX_BALLS = 12;
 const DROP_CHANCE = 0;   // capsules only come from ? bricks (the dev panel can bring random drops back)
@@ -69,7 +70,7 @@ export const POWERS = {
   laser:   { good: true,  d: 2, w: 2.2, label: 'LASER', tip: 'A plataforma dispara lasers.' },
   life:    { good: true,  d: 3, w: 0.6, label: '+1 VIDA', tip: 'Uma vida a mais.' },
   missile: { good: true,  d: 4, w: 2,   label: 'MÍSSIL', tip: 'Um míssil busca o alvo e explode.' },
-  pierce:  { good: true,  d: 5, w: 1.6, label: 'PERFURAR', tip: 'O disco atravessa os blocos por um tempo.' },
+  pierce:  { good: true,  d: 1, w: 1.6, label: 'PERFURAR', tip: 'O disco atravessa os blocos por um tempo.' },
   mega:    { good: true,  d: 6, w: 1.8, label: 'MEGA DISCO', tip: 'Disco maior, com dano dobrado.' },
   bomb:    { good: true,  d: 6, w: 1.6, label: 'BOMBA', tip: 'O próximo bloco acertado explode.' },
   shrink:  { good: false, d: 1, w: 1.7, label: 'PLATAFORMA -', tip: 'Plataforma menor.' },
@@ -80,6 +81,48 @@ export const POWERS = {
 };
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+// Disc vs a triangle or a pin (see makeBrick): bounce off the nearest point of the outline.
+function collideShape(b, br) {
+  const r = b.r;
+  if (b.x + r < br.x || b.x - r > br.x + br.w || b.y + r < br.y || b.y - r > br.y + br.h) return false;
+  let nx, ny, qx, qy, d;
+  if (br.shape === 'pin') {
+    const R = br.h / 2 - 1.5, cx = br.x + br.w / 2, cy = br.y + br.h / 2;
+    const dx = b.x - cx, dy = b.y - cy;
+    d = Math.hypot(dx, dy);
+    if (d >= R + r) return false;
+    nx = d ? dx / d : 0; ny = d ? dy / d : -1;
+    qx = cx + nx * R; qy = cy + ny * R;
+    // like a pinball bumper: a little kick to the side
+    const a = (Math.random() - 0.5) * 0.3, cs = Math.cos(a), sn = Math.sin(a);
+    const dot = b.vx * nx + b.vy * ny;
+    if (dot < 0) { const vx = b.vx - 2 * dot * nx, vy = b.vy - 2 * dot * ny; b.vx = vx * cs - vy * sn; b.vy = vx * sn + vy * cs; }
+    b.x = qx + nx * (r + 0.5); b.y = qy + ny * (r + 0.5);
+    return true;
+  }
+  const x0 = br.x, y0 = br.y, x1 = br.x + br.w, y1 = br.y + br.h;
+  const P = br.shape === 'triR' ? [[x0, y0], [x1, y0], [x1, y1]] : [[x0, y0], [x1, y0], [x0, y1]];
+  // nearest point on the three edges, and whether the center is inside
+  let best = Infinity, inside = true;
+  for (let i = 0; i < 3; i++) {
+    const [ax, ay] = P[i], [bx, by] = P[(i + 1) % 3];
+    const ex = bx - ax, ey = by - ay, L = ex * ex + ey * ey;
+    const u = clamp(((b.x - ax) * ex + (b.y - ay) * ey) / L, 0, 1);
+    const px = ax + ex * u, py = ay + ey * u, dd = (b.x - px) ** 2 + (b.y - py) ** 2;
+    const cross = ex * (b.y - ay) - ey * (b.x - ax);
+    if (cross < 0) inside = false;   // both triangles go clockwise on screen: inside is on the right of every edge
+    if (dd < best) { best = dd; qx = px; qy = py; nx = ey; ny = -ex; }
+  }
+  d = Math.sqrt(best);
+  if (!inside && d > r) return false;
+  if (!inside && d > 0) { nx = (b.x - qx) / d; ny = (b.y - qy) / d; }
+  else { const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L; }   // inside: out through the nearest edge (its outward normal)
+  const dot = b.vx * nx + b.vy * ny;
+  if (dot < 0) { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; }
+  b.x = qx + nx * (r + 0.5); b.y = qy + ny * (r + 0.5);
+  return true;
+}
 const SHOCK_DEFLECT = 220;  // ONDA DE CHOQUE: how close the disc must be to be pushed
 const LEAK_T = 6;           // VAZAMENTO: seconds the bars stay down after a leak
 // INFINITO: a new mechanic every ENDLESS_STEP seconds, at most ENDLESS_MAX at a
@@ -107,17 +150,28 @@ export const PASSIVES = {
   recarga: { name: 'RECARGA', desc: 'O perk ativo carrega mais rápido.', lv: ['+25%', '+50%', '+80%'], cost: [140, 280, 505] },
   sorte:   { name: 'SORTE', desc: 'Caem menos cápsulas de desvantagem.', lv: ['-30%', '-55%', '-75%'], cost: [125, 250, 450] },
   vida:    { name: 'VIDA EXTRA', desc: 'Ganha 1 vida no começo de cada fase.', lv: ['até 4 vidas', 'até 5 vidas', 'até 6 vidas'], cost: [210, 420, 730] },
+  tempo:   { name: 'AMPULHETA', desc: 'Os poderes duram mais e as desvantagens, menos.', lv: ['+20% e −20%', '+40% e −35%', '+60% e −50%'], cost: [150, 300, 540] },
   pesado:  { name: 'DISCO PESADO', desc: 'Os primeiros acertos após lançar dão dano dobrado.', lv: ['1º acerto', '2 acertos', '3 acertos'], cost: [170, 335, 590] },
 };
 const GRANA_MUL = [1, 1.3, 1.6, 2];
+const TEMPO_GOOD = [1, 1.2, 1.4, 1.6], TEMPO_BAD = [1, 0.8, 0.65, 0.5];   // AMPULHETA: capsule durations
 const RECARGA_MUL = [1, 1.25, 1.5, 1.8];
 const SORTE_MUL = [1, 0.7, 0.45, 0.25];
 // m:ss
 export const fmtTime = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 // bricks that have to be broken (walls and the leak block do not)
 const counts = (br) => br.kind !== 'wall' && br.kind !== 'leak';
-// '1'..'4' hits, 'X' wall, 'E' explosive, 'V' infected, 'B' armored, 'L' leak
+// '1'..'4' hits, 'X' wall, 'E' explosive, 'V' infected, 'B' armored, 'L' leak;
+// other shapes: '/' and '\' triangles hanging from the top (the slope faces down and turns the
+// disc 45°), 'o' a round pin, '=' a long bar over this cell and the next (write it '=.'), 'h' a half brick
+const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], o: ['pin', 2], '=': ['bar', 3], h: ['half', 1] };
 function makeBrick(ch, c, y, row) {
+  if (SHAPED[ch]) {
+    const [shape, hp] = SHAPED[ch];
+    const w = shape === 'bar' ? BW * 2 + GAP : shape === 'half' ? Math.round(BW / 2) : BW;
+    const x = MARGIN + c * (BW + GAP) + (shape === 'half' ? (BW - w) / 2 : 0);
+    return { x, baseX: x, y, w, h: BH, hp, kind: 'n', shape, span: shape === 'bar' ? 2 : 1, inf: false, armor: false, row, col: c, flash: 0, dead: false };
+  }
   let kind = 'n', hp = +ch || 0, inf = false;
   if (ch === 'V') { hp = 2; inf = true; }
   const armor = ch === 'B';
@@ -153,9 +207,12 @@ export const DISCS = [
   { name: 'HEXA', cost: 60 },
   { name: 'ÁTOMO', cost: 90 },
   { name: 'PLASMA', cost: 120 },
+  { name: 'DOURADO', cost: 0, star: 150 },   // all the stars
 ];
 
 export function discSprite(col, r = BALL_R, style = 0) {
+  if (style === 7) col = COIN_COL;   // DOURADO: the NÚCLEO in gold
+
   return cached('disc' + col + r + '_' + style, (res) => makeSprite(r * 2, r * 2, 34, res, (c) => {
     const tint = mix(col, WHITE, 0.55);
     const glow = (b) => { c.shadowColor = col; c.shadowBlur = b * res * view.glow; };
@@ -234,7 +291,25 @@ export function discSprite(col, r = BALL_R, style = 0) {
   }));
 }
 
-export function brickSprite(kind, hp, col) {
+// the outline of a shaped brick (see makeBrick), inset by i
+function shapePath(c, shape, w, h, i) {
+  c.beginPath();
+  if (shape === 'triR') { c.moveTo(i * 2.4, i); c.lineTo(w - i, i); c.lineTo(w - i, h - i * 2.4); c.closePath(); }
+  else if (shape === 'triL') { c.moveTo(i, i); c.lineTo(w - i * 2.4, i); c.lineTo(i, h - i * 2.4); c.closePath(); }
+  else if (shape === 'pin') c.arc(w / 2, h / 2, h / 2 - i, 0, TAU);
+  else roundRectPath(c, i, i, w - i * 2, h - i * 2, Math.min(5, h / 2 - i));
+}
+export function brickSprite(kind, hp, col, shape = null, w = BW) {
+  if (shape) return cached('brick' + shape + hp + col + w, (res) => makeSprite(w, BH, 24, res, (c) => {
+    const t = tierTone(col, hp);
+    shapePath(c, shape, w, BH, 1.5);
+    c.fillStyle = rgba(t, 0.05 + hp * 0.03); c.fill();
+    neonStroke(c, t, t, 2.2 + hp * 0.35, 0, 0, w, BH, 0.55 + hp * 0.15);
+    c.strokeStyle = rgba(t, 0.7); c.lineWidth = 1.4;
+    if (hp >= 2) { shapePath(c, shape, w, BH, 7); c.stroke(); }
+    if (hp >= 3 && shape === 'bar') { c.beginPath(); c.moveTo(14, BH / 2); c.lineTo(w - 14, BH / 2); c.stroke(); }
+    if (shape === 'pin') { c.beginPath(); c.arc(w / 2, BH / 2, 3, 0, TAU); c.fillStyle = WHITE; c.fill(); }
+  }));
   return cached('brick' + kind + hp + col, (res) => makeSprite(BW, BH, 24, res, (c) => {
     if (kind === 'leak') {   // VAZAMENTO: a dark block with a drop
       roundRectPath(c, 1.5, 1.5, BW - 3, BH - 3, 5);
@@ -273,6 +348,18 @@ export function brickSprite(kind, hp, col) {
       for (const [nx, ny] of [[3, 3], [BW - 6, 3], [3, BH - 6], [BW - 6, BH - 6]]) c.fillRect(nx, ny, 3, 3);
     }
   }));
+}
+
+// n of 3 stars in a row centered on x (the stars of a stage)
+export function drawStars(c, x, y, n, s, col) {
+  for (let q = 0; q < 3; q++) {
+    const cx = x + (q - 1) * s * 2.5;
+    c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? s * 0.45 : s; c[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    c.closePath();
+    if (q < n) { c.fillStyle = COIN_COL; c.shadowColor = COIN_COL; c.shadowBlur = s * view.blur; c.fill(); c.shadowBlur = 0; }
+    else { c.strokeStyle = rgba(col, 0.6); c.lineWidth = Math.max(1.2, s * 0.14); c.stroke(); }
+  }
 }
 
 export function coinSprite() {
@@ -421,6 +508,9 @@ export function drawAbilityIcon(c, type, x, y, s, color) {
     c.bezierCurveTo(x - s * 1.4, y - s * 0.1, x - s * 0.55, y - s * 1.1, x, y - s * 0.35);
     c.bezierCurveTo(x + s * 0.55, y - s * 1.1, x + s * 1.4, y - s * 0.1, x, y + s * 0.85);
     c.stroke();
+  } else if (type === 'tempo') {   // an hourglass
+    c.moveTo(x - s * 0.7, y - s); c.lineTo(x + s * 0.7, y - s); c.lineTo(x - s * 0.7, y + s); c.lineTo(x + s * 0.7, y + s); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(x - s * 0.3, y + s * 0.95); c.lineTo(x, y + s * 0.5); c.lineTo(x + s * 0.3, y + s * 0.95); c.closePath(); c.fill();
   } else if (type === 'pesado') {   // a heavy disc dropping
     c.arc(x, y - s * 0.2, s * 0.62, 0, TAU); c.fill();
     c.beginPath(); c.moveTo(x - s * 0.9, y + s * 0.65); c.lineTo(x - s * 0.9, y + s); c.moveTo(x, y + s * 0.65); c.lineTo(x, y + s * 1.05); c.moveTo(x + s * 0.9, y + s * 0.65); c.lineTo(x + s * 0.9, y + s); c.stroke();
@@ -437,6 +527,7 @@ export const TRAILS = [
   { name: 'HÉLICE DUPLA', cost: 70 },
   { name: 'ECO', cost: 95 },
   { name: 'DESLIGADO', cost: 0 },
+  { name: 'COMETA', cost: 0, star: 50 },
 ];
 
 // style: index in TRAILS; pal: platform palette colors (PALETA); t: time
@@ -540,6 +631,16 @@ export function drawTrail(c, path, hx, hy, col, maxLen = TRAIL_LEN, r = BALL_R, 
       }
       break;
     }
+    case 7: // COMETA: a golden tube with sparkling stars
+      tube((dd, al) => rgba(COIN_COL, al));
+      walk(26, (x, y, dd, nx, ny) => {
+        const m = fade(dd), j = Math.sin(dd * 0.21 + t * 17) * r * 0.9, sz = 1.5 + r * 0.22 * m;
+        c.fillStyle = rgba(WHITE, 0.9 * m);
+        c.save(); c.translate(x + nx * j, y + ny * j); c.rotate(dd * 0.1 + t * 3);
+        c.fillRect(-sz, -sz * 0.3, sz * 2, sz * 0.6); c.fillRect(-sz * 0.3, -sz, sz * 0.6, sz * 2);
+        c.restore();
+      });
+      break;
     case 5: // ECO: fading afterimages of the disc
       line(Math.max(2, r * 0.3), col, 0.35);
       walk(30, (x, y, dd) => {
@@ -627,6 +728,8 @@ export class Game {
     this.infinite = false;
     this.dropChance = DROP_CHANCE;
     this.index = 0;
+    this.secret = null; this.daily = null; this.nightmare = false;
+    this.starsWon = null;     // { n, lost, fast, par }: set by the app when a stage is cleared
     this.ability = null;      // { type, lvl } active perk from BREAKERS
     this.passive = null;      // { type, lvl } passive perk from BREAKERS
     this.energy = 0;
@@ -668,15 +771,24 @@ export class Game {
 
   setColor(col) { this.col = col; this.grid = null; }
 
-  newGame(index = 0) {
+  // mode: { nightmare: true } (MODO PESADELO), { secret: w } (a chapter's secret stage) or
+  // { daily: key } (DESAFIO DO DIA); none is the campaign
+  newGame(index = 0, mode = {}) {
     this.endless = null;
     this.bonus = null;
+    this.nightmare = !!mode.nightmare;
+    this.secret = mode.secret ?? null;
+    this.daily = mode.daily ?? null;
+    if (this.secret !== null) index = worldStart(this.secret) + worldCount(this.secret) - 1;   // the disc as fast as at the chapter's boss
+    if (this.daily) index = 30;
     this.startRun(index);
   }
+  get special() { return this.secret !== null || !!this.daily; }   // one stage on its own, back to the map after it
 
   // a bonus stage (a side street on the map); index sets the disc speed
   newBonus(b, again = false) {
     this.endless = null;
+    this.nightmare = false; this.secret = null; this.daily = null;
     this.bonus = b;
     this.rainMax = again ? RAIN_AGAIN : RAIN_FIRST;
     this.ability = null; this.passive = null;   // no perks in the bonus stages
@@ -686,6 +798,7 @@ export class Game {
   // INFINITO: one endless stage where bricks keep coming down
   newEndless() {
     this.bonus = null;
+    this.nightmare = false; this.secret = null; this.daily = null;
     this.endless = { t: 0, next: 25, order: 0, mechs: [], bossT: ENDLESS_BOSS, bosses: 0, breaks: 0, boss: null, music: 0, rowTop: 0, rowY: 0 };
     this.startRun(0);
   }
@@ -706,7 +819,13 @@ export class Game {
   get isLast() { return this.index >= TOTAL_STAGES - 1; }
 
   loadLevel() {
-    const st = this.stage = this.endless ? this.endlessStage() : this.bonus ? getBonus(this.bonus) : getStage(this.index);
+    let st = this.endless ? this.endlessStage() : this.bonus ? getBonus(this.bonus) : this.secret !== null && this.secret !== undefined ? getSecret(this.secret)
+      : this.daily ? dailyStage(this.daily) : getStage(this.index);
+    if (this.nightmare && !this.endless && !this.bonus && !this.special) st = nightmareStage(st, this.index);
+    this.stage = st;
+    this.stageT = 0;          // seconds played since the first launch (the 3rd star)
+    this.lostLife = false;    // the 2nd star
+    this.launched = false;
     this.mech = st.mech;
     this.mechs = st.pool ? ['update'] : st.mechs;   // ATUALIZAÇÃO turns its mechanics on one at a time
     this.upd = null;
@@ -733,7 +852,7 @@ export class Game {
     this.beams = (st.beams || []).map(([x0, x1, yf, ph]) => ({ x0: Math.max(LEFT + 4, W * x0), x1: Math.min(RIGHT - 4, W * x1), y: lowY + span * yf, ph: ph || 0, on: false, warn: false }));
     // FASE: on every other row, alternating bricks drift in and out of phase
     if (this.mechs.includes('phase') && !st.boss) {
-      for (const br of this.bricks) if (br.kind === 'n' && Math.abs(br.row) % 2 === 1) br.phase = br.col % 2;
+      for (const br of this.bricks) if (br.kind === 'n' && !br.shape && Math.abs(br.row) % 2 === 1) br.phase = br.col % 2;
     }
     // VAZAMENTO: solid censor bars slide over the bricks; the leak block takes them down
     this.bars = [];
@@ -746,6 +865,8 @@ export class Game {
     if (this.boss && this.endless) { this.boss.hpMax = Math.max(3, Math.ceil(this.boss.hpMax * 0.6 * (1 + (this.endless.round || 0)))); this.boss.hp = this.boss.hpMax; }
     this.bandT = 9;
     if (this.boss) this.fillBand(12);
+    // the time for the 3rd star: by the stage's size, or by the chapter for a boss
+    this.par = st.boss ? 100 + 12 * st.w : Math.round((30 + 1.4 * this.alive) / 5) * 5;
     this.worldDone = false;
     this.blasts = [];
     this.bolts = [];
@@ -773,10 +894,16 @@ export class Game {
     // a gentle ramp: 600 on the first stage, +5 per stage (845 on the last)
     this.baseSpeed = this.endless ? this.endlessSpeed() : 600 + this.index * 5;
     this.resetBall();
+    if (this.boss && st.nightmare) {   // MODO PESADELO: the boss starts in fury, with more life
+      this.boss.lives = 1; this.boss.hpMax = Math.ceil(this.boss.hpMax * 1.5); this.boss.hp = this.boss.hpMax;
+      this.boss.enterFury();
+    }
     const vl = this.pLvl('vida');
     if (vl && this.lives < 3 + vl) { this.lives++; this.float('+1 VIDA', W / 2, this.H - PADDLE_OFF - 120, 22); }
     const sub = st.name || (this.world.name + (this.mechs.length ? '  ·  ' + this.mechs.map((m) => MECHS[m].name).join(' + ') : ''));
-    this.banner = { text: st.boss ? 'CHEFÃO' : st.bonus ? 'BÔNUS' : stageLabel(this.index), sub: st.boss ? st.boss.name : sub, t: 2.4, max: 2.4 };
+    this.banner = { text: st.boss ? 'CHEFÃO' : st.bonus ? 'BÔNUS' : st.secret ? 'FASE SECRETA' : st.daily ? 'DESAFIO DO DIA' : stageLabel(this.index),
+      sub: st.boss ? st.boss.name : st.daily ? this.mechs.map((m) => MECHS[m].name).join('  ·  ') : sub, t: 2.4, max: 2.4 };
+    if (st.nightmare && this.banner.text !== 'CHEFÃO') this.banner.sub = 'PESADELO  ·  ' + this.banner.sub;
     this.bonusT = 1.5;
     this.bonusTime = BONUS_TIME;
     this.bonusEnd = null;
@@ -871,7 +998,7 @@ export class Game {
   // turns the field pieces of a mechanic on or off in the middle of a stage
   updFeature(m, on) {
     const fy = (k) => this.dangerY - k;
-    const plain = () => this.bricks.filter((b) => !b.dead && b.kind === 'n' && !b.inf && !b.armor && !b.mark && b.row < 99);
+    const plain = () => this.bricks.filter((b) => !b.dead && b.kind === 'n' && !b.shape && !b.inf && !b.armor && !b.mark && b.row < 99);
     const pick = (n) => { const l = plain(); const out = []; while (out.length < n && l.length) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]); return out; };
     if (m === 'slide') {
       if (on) { for (const br of this.bricks) if (br.row < 99 && !this.rows[br.row]) this.rows[br.row] = this.rowMotion(br.row); }
@@ -1148,6 +1275,7 @@ export class Game {
   launch() {
     if (this.endless && this.endless.intro) return;   // the boss is on its way
     this.holdT = 0;
+    this.launched = true;
     let any = false;
     for (const b of this.balls) {
       if (!b.held) continue;
@@ -1217,6 +1345,7 @@ export class Game {
         }
         this.rewardHold = false;
         if (this.bonus) { this.worldDone = true; this.emit('bonusDone'); return; }
+        if (this.special) { this.worldDone = true; this.emit('specialDone'); return; }
         if (this.isLast) { this.worldDone = true; this.emit('worldClear'); return; }
         this.index++;
         this.loadLevel();
@@ -1239,6 +1368,7 @@ export class Game {
       }
     }
 
+    if (this.launched) this.stageT += dt;
     // a disc left sitting on the platform launches by itself
     if (this.holding) { this.holdT += dt; if (this.holdT >= AUTO_LAUNCH) this.launch(); } else this.holdT = 0;
 
@@ -1292,7 +1422,7 @@ export class Game {
       this.collectCoins();
       sfx.clear();
       this.emit('chip', 10);
-      this.emit('stageClear', this.index);
+      this.emit(this.special ? 'specialClear' : 'stageClear', this.index);
       this.emit('clear');
       return;
     }
@@ -1426,7 +1556,7 @@ export class Game {
       if (col < 0 || col >= COLS) continue;
       if (this.boss ? (r < 100 || r > 101) : !this.endless && (r < 0 || r > 11)) continue;
       if (y + BH > this.dangerY - 120) continue;
-      if (this.bricks.some((b) => !b.dead && b.row === r && b.col === col)) continue;
+      if (this.bricks.some((b) => !b.dead && b.row === r && col >= b.col && col < b.col + (b.span || 1))) continue;
       const step = dc * (BW + GAP);
       this.bricks.push({ x: src.x + step, baseX: src.baseX + step, y, w: BW, h: BH, hp: 1, kind: 'n', inf: false, row: r, col, flash: 1, dead: false });
       if (this.endless && r < this.endless.rowTop) { this.endless.rowTop = r; this.endless.rowY = Math.min(this.endless.rowY, y); }
@@ -1872,7 +2002,7 @@ export class Game {
       // PERFURAR only goes through plain breakable bricks: walls, armor and leaks still stop the disc
       const bounce = !pierce || br.kind === 'wall' || br.kind === 'leak' || br.armor;
       if (bounce) {
-        if (!collideRect(b, br.x, br.y, br.w, br.h)) continue;
+        if (!(br.shape && br.shape !== 'bar' && br.shape !== 'half' ? collideShape(b, br) : collideRect(b, br.x, br.y, br.w, br.h))) continue;
         this.fixAngle(b);
         this.mark(b);
         if (br.armor && b.y > br.y + br.h) { br.flash = 0.6; sfx.wall(); this.ring(b.x, br.y + br.h, 40); return; }
@@ -2051,6 +2181,19 @@ export class Game {
   }
 
   applyPower(type, n = 1) {
+    const before = { ...this.effects };
+    this.applyPower0(type, n);
+    const L = this.pLvl('tempo');
+    if (!L) return;
+    for (const k in this.effects) {   // AMPULHETA: what this capsule just started or renewed
+      const e = this.effects[k];
+      if (e === before[k] || e.perm) continue;
+      const m = e.good ? TEMPO_GOOD[L] : TEMPO_BAD[L];
+      e.t *= m; e.max *= m;
+    }
+  }
+
+  applyPower0(type, n) {
     const def = POWERS[type];
     const p = this.paddle;
     sfx.power(def.good);
@@ -2137,7 +2280,7 @@ export class Game {
     sfx.bossDie();
     vibrate(200);
     this.banner = { text: 'DERROTADO', sub: boss.name, t: 2.6, max: 2.6 };
-    if (!this.endless) this.emit('stageClear', this.index);
+    if (!this.endless) this.emit(this.special ? 'specialClear' : 'stageClear', this.index);
   }
 
   // the coin rain is over: the coins still falling go to the wallet
@@ -2159,6 +2302,7 @@ export class Game {
   loseLife() {
     if (this.lives <= 0) return;   // already over (two losses in the same frame)
     if (!this.infinite) this.lives--;
+    this.lostLife = true;
     this.effects = {};
     this.drops = [];
     this.combo = 0;
@@ -2743,7 +2887,7 @@ export class Game {
     }
 
     for (const br of this.bricks) {
-      const s = brickSprite(br.kind, Math.ceil(br.hp), col);
+      const s = brickSprite(br.kind, Math.ceil(br.hp), col, br.shape, br.w);
       if (br.phase !== undefined) {
         const blink = this.phaseWarn ? 0.5 + 0.5 * Math.sin(this.t * 40) : 0;
         if (br.out) {
@@ -2967,7 +3111,15 @@ export class Game {
       if (this.bonusEnd) {
         neonTitle(c, 'FIM DO BÔNUS', W / 2, this.H * 0.5, 50, col, col, 10);
         glowText(c, this.stageCoins ? '+' + this.stageCoins + (this.stageCoins > 1 ? ' MOEDAS' : ' MOEDA') : 'NENHUMA MOEDA', W / 2, this.H * 0.5 + 56, 20, WHITE, COIN_COL, 'center', 700, 5);
-      } else neonTitle(c, 'LIMPO', W / 2, this.H * 0.5, 66, col, col, 10);
+      } else {
+        neonTitle(c, 'LIMPO', W / 2, this.H * 0.5, 66, col, col, 10);
+        const S = this.starsWon;
+        if (S) {   // the stars of this run, and what each one asks
+          drawStars(c, W / 2, this.H * 0.5 + 66, S.n, 22, col);
+          glowText(c, 'SEM PERDER VIDA', W / 2 - 120, this.H * 0.5 + 112, 12, rgba(WHITE, S.lost ? 0.35 : 0.9), col, 'center', 700, S.lost ? 0 : 3);
+          glowText(c, 'EM ATÉ ' + fmtTime(S.par), W / 2 + 120, this.H * 0.5 + 112, 12, rgba(WHITE, S.fast ? 0.9 : 0.35), col, 'center', 700, S.fast ? 3 : 0);
+        }
+      }
       c.globalAlpha = 1;
     }
 

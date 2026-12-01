@@ -5,7 +5,8 @@
 // Each district has its own music and border-light style, a list of stages and
 // a boss that guards the frontier to the next.
 // Rows: 9 columns. '.' empty, '1'..'4' hits needed, 'X' wall, 'E' explosive,
-// 'V' infected (CONTÁGIO), 'B' shielded underneath (BLINDAGEM), 'L' leak (VAZAMENTO).
+// 'V' infected (CONTÁGIO), 'B' shielded underneath (BLINDAGEM), 'L' leak (VAZAMENTO);
+// shapes: 'h' half brick, '=.' a bar over two cells, '/' '\' triangles, 'o' a pin (see Game.makeBrick).
 // Every district has 4 stages and a boss.
 
 export const MECHS = {
@@ -72,7 +73,7 @@ export const WORLDS = [
         '222222222',
         '.11111...',
         '...11111.',
-        '2.......2',
+        '2.h.h.h.2',
       ] },
       { name: 'ÚLTIMA PARTIDA', rows: [
         '.3.3.3.3.',
@@ -84,7 +85,7 @@ export const WORLDS = [
       { name: 'CORUJÃO', rows: [
         '33.222.33',
         '.2222222.',
-        '11.111.11',
+        '11h111h11',
         '.1111111.',
       ] },
     ],
@@ -106,11 +107,12 @@ export const WORLDS = [
         '.....2222',
         '...222222',
         '.11111111',
+        '.=.=.=.=.',
       ] },
       { name: 'CORTE DE GASTOS', rows: [
         'X2222222X',
         '.1111111.',
-        'X.......X',
+        'X.=.=.=.X',
         '..11111..',
       ] },
       { name: 'BANCO DE HORAS', also: ['slide'], rows: [
@@ -129,7 +131,7 @@ export const WORLDS = [
       text: 'Passe entre os ponteiros e acerte o centro.' },
     stages: [
       { name: 'INSÔNIA', rows: [
-        '..22222..',
+        './22222\\.',
         '.1111111.',
         '222222222',
         '.1111111.',
@@ -150,7 +152,7 @@ export const WORLDS = [
       ] },
       { name: 'CAFÉ FRIO', rows: [
         '.3333333.',
-        '2.22222.2',
+        '2/22222\\2',
         '111111111',
         'X.22222.X',
         '.1111111.',
@@ -166,11 +168,11 @@ export const WORLDS = [
       { name: 'HELLO WORLD', also: ['slide'], portals: [[0.14, 0.4, 0.86, 0.4]], rows: [
         '.2222222.',
         '.1111111.',
-        '22.222.22',
+        '22o222o22',
         '.1111111.',
       ] },
       { name: 'GOTO', portals: [[0.12, 0.6, 0.88, 0.12], [0.88, 0.6, 0.12, 0.12]], rows: [
-        '333...333',
+        '333.o.333',
         '111111111',
         '.22222.2.',
         '111111111',
@@ -200,7 +202,7 @@ export const WORLDS = [
       { name: 'PRIMEIRO SHARE', also: ['slide'], rows: [
         '..22222..',
         '.1111111.',
-        '....V....',
+        '.o..V..o.',
         '.1111111.',
       ] },
       { name: 'CORRENTE', portals: [[0.14, 0.45, 0.86, 0.45]], rows: [
@@ -215,7 +217,7 @@ export const WORLDS = [
         '.2222222.',
         'V.......V',
         '.1111111.',
-        '..2...2..',
+        '.o2...2o.',
       ] },
       { name: 'MIL CÓPIAS', also: ['descent'], rows: [
         'X..V.V..X',
@@ -241,7 +243,7 @@ export const WORLDS = [
       { name: 'TARJA PRETA', bars: 2, rows: [
         '3.33333.3',
         '111111111',
-        '.22.2.22.',
+        '/22h2h22\\',
         '111111111',
         '..2.L.2..',
       ] },
@@ -282,7 +284,7 @@ export const WORLDS = [
         '..1.1.1..',
       ] },
       { name: 'GARAGEM', rows: [
-        '333...333',
+        '333=.o333',
         '.BBB.BBB.',
         '.2222222.',
         '..V...V..',
@@ -307,7 +309,7 @@ export const WORLDS = [
         '.3333333.',
         '222222222',
         '.1111111.',
-        '..11111..',
+        '/.11111.\\',
       ] },
       { name: 'ELEVADOR', also: ['slide'], wells: [[0.28, 0.36], [0.72, 0.55]], rows: [
         '33.333.33',
@@ -354,7 +356,7 @@ export const WORLDS = [
         '1.1.1.1.1',
       ] },
       { name: 'KERNEL', pool: ['censor', 'gravity', 'armor', 'portals'], rows: [
-        '44.444.44',
+        '44o444o44',
         '.3333333.',
         'X2E222E2X',
         '.2222222.',
@@ -366,7 +368,7 @@ export const WORLDS = [
         '3.2E2E2.3',
         '222222222',
         '.1111111.',
-        '..1...1..',
+        '.=.1o1=..',
       ] },
     ],
   },
@@ -461,11 +463,15 @@ export function districtMechs(w) {
 
 // More bricks: every stage grows up to 3 rows (8 at most), mirrored from its own pattern
 // below the last row. The new rows are plain bricks of up to 2 hits (no virus, no leak).
+// From chapter 4 on (not with PRESSÃO, where the wall comes down) a stage grows one row more and
+// the single holes of the new rows are filled.
 const EXTRA_ROWS = 3, MAX_ROWS = 8;
-function growRows(rows) {
-  const out = rows.slice(), n = rows.length;
-  for (let k = 0; k < EXTRA_ROWS && out.length < MAX_ROWS && n - 2 - k >= 0; k++) {
-    out.push(rows[n - 2 - k].replace(/[VL]/g, '1').replace(/[34]/g, '2'));
+function growRows(rows, full = false) {
+  const out = rows.slice(), n = rows.length, extra = EXTRA_ROWS + (full ? 1 : 0), max = MAX_ROWS + (full ? 1 : 0);
+  for (let k = 0; k < extra && out.length < max && n - 2 - k >= 0; k++) {
+    let r = rows[n - 2 - k].replace(/[VL]/g, '1').replace(/[34]/g, '2');
+    if (full) r = r.replace(/(?<=[1-4BE])\.(?=[1-4BE])/g, '1');
+    out.push(r);
   }
   return out;
 }
@@ -476,5 +482,75 @@ export function getStage(i) {
   if (s === worldCount(w) - 1) return { w, s, world, mech: world.mech, mechs: all, boss: world.boss, rows: [] };
   const st = world.stages[s];
   const mech = st.mech === undefined ? world.mech : st.mech;
-  return { w, s, world, mech, mechs: stageMechs(world, st), rows: growRows(st.rows), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
+  const mechs = stageMechs(world, st);
+  return { w, s, world, mech, mechs, rows: growRows(st.rows, w >= 3 && !mechs.includes('descent')), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
+}
+// the shaped bricks a stage uses (their intro cards)
+export const SHAPE_CH = { h: 'half', '=': 'bar', '/': 'tri', '\\': 'tri', o: 'pin' };
+export function stageShapes(rows) {
+  const s = new Set();
+  for (const r of rows || []) for (const ch of r) if (SHAPE_CH[ch]) s.add(SHAPE_CH[ch]);
+  return [...s];
+}
+
+// ---------- secret stages ----------
+// One per chapter, behind a gate on the map that opens with SECRET_NEED of the chapter's 15
+// stars (see the stars in main.js). Each takes the chapter's mechanic to the extreme.
+export const SECRET_NEED = 12;
+export const SECRETS = [
+  { name: 'MURO ALTO', rows: ['444444444', '3.3.3.3.3', '333333333', '2h2h2h2h2', '222222222', '1.1.1.1.1', '111111111'] },
+  { name: 'LAG TOTAL', also: ['phase'], rows: ['333333333', '.2222222.', '222222222', '.1111111.', '111111111', '.1111111.', '2.2.2.2.2'] },
+  { name: 'VIRADA DE TURNO', also: ['slide'], rows: ['444444444', 'X3333333X', '333333333', '.2222222.', '222222222', '1111h1111'] },
+  { name: 'SONÂMBULO', also: ['slide'], rows: ['/3333333\\', '222222222', '222222222', '222222222', '111111111', '111111111', '1.1.1.1.1'] },
+  { name: 'ESPAGUETE', portals: [[0.12, 0.3, 0.88, 0.7], [0.88, 0.3, 0.12, 0.7], [0.5, 0.15, 0.5, 0.85]], rows: ['3o33333o3', '222222222', 'E.22E22.E', '.1111111.', '111111111'] },
+  { name: 'PANDEMIA', also: ['slide'], rows: ['V.V.V.V.V', '222222222', '.V.....V.', '111111111', '..V...V..', '1o11111o1'] },
+  { name: 'APAGÃO GERAL', bars: 3, rows: ['3333L3333', '222222222', '.2222222.', '222222222', 'L.11111.L', '111111111'] },
+  { name: 'LINHA DE FRENTE', also: ['descent'], rows: ['BBBBBBBBB', '3B3B3B3B3', 'BBBBBBBBB', '.2222222.', 'B=.BBB=.B', '111111111'] },
+  { name: 'BURACO NEGRO', wells: [[0.25, 0.4], [0.75, 0.4], [0.5, 0.75]], orbit: true, rows: ['4.44444.4', '3333o3333', '.2222222.', '2E22222E2', '111111111'] },
+  { name: 'TELA AZUL', pool: ['slide', 'phase', 'portals', 'gravity', 'armor', 'viral', 'descent'], rows: ['X4444444X', '4o44444o4', '333E3E333', '/2222222\\', 'BBBBBBBBB', '111111111'] },
+];
+export function getSecret(w) {
+  const world = WORLDS[w], st = SECRETS[w];
+  const mechs = stageMechs(world.mech ? world : { mech: 'slide' }, { ...st, mech: world.mech || undefined });
+  return { w, s: -2, world, mech: world.mech, mechs: world.mech ? mechs : [], rows: st.rows, wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, pool: st.pool, name: st.name, secret: true };
+}
+
+// ---------- MODO PESADELO ----------
+// After the ending: the same 50 stages, each with one more mechanic (two in the first chapter),
+// every brick one hit stronger and the bosses already in fury (see Game.loadLevel).
+const NIGHT_EXTRA = ['slide', 'phase', 'portals', 'gravity'];
+export function nightmareStage(st, index) {
+  if (st.boss) return { ...st, nightmare: true };
+  const pick = NIGHT_EXTRA.filter((m) => !st.mechs.includes(m));
+  const n = st.mechs.length ? 1 : 2, add = [];
+  for (let k = 0; k < n && pick.length; k++) add.push(pick.splice((index * 7 + k * 3) % pick.length, 1)[0]);
+  const out = { ...st, nightmare: true, mechs: [...st.mechs, ...add], mech: st.mech || add[0] };
+  if (add.includes('portals') && !st.portals) out.portals = [[0.14, 0.5, 0.86, 0.5]];
+  if (add.includes('gravity') && !st.wells) out.wells = [[0.5, 0.45]];
+  out.rows = st.rows.map((r) => r.replace(/[1-3]/g, (d) => String(+d + 1)));
+  return out;
+}
+
+// ---------- DESAFIO DO DIA ----------
+// A stage made from the date: the same for everyone on that day.
+export function dayKey(d = new Date()) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+export function dailyStage(key) {
+  let s = key >>> 0;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const w = 3 + Math.floor(rnd() * 7), world = WORLDS[w];
+  const rows = [], n = 6 + Math.floor(rnd() * 3);
+  for (let r = 0; r < n; r++) {
+    const half = [];
+    for (let c = 0; c < 5; c++) {
+      const q = rnd();
+      half.push(q < 0.18 ? '.' : q < 0.22 ? 'E' : q < 0.26 ? 'o' : q < 0.3 ? 'h' : String(1 + Math.floor(rnd() * (r < 2 ? 4 : 3))));
+    }
+    rows.push(half.join('') + half.slice(0, 4).reverse().join(''));
+  }
+  const pool = ['slide', 'phase', 'portals', 'gravity', 'descent'], mechs = [];
+  while (mechs.length < 2) { const m = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; if (!(m === 'descent' && mechs.includes('slide'))) mechs.push(m); }
+  const st = { w, s: -3, world, mech: mechs[0], mechs, rows, name: 'DESAFIO DO DIA', daily: key };
+  if (mechs.includes('portals')) st.portals = [[0.14, 0.45, 0.86, 0.45]];
+  if (mechs.includes('gravity')) st.wells = [[0.3 + rnd() * 0.4, 0.45]];
+  return st;
 }

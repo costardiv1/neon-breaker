@@ -40,7 +40,7 @@ export const PALETTES = [
   { name: 'SISTEMA', c: null }, // follows the game color
 ];
 
-export const EMBLEMS = ['NENHUM', 'MIRA', 'NÚCLEO', 'TRIÂNGULO', 'HEXÁGONO', 'RAIO', 'COROA', 'SETAS', 'GATINHO', 'PATINHO', 'PEIXINHO'];
+export const EMBLEMS = ['NENHUM', 'MIRA', 'NÚCLEO', 'TRIÂNGULO', 'HEXÁGONO', 'RAIO', 'COROA', 'SETAS', 'GATINHO', 'PATINHO', 'PEIXINHO', 'ESTRELA'];
 
 export function paletteColors(pi, theme) {
   return PALETTES[pi].c || [theme, '#ffffff', theme];
@@ -511,6 +511,15 @@ function drawEmblem(c, ei, x, y, t, grad, ga, gb) {
       tracePath(c, DUCK_WING, 0.3, 50, 52);
       neon(c, grad, gb, ga, 1.3, 0.5);
       c.beginPath(); c.arc((65 - 50) * 0.3, (25 - 52) * 0.3, 1.5, 0, TAU); c.fillStyle = '#fff'; c.fill();
+      break;
+    }
+    case 'ESTRELA': {   // a neon star that turns slowly (100 stars in the campaign)
+      c.rotate(Math.sin(t * 1.2) * 0.25);
+      c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 6 : 14; c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); }
+      c.closePath();
+      neon(c, grad, ga, gb, 2.2, 0.8);
+      c.beginPath(); c.arc(0, 0, 2, 0, TAU); c.fillStyle = '#fff'; c.fill();
       break;
     }
     case 'PEIXINHO': {   // a fish swimming in place: the tail wags, a bubble rises

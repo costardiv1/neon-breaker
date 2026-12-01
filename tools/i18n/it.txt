@@ -579,3 +579,46 @@
 579	voce #
 580	RINGRAZIAMENTI
 581	A mia sorella Nubia, che mi ha sostenuto fin dall'inizio; ai professori dell'IFPR, in particolare Iara e Goiano; e ai miei gatti, Amuno e Kiki.
+582	CLESSIDRA
+583	I poteri durano di più e gli svantaggi, meno.
+584	+#% E −#%
+585	PIÙ TEMPO
+586	MENO TEMPO
+587	MEZZO BLOCCO
+588	Piccolo e più difficile da colpire.
+589	BARRA
+590	Occupa due caselle e regge tre colpi.
+591	Il lato inclinato devia il disco di lato. Usalo per mirare.
+592	BUMPER
+593	Fa rimbalzare il disco come in un flipper.
+594	NUOVO BLOCCO
+595	LIVELLO SEGRETO
+596	SEGRETO
+597	SFIDA DEL GIORNO
+598	SFIDA
+599	INCUBO
+600	MODALITÀ INCUBO
+601	MODALITÀ INCUBO ATTIVA
+602	MODALITÀ INCUBO DISATTIVATA
+603	OTTIENI # STELLE NEL CAPITOLO PER APRIRE
+604	SBLOCCATO
+605	COMETA
+606	DORATO
+607	SENZA PERDERE VITE
+608	ENTRO #:#
+609	OTTIENI ★ # PER SBLOCCARE
+610	HAI ★ #
+611	DOPO IL FINALE
+612	Gli stessi # livelli con una meccanica in più, blocchi più forti e boss che partono già in furia. I progressi sono separati.
+613	La meccanica del capitolo portata all'estremo. La prima vittoria vale # monete.
+614	Un livello nuovo ogni giorno, uguale per tutti. La prima vittoria del giorno vale # monete.
+615	MURO ALTO
+616	LAG TOTALE
+617	CAMBIO TURNO
+618	SONNAMBULO
+619	SPAGHETTI
+620	PANDEMIA
+621	BLACKOUT TOTALE
+622	PRIMA LINEA
+623	BUCO NERO
+624	SCHERMATA BLU

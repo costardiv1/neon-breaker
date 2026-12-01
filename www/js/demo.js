@@ -3,7 +3,7 @@
 // mechanic, a perk, a capsule or a step of the tutorial, so the card can
 // show how it works instead of explaining it in a long text.
 import { view, TAU, rgba, roundRectPath, neonStroke, drawSprite, glowText, drawVirus } from './render.js';
-import { dropSprite, drawAbilityIcon, drawChipIcon, coinSprite } from './game.js';
+import { dropSprite, drawAbilityIcon, drawChipIcon, coinSprite, brickSprite, BRICK_W, BRICK_H } from './game.js';
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -407,6 +407,16 @@ const SCENES = {
     if (u > 0.4) label(c, k, '+1 VIDA', w / 2, h * 0.75, 15, 1 - seg(u, 0.85, 1));
     label(c, k, 'COMEÇO DA FASE', w / 2, h * 0.15, 11, 0.6);
   },
+  tempo(c, k, w, h, t) {   // a power-up bar that drains slowly, a debuff bar that drains fast
+    const u = (t / 3) % 1, x = w * 0.3, bw = w * 0.56, bh = 14;
+    [[0.32, 'multi', 1 - u * 0.45, true], [0.66, 'shrink', Math.max(0, 1 - u * 1.6), false]].forEach(([yf, type, f, good]) => {
+      const y = h * yf;
+      drawSprite(c, dropSprite(type, k), w * 0.16 - 26, y - 13);
+      roundRectPath(c, x, y - bh / 2, bw, bh, 7); c.strokeStyle = rgba(k, 0.6); c.lineWidth = 2; c.stroke();
+      if (f > 0) { roundRectPath(c, x + 3, y - bh / 2 + 3, (bw - 6) * f, bh - 6, 4); c.fillStyle = good ? k : rgba('#ffffff', 0.55); c.fill(); }
+      label(c, k, good ? 'MAIS TEMPO' : 'MENOS TEMPO', x + bw / 2, y - 20, 11, 0.7);
+    });
+  },
   pesado(c, k, w, h, t) {
     const u = (t / 2.6) % 1, bw = w * 0.2, bh = h * 0.16, bx = w / 2 - bw / 2, by = h * 0.18;
     const hit = u > 0.4;
@@ -463,6 +473,18 @@ const SCENES = {
   },
 };
 
+// a shaped brick (see Game.makeBrick) and the disc bouncing off it
+function shapeScene(c, k, w, h, t, shape) {
+  const bw = shape === 'bar' ? BRICK_W * 2 + 6 : shape === 'half' ? Math.round(BRICK_W / 2) : BRICK_W;
+  const bx = w / 2 - bw / 2, by = h * 0.22, cy = by + BRICK_H / 2, u = (t / 2.4) % 1;
+  const out = { tri: [w * 0.95, cy + 10], pin: [w * 0.18, h * 0.95], bar: [w * 0.62, h * 0.95], half: [w * 0.4, h * 0.95] }[shape];
+  const hitY = shape === 'tri' ? cy : by + BRICK_H + 6;
+  const pts = [[shape === 'tri' ? w / 2 - 6 : w * 0.62, h * 0.95], [shape === 'tri' ? w / 2 - 6 : w / 2, hitY], out];
+  drawSprite(c, brickSprite('n', shape === 'bar' ? 3 : 2, k, shape === 'tri' ? 'triL' : shape, bw), bx, by);
+  if (u > 0.45 && u < 0.6) ring(c, k, pts[1][0], pts[1][1], 14 + seg(u, 0.45, 0.6) * 30, 1 - seg(u, 0.45, 0.6));
+  ball(c, k, pts, u);
+}
+
 // a capsule falling into the platform
 function capsuleScene(c, k, w, h, t, type) {
   const u = (t / 2.2) % 1, py = h * 0.8, f = seg(u, 0, 0.6);
@@ -471,7 +493,7 @@ function capsuleScene(c, k, w, h, t, type) {
   else ring(c, k, w / 2, py - 6, 20 + seg(u, 0.6, 1) * 40, 1 - seg(u, 0.6, 1));
 }
 
-export const hasDemo = (key) => !!key && (key.startsWith('cap:') || !!SCENES[key]);
+export const hasDemo = (key) => !!key && (key.startsWith('cap:') || key.startsWith('shape:') || !!SCENES[key]);
 
 export function drawDemo(c, key, x, y, w, h, t, k) {
   if (!hasDemo(key)) return;
@@ -488,6 +510,7 @@ export function drawDemo(c, key, x, y, w, h, t, k) {
   c.translate(x, y);
   c.textBaseline = 'middle';
   if (key.startsWith('cap:')) capsuleScene(c, k, w, h, t, key.slice(4));
+  else if (key.startsWith('shape:')) shapeScene(c, k, w, h, t, key.slice(6));
   else SCENES[key](c, k, w, h, t);
   c.restore();
 }
