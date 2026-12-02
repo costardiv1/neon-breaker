@@ -24,6 +24,10 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer. *(subiu sem atualizar)*
 - [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes. *(subiu sem atualizar)*
 - [ ] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero. *(subiu sem atualizar)*
+- [x] No mapa, a nota e as estrelas da fase na borda não passam por cima do painel. *(testado pelo Claude)* *(subiu sem atualizar)*
+- [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)* *(subiu sem atualizar)*
+- [ ] Os blocos novos não mostram cartão. *(subiu sem atualizar)*
+- [ ] O capítulo 1 tem poucos blocos de 2 vidas, e do capítulo 2 em diante os formatos pedem 2 batidas. *(subiu sem atualizar)*
 
 ## 1.15.2 (01/12/2026)
 

@@ -33,7 +33,7 @@ export const WORLDS = [
     stages: [
       { name: 'KITNET', art: true, rows: [   // roof, two windows, the door and the sun
         '...]?[.o.',
-        '..]111[..',
+        '..]121[..',
         '.]11?11[.',
         '.1d111d1.',
         '.?11111?.',
@@ -45,7 +45,7 @@ export const WORLDS = [
         '.1d111d1.',
         'h1?1o1?1h',
         '.11\\./11.',
-        '..11?11..',
+        '..21?12..',
       ] },
       { name: 'FOGUETE', art: true, rows: [   // the fire is explosive; the pins around are stars
         '....d....',

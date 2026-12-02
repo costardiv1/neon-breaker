@@ -176,7 +176,7 @@ const counts = (br) => br.kind !== 'wall' && br.kind !== 'leak';
 // other shapes: '/' and '\' triangles hanging from the top (the slope faces down and turns the
 // disc 45°), 'o' a round pin, '=' a long bar over this cell and the next (write it '=.'), 'h' a half brick
 const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], ']': ['triUR', 2], '[': ['triUL', 2], o: ['pin', 2], '=': ['bar', 3], h: ['half', 1], d: ['dia', 2], H: ['hex', 3] };
-let softShapes = false;   // the first chapters: the triangles, pins and diamonds break with one hit
+let softShapes = false;   // chapter 1: the triangles, pins and diamonds break with one hit
 function makeBrick(ch, c, y, row) {
   if (SHAPED[ch]) {
     const [shape, hp0] = SHAPED[ch];
@@ -843,7 +843,7 @@ export class Game {
       : this.daily ? dailyStage(this.daily) : getStage(this.index);
     if (this.nightmare && !this.endless && !this.bonus && !this.special) st = nightmareStage(st, this.index);
     this.stage = st;
-    softShapes = !this.endless && !this.nightmare && st.w !== undefined && st.w < 3;
+    softShapes = !this.endless && !this.nightmare && st.w === 0;   // only chapter 1
     this.stageT = 0;         // seconds played since the first launch (the 3rd star)
     this.lostLife = false;    // the 2nd star
     this.launched = false;

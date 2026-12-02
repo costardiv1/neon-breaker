@@ -4,7 +4,7 @@ import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon,
 import { drawDemo, hasDemo } from './demo.js';
 import { createBoss } from './boss.js';
 import { SHAPES, PALETTES, EMBLEMS, drawPlatform, outAngle, paletteColors } from './platform.js';
-import { MECHS, WORLDS, TOTAL_STAGES, getStage, stageLabel, districtMechs, worldStart, worldCount, BONUS, bonusIndex, stageShapes, SECRET_NEED, dayKey } from './levels.js';
+import { MECHS, WORLDS, TOTAL_STAGES, getStage, stageLabel, districtMechs, worldStart, worldCount, BONUS, bonusIndex, SECRET_NEED, dayKey } from './levels.js';
 import { THEMES } from './themes.js';
 import { sfx, music, haptics } from './audio.js';
 import { createDevPanel } from './devpanel.js';
@@ -297,14 +297,7 @@ const game = new Game({
         const caps = st.w > 0 ? Object.keys(POWERS).filter((q) => POWERS[q].d === st.w + 1) : [];
         card = { kicker: `CAPÍTULO ${st.w + 1}  ·  NOVA MECÂNICA`, title: MECHS[st.mech].name, text: MECHS[st.mech].text, focus: 'mech', demo: st.mech, caps };
         showCard();
-      } else {
-        const sh = stageShapes(st.rows).find((q) => !seen['shape_' + q]);
-        if (sh && !game.endless) {
-          markSeen('shape_' + sh);
-          card = { kicker: `CAPÍTULO ${st.w + 1}  ·  BLOCO NOVO`, title: SHAPE_INFO[sh].name, text: SHAPE_INFO[sh].text, demo: 'shape:' + sh };
-          showCard();
-        }
-      }
+      }   // the new brick shapes need no card: they show themselves
       return;
     }
     if (e === 'endlessMech') {
@@ -854,22 +847,22 @@ function nodePos(i) {
 
 function mapButtons() {
   const list = [];
-  const top = mapViewTop(), bot = top + mapViewH();
+  const top = mapViewTop(), bot = top + mapViewH();   // clip: a stage's score and stars never run over the chapter strip
   for (let i = 0; i < TOTAL_STAGES; i++) {
     const p = nodePos(i);
     if (p.y < top + 24 || p.y > bot - 24) continue;
     const r = p.boss ? 46 : 38;
-    list.push({ x: p.x - r, y: p.y - r, w: r * 2, h: r * 2, node: i, fn: unlocked(i) ? () => startGame(i) : null });
+    list.push({ x: p.x - r, y: p.y - r, w: r * 2, h: r * 2, node: i, clip: bot, fn: unlocked(i) ? () => startGame(i) : null });
   }
   for (const B of isoData().bonus) {
     const y = B.y + top - mapScroll;
     if (y < top + 24 || y > bot - 24) continue;
-    list.push({ x: B.x - 40, y: y - 40, w: 80, h: 80, bonusNode: B.i, fn: bonusOpen(B.b) ? () => startBonus(B.b) : null });
+    list.push({ x: B.x - 40, y: y - 40, w: 80, h: 80, bonusNode: B.i, clip: bot, fn: bonusOpen(B.b) ? () => startBonus(B.b) : null });
   }
   const D = isoData(), lockedInf = () => { menuMsg = { text: 'VENÇA A FASE 2-1 PARA LIBERAR', t: performance.now() / 1000 }; };
   if (D.endless) {
     const y = D.endless.y + top - mapScroll;
-    if (y > top + 24 && y < bot - 24) list.push({ x: D.endless.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'inf', fn: endlessOpen() ? startEndless : lockedInf });
+    if (y > top + 24 && y < bot - 24) list.push({ x: D.endless.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'inf', clip: bot, fn: endlessOpen() ? startEndless : lockedInf });
   }
   // the corners: DESAFIO DO DIA on the left, MODO PESADELO on the right (after the ending)
   const s = 64, ty = safeTop + 40;
@@ -887,7 +880,7 @@ function mapButtons() {
   if (duck) { const y = duck.y + top - mapScroll; if (y > top + 24 && y < bot - 24) list.push({ x: duck.x - 22, y: y - 22, w: 44, h: 44, duck: true, quiet: true, fn: () => { sfx.quack(); duckQua = performance.now() / 1000; } }); }
   if (store.get('nf', false)) {   // the easter egg: only there after the ending
     const y = D.fighters.y + top - mapScroll;
-    if (y > top + 24 && y < bot - 24) list.push({ x: D.fighters.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'nf', fn: startFighters });
+    if (y > top + 24 && y < bot - 24) list.push({ x: D.fighters.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'nf', clip: bot, fn: startFighters });
   }
   return list;
 }
@@ -1300,8 +1293,7 @@ function renderPlatScreen(c, now) {
   if (open) glowText(c, 'EQUIPADO', W / 2, y + 100, 16, k, k, 'center', 700, 6);
   else if (key === 'shape' || starNeed(key, i)) {
     glowText(c, 'BLOQUEADO', W / 2, y + 96, 16, rgba(k, 0.9), k, 'center', 700, 6);
-    glowText(c, (key === 'shape' ? shapeNeed(i) : 'JUNTE ★ ' + starNeed(key, i)) + ' PARA LIBERAR', W / 2, y + 126, 13, '#ffffff', k, 'center', 500, 3);
-    if (key !== 'shape') glowText(c, 'VOCÊ TEM ★ ' + starsTotal(), W / 2, y + 152, 12, rgba('#ffffff', 0.7), k, 'center', 500, 3);
+    glowText(c, key === 'shape' ? shapeNeed(i) + ' PARA LIBERAR' : '★ ' + starsTotal() + ' / ' + starNeed(key, i), W / 2, y + 126, key === 'shape' ? 13 : 16, '#ffffff', k, 'center', 500, 3);
   }
   if (!platMsg(c, now, y + 200) && key !== 'shape') {
     c.font = `500 14px ${BODY_FONT}`; c.fillStyle = 'rgba(255,255,255,0.6)'; c.textAlign = 'center';
