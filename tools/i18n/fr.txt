@@ -199,9 +199,9 @@
 199	Toutes les # s LE SYSTÈME change la mécanique du niveau. La barre en haut montre la suivante.
 200	BANLIEUE
 201	Touche le noyau quand l'iris s'ouvre.
-202	ARRIÈRE-COUR
-203	CHEMIN DE TERRE
-204	TOIT-TERRASSE
+202	STUDIO
+203	CHAT DU VOISIN
+204	FUSÉE
 205	TERMINUS
 206	Touche le noyau par l'ouverture de l'anneau.
 207	HEURE À L'UNITÉ
@@ -622,3 +622,14 @@
 622	LIGNE DE FRONT
 623	TROU NOIR
 624	ÉCRAN BLEU
+625	ANNULE LES CHANGEMENTS
+626	LE NIVEAU RECOMMENCE AVEC EUX
+627	FACILE
+628	DIFFICILE
+629	IA FACILE
+630	IA NORMALE
+631	IA DIFFICILE
+632	CHOISIS LE NIVEAU DE L'IA
+633	LOSANGE
+634	Ses quatre faces inclinées envoient le disque sur les côtés.
+635	Encaisse trois coups et renvoie le disque sous de nouveaux angles.

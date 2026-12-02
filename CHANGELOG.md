@@ -15,12 +15,23 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Perk passivo AMPULHETA: os poderes duram até 60% mais e as desvantagens até 50% menos.
 - Botão BREAKERS na pausa: troca o visual e os perks sem sair da fase.
 - NEON FIGHTERS: toque duplo em qualquer lugar solta a ONDA DE CHOQUE.
+- 1x1 contra a IA com 3 níveis, FÁCIL, NORMAL e DIFÍCIL, cada um com o seu recorde.
+- Blocos LOSANGO (capítulo 7, as quatro faces desviam o disco) e HEXÁGONO (capítulo 8, 3 batidas), e o TRIÂNGULO de pé, para montar telhados.
 
 ### Alterado
 
 - A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
 - PERFURAR já aparece desde o capítulo 1.
 - NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".
+- Capítulo 1 redesenhado: as fases viraram desenhos feitos com os formatos (KITNET, GATO DO VIZINHO, FOGUETE e PONTO FINAL), com poucos blocos de mais de 1 batida.
+- Nas fases redesenhadas, os blocos ? ficam sempre no mesmo lugar do desenho; só a cápsula de dentro é sorteada.
+- Nos capítulos 1 a 3, triângulo, pino e losango quebram com 1 batida.
+- BREAKERS na pausa: VOLTAR desfaz as trocas e a fase continua; RECOMEÇAR usa as trocas e a fase começa do zero.
+- Todos os blocos, formatos e explosivos na cor do tema.
+
+### Corrigido
+
+- O bloco ? não cai mais em triângulo ou outro formato, onde o ? ficava para fora do bloco.
 
 ## [1.15.2] · 01/12/2026 · O CENSOR e as moedas
 

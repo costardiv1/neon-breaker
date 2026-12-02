@@ -10,7 +10,7 @@ import { sfx, music, haptics } from './audio.js';
 import { createDevPanel } from './devpanel.js';
 import { ONLINE, submitRun, fetchTop, getName, setName, NAME_RE } from './online.js';
 import { Fighters } from './fighters.js';
-import { Versus } from './versus.js';
+import { Versus, AI_LEVELS } from './versus.js';
 import { realAds, showReward } from './ads.js';
 import { onBack, minimize, isApp } from './native.js';
 
@@ -171,6 +171,8 @@ const SHAPE_INFO = {
   bar: { name: 'BARRA', text: 'Ocupa duas casas e aguenta três batidas.' },
   tri: { name: 'TRIÂNGULO', text: 'A face inclinada desvia o disco para o lado. Use para mirar.' },
   pin: { name: 'PINO', text: 'Rebate o disco como num fliperama.' },
+  dia: { name: 'LOSANGO', text: 'As quatro faces inclinadas mandam o disco para os lados.' },
+  hex: { name: 'HEXÁGONO', text: 'Aguenta três batidas e rebate o disco em ângulos novos.' },
 };
 
 function fire(e) {
@@ -415,15 +417,14 @@ function setScene(s) {
   if (s === 'map' && scene !== 'map') focusMap();
   if (scene === 'map' && s !== 'map') store.set('mapY', Math.round(mapScroll));   // the map remembers where it was
   if (s === 'plat' && scene !== 'plat') openPlat();
-  if (s === 'pause' && scene === 'plat') refreshPerks();   // BREAKERS from the pause: the new perks and look count right away
   showGateInput(s === 'devgate' && !devUnlocked());
   if (s !== 'scores') showNameInput(false);
   if (s !== scene) sceneT0 = performance.now() / 1000;
   scene = s;
   sfx.setPlaying(s === 'play' || s === 'fighters' || s === 'versus');
   if (s === 'crash') music.play(null);
-  else if (!IN_GAME.includes(s) && !(s === 'plat' && platBack === 'pause')) music.play('map');
-  music.duck(s === 'pause' || (s === 'plat' && platBack === 'pause') || s === 'fpause' || s === 'guide' || s === 'card' || s === 'over' || s === 'story' || s === 'reward' || s === 'ad');
+  else if (!IN_GAME.includes(s)) music.play('map');
+  music.duck(s === 'pause' || s === 'fpause' || s === 'guide' || s === 'card' || s === 'over' || s === 'story' || s === 'reward' || s === 'ad');
   if (s !== 'play') devOpen = false;
 }
 setScene('menu');
@@ -1022,12 +1023,14 @@ const cheapest = (key) => {
 const itemAlert = (key) => !devAll() && cheapest(key) >= 0;
 const tabAlert = (i) => (i === 0 ? shapeAlert() : i === PERK_TAB ? perkAlert(0) || perkAlert(1) : itemAlert(['shape', 'pal', 'emb', 'disc', 'trail'][i]));
 const breakersAlert = () => PLAT_TABS.some((_, i) => tabAlert(i));
-let platBack = 'menu';
+let platBack = 'menu', platSnap = null;
 function openBreakers(tab, back = 'menu', kind = null, sel = null) {
   if (tab !== undefined && tab !== null) platTab = tab;
   if (kind !== null) perkKind = kind;
   if (sel !== null) perkSel[perkKind] = sel;
   platBack = back;
+  // from the pause: VOLTAR puts back what was equipped, RECOMEÇAR keeps the new choices and restarts the stage
+  platSnap = back === 'restart' ? { plat: { ...plat }, equip, equipP } : null;
   setScene('plat');
   perkTabOpened();
 }
@@ -1219,13 +1222,20 @@ function platButtons() {
       list.push(btn(cx + 150, y + 190, 284, 68, 'DETALHES', tog('detail'), { licon: 'detail', optLine: true, sw: !!plat.detail }));
     }
   }
-  list.push(backBtn('VOLTAR', () => setScene(platBack)));
+  if (platBack === 'restart') {
+    list.push(btn(cx - 140, H - 86, 260, 96, 'VOLTAR', undoBreakers, { licon: 'back', back: true }));
+    list.push(btn(cx + 140, H - 86, 260, 96, 'RECOMEÇAR', restartStage, { licon: 'restart' }));
+  } else list.push(backBtn('VOLTAR', () => setScene(platBack)));
   return list;
 }
 function renderPlatScreen(c, now) {
   const k = col();
   if (platTab === 0) markShapesSeen();
   neonTitle(c, 'BREAKERS', W / 2, safeTop + 66, 44, k, k, 10);
+  if (platBack === 'restart') {
+    glowText(c, 'VOLTAR: DESFAZ AS TROCAS', W / 2, H - 176, 12, rgba('#ffffff', 0.75), k, 'center', 700, 3);
+    glowText(c, 'RECOMEÇAR: A FASE COMEÇA DE NOVO COM ELAS', W / 2, H - 154, 12, rgba('#ffffff', 0.75), k, 'center', 700, 3);
+  }
   drawSprite(c, coinSprite(), 36, safeTop + 111);
   glowText(c, coins + ' MOEDAS', 72, safeTop + 124, 17, '#ffffff', '#ffd84a', 'left', 700, 2);
   c.strokeStyle = rgba(k, 0.9); c.lineWidth = 2; c.strokeRect(W - 60, safeTop + 113, 22, 22); c.strokeRect(W - 54, safeTop + 119, 10, 10);
@@ -2372,6 +2382,7 @@ const backBtn = (label, fn, icon = 'back', y = H - 86) => btn(W / 2, y, 260, 96,
 // buttons, room drawn under the last button, the highest the block may go]
 const CENTERED = {
   vsmenu: () => [H * 0.24 - 55, 34, safeTop + 30],
+  vslevel: () => [H * 0.24 - 55, 34, safeTop + 30],
   colors: () => [safeTop + 80, 0, safeTop + 30],
   options: () => [safeTop + 75, 0, safeTop + 30],
   pause: () => [H * 0.32 - 42, 0, safeTop + 110],
@@ -2429,10 +2440,15 @@ function layoutRaw() {
     }
     case 'vsmenu': {   // 1x1: against the AI, or 2 players on the same phone
       const list = iconMenu(H * 0.42, null, [
-        { label: 'CONTRA A IA', fn: () => startVersus(false), icon: 'vs' },
+        { label: 'CONTRA A IA', fn: () => setScene('vslevel'), icon: 'vs' },
         { label: '2 JOGADORES', fn: () => startVersus(true), icon: 'two' },
       ]);
       list.push(backBtn('VOLTAR', () => setScene('menu')));
+      return list;
+    }
+    case 'vslevel': {   // the AI's level
+      const list = iconMenu(H * 0.42, null, AI_LEVELS.map((L, i) => ({ label: L.name, fn: () => startVersus(false, i), icon: ['play', 'vs', 'trophy'][i], dim: false })));
+      list.push(backBtn('VOLTAR', () => setScene('vsmenu')));
       return list;
     }
     case 'versus': {
@@ -2481,7 +2497,7 @@ function layoutRaw() {
       return [
         ...iconMenu(H * 0.42, { label: 'CONTINUAR', fn: () => setScene('play'), icon: 'play' }, [
           { label: game.endless ? 'RECOMEÇAR' : 'MAPA', fn: () => (game.endless ? startEndless() : setScene('map')), icon: game.endless ? 'restart' : 'pin' },
-          { label: 'BREAKERS', fn: () => openBreakers(null, 'pause'), icon: 'breakers', bang: breakersAlert() },
+          { label: 'BREAKERS', fn: () => openBreakers(null, 'restart'), icon: 'breakers', bang: breakersAlert() },
           { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]),
         { x: W - 24 - 3 * s - 2 * 18, y: sy, w: s, h: s, label: 'EFEITOS', fn: toggleSfx, icon: sfx.enabled ? 'sfx' : 'sfxOff', dim: !sfx.enabled, bare: true },
         { x: W - 24 - 2 * s - 18, y: sy, w: s, h: s, label: 'MÚSICA', fn: toggleMusic, icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, bare: true },
@@ -2601,13 +2617,16 @@ function renderGuide(c, now) {
   glowText(c, (guide.i + 1) + ' / ' + guide.items.length, W / 2, b.y + b.h + 34, 14, rgba('#ffffff', 0.7), k, 'center', 600, 3);
 }
 
-function refreshPerks() {
-  game.setColor(col());
-  if (game.bonus) return;   // no perks in the bonus stages
-  const was = game.ability && game.ability.type;
-  game.ability = equip && perkLvl(equip) ? { type: equip, lvl: perkLvl(equip) } : null;
-  game.passive = equipP && perkLvl(equipP) ? { type: equipP, lvl: perkLvl(equipP) } : null;
-  if (game.ability && game.ability.type !== was) game.energy = Math.min(game.energy, 0.5);   // a new perk starts half charged
+// BREAKERS from the pause: the stage starts over on the way back, so the perks cannot be
+// swapped in the middle of a stage
+function undoBreakers() {
+  if (platSnap) { Object.assign(plat, platSnap.plat); store.set('plat', plat); equip = platSnap.equip; equipP = platSnap.equipP; saveChips(); }
+  setScene('pause');
+}
+function restartStage() {
+  if (game.endless) startEndless();
+  else if (game.bonus) startBonus(game.bonus);
+  else startGame(game.index, null, false, lastMode);
 }
 // the stars just reached a cosmetic's mark: it is unlocked
 function starUnlocks(was) {
@@ -2660,15 +2679,17 @@ function startFighters() {
 }
 
 // 1x1: face to face against the AI
-let versus = null, vsTwo = false;
+let versus = null, vsTwo = false, vsLevel = store.get('vsLevel', 1);   // the AI level last picked
 // (with no argument, the same mode again: JOGAR DE NOVO and RECOMEÇAR)
-function startVersus(two = vsTwo) {
+function startVersus(two = vsTwo, level = vsLevel) {
   vsTwo = two === true;
-  versus = new Versus(H, game.top, plat, col(), vsTwo);
-  if (!vsTwo) {   // the record is only against the AI
-    const rec = store.get('vsRec', { w: 0, l: 0 });
+  vsLevel = level; store.set('vsLevel', level);
+  versus = new Versus(H, game.top, plat, col(), vsTwo, vsLevel);
+  if (!vsTwo) {   // the record is only against the AI, one for each level (NORMAL keeps the one from before)
+    const key = vsLevel === 1 ? 'vsRec' : 'vsRec' + vsLevel;
+    const rec = store.get(key, { w: 0, l: 0 });
     versus.record = rec;
-    versus.onEnd = (won) => { if (won) rec.w++; else rec.l++; store.set('vsRec', rec); };
+    versus.onEnd = (won) => { if (won) rec.w++; else rec.l++; store.set(key, rec); };
   }
   setScene('versus');
 }
@@ -4115,6 +4136,13 @@ function render() {
     glowText(ctx, 'ESCOLHA O MODO', W / 2, H * 0.24 + cdy + 70, 18, rgba(k, 0.85), k, 'center', 600, 6);
     const b2 = buttons.find((b) => b.label === '2 JOGADORES');
     if (b2) glowText(ctx, 'NO MESMO CELULAR', W / 2, b2.y + b2.h + 20, 12, rgba('#ffffff', 0.6), k, 'center', 600, 2);
+  } else if (scene === 'vslevel') {
+    neonTitle(ctx, '1 × 1', W / 2, H * 0.24 + cdy, 96, k, k, 14);
+    glowText(ctx, 'ESCOLHA O NÍVEL DA IA', W / 2, H * 0.24 + cdy + 70, 18, rgba(k, 0.85), k, 'center', 600, 6);
+    AI_LEVELS.forEach((L, i) => {   // the record under each level
+      const b = buttons.find((q) => q.label === L.name), rec = store.get(i === 1 ? 'vsRec' : 'vsRec' + i, { w: 0, l: 0 });
+      if (b && (rec.w || rec.l)) glowText(ctx, rec.w + ' × ' + rec.l, W / 2, b.y + b.h + 20, 12, rgba('#ffffff', 0.6), k, 'center', 600, 2);
+    });
   } else if (scene === 'versus' || scene === 'vpause') {
     if (versus) versus.render(ctx, now);
     if (scene === 'vpause') { dim(ctx, 0.7); neonTitle(ctx, 'PAUSA', W / 2, H * 0.32 + cdy, 72, k, k, 12); }

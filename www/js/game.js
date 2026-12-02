@@ -82,7 +82,19 @@ export const POWERS = {
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-// Disc vs a triangle or a pin (see makeBrick): bounce off the nearest point of the outline.
+// The corners of a polygon brick, clockwise on screen (see makeBrick).
+function shapeVerts(br) {
+  const x0 = br.x, y0 = br.y, x1 = br.x + br.w, y1 = br.y + br.h, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, q = br.w / 4;
+  if (br.shape === 'triR') return [[x0, y0], [x1, y0], [x1, y1]];
+  if (br.shape === 'triL') return [[x0, y0], [x1, y0], [x0, y1]];
+  if (br.shape === 'triUR') return [[x1, y0], [x1, y1], [x0, y1]];   // standing on the floor: a roof's left side
+  if (br.shape === 'triUL') return [[x0, y0], [x1, y1], [x0, y1]];   // and its right side
+  if (br.shape === 'dia') return [[cx, y0], [x1, cy], [cx, y1], [x0, cy]];
+  return [[x0, cy], [x0 + q, y0], [x1 - q, y0], [x1, cy], [x1 - q, y1], [x0 + q, y1]];   // hex
+}
+// one color only: every brick is drawn in the theme's color
+export const brickCol = (br, col) => col;
+// Disc vs a triangle, diamond, hexagon or pin (see makeBrick): bounce off the nearest point of the outline.
 function collideShape(b, br) {
   const r = b.r;
   if (b.x + r < br.x || b.x - r > br.x + br.w || b.y + r < br.y || b.y - r > br.y + br.h) return false;
@@ -101,17 +113,16 @@ function collideShape(b, br) {
     b.x = qx + nx * (r + 0.5); b.y = qy + ny * (r + 0.5);
     return true;
   }
-  const x0 = br.x, y0 = br.y, x1 = br.x + br.w, y1 = br.y + br.h;
-  const P = br.shape === 'triR' ? [[x0, y0], [x1, y0], [x1, y1]] : [[x0, y0], [x1, y0], [x0, y1]];
-  // nearest point on the three edges, and whether the center is inside
+  const P = shapeVerts(br), n = P.length;
+  // nearest point on the edges, and whether the center is inside
   let best = Infinity, inside = true;
-  for (let i = 0; i < 3; i++) {
-    const [ax, ay] = P[i], [bx, by] = P[(i + 1) % 3];
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = P[i], [bx, by] = P[(i + 1) % n];
     const ex = bx - ax, ey = by - ay, L = ex * ex + ey * ey;
     const u = clamp(((b.x - ax) * ex + (b.y - ay) * ey) / L, 0, 1);
     const px = ax + ex * u, py = ay + ey * u, dd = (b.x - px) ** 2 + (b.y - py) ** 2;
     const cross = ex * (b.y - ay) - ey * (b.x - ax);
-    if (cross < 0) inside = false;   // both triangles go clockwise on screen: inside is on the right of every edge
+    if (cross < 0) inside = false;   // every outline goes clockwise on screen: inside is on the right of every edge
     if (dd < best) { best = dd; qx = px; qy = py; nx = ey; ny = -ex; }
   }
   d = Math.sqrt(best);
@@ -164,15 +175,18 @@ const counts = (br) => br.kind !== 'wall' && br.kind !== 'leak';
 // '1'..'4' hits, 'X' wall, 'E' explosive, 'V' infected, 'B' armored, 'L' leak;
 // other shapes: '/' and '\' triangles hanging from the top (the slope faces down and turns the
 // disc 45°), 'o' a round pin, '=' a long bar over this cell and the next (write it '=.'), 'h' a half brick
-const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], o: ['pin', 2], '=': ['bar', 3], h: ['half', 1] };
+const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], ']': ['triUR', 2], '[': ['triUL', 2], o: ['pin', 2], '=': ['bar', 3], h: ['half', 1], d: ['dia', 2], H: ['hex', 3] };
+let softShapes = false;   // the first chapters: the triangles, pins and diamonds break with one hit
 function makeBrick(ch, c, y, row) {
   if (SHAPED[ch]) {
-    const [shape, hp] = SHAPED[ch];
+    const [shape, hp0] = SHAPED[ch];
+    const hp = softShapes && hp0 === 2 ? 1 : hp0;
     const w = shape === 'bar' ? BW * 2 + GAP : shape === 'half' ? Math.round(BW / 2) : BW;
     const x = MARGIN + c * (BW + GAP) + (shape === 'half' ? (BW - w) / 2 : 0);
     return { x, baseX: x, y, w, h: BH, hp, kind: 'n', shape, span: shape === 'bar' ? 2 : 1, inf: false, armor: false, row, col: c, flash: 0, dead: false };
   }
   let kind = 'n', hp = +ch || 0, inf = false;
+  if (ch === '?') hp = 1;   // a ? brick in a fixed place: only what comes out of it is random
   if (ch === 'V') { hp = 2; inf = true; }
   const armor = ch === 'B';
   if (armor) hp = 2;
@@ -181,7 +195,9 @@ function makeBrick(ch, c, y, row) {
   if (ch === 'L') { kind = 'leak'; hp = 1; }
   if (!hp) return null;
   const x = MARGIN + c * (BW + GAP);
-  return { x, baseX: x, y, w: BW, h: BH, hp, kind, inf, armor, row, col: c, flash: 0, dead: false };
+  const br = { x, baseX: x, y, w: BW, h: BH, hp, kind, inf, armor, row, col: c, flash: 0, dead: false };
+  if (ch === '?') br.mark = '?';
+  return br;
 }
 
 export function tierTone(col, hp) {
@@ -296,7 +312,11 @@ function shapePath(c, shape, w, h, i) {
   c.beginPath();
   if (shape === 'triR') { c.moveTo(i * 2.4, i); c.lineTo(w - i, i); c.lineTo(w - i, h - i * 2.4); c.closePath(); }
   else if (shape === 'triL') { c.moveTo(i, i); c.lineTo(w - i * 2.4, i); c.lineTo(i, h - i * 2.4); c.closePath(); }
+  else if (shape === 'triUR') { c.moveTo(w - i, i * 2.4); c.lineTo(w - i, h - i); c.lineTo(i * 2.4, h - i); c.closePath(); }
+  else if (shape === 'triUL') { c.moveTo(i, i * 2.4); c.lineTo(w - i * 2.4, h - i); c.lineTo(i, h - i); c.closePath(); }
   else if (shape === 'pin') c.arc(w / 2, h / 2, h / 2 - i, 0, TAU);
+  else if (shape === 'dia') { c.moveTo(w / 2, i); c.lineTo(w - i * 2, h / 2); c.lineTo(w / 2, h - i); c.lineTo(i * 2, h / 2); c.closePath(); }
+  else if (shape === 'hex') { const q = w / 4; c.moveTo(i * 1.6, h / 2); c.lineTo(q + i * 0.6, i); c.lineTo(w - q - i * 0.6, i); c.lineTo(w - i * 1.6, h / 2); c.lineTo(w - q - i * 0.6, h - i); c.lineTo(q + i * 0.6, h - i); c.closePath(); }
   else roundRectPath(c, i, i, w - i * 2, h - i * 2, Math.min(5, h / 2 - i));
 }
 export function brickSprite(kind, hp, col, shape = null, w = BW) {
@@ -306,8 +326,8 @@ export function brickSprite(kind, hp, col, shape = null, w = BW) {
     c.fillStyle = rgba(t, 0.05 + hp * 0.03); c.fill();
     neonStroke(c, t, t, 2.2 + hp * 0.35, 0, 0, w, BH, 0.55 + hp * 0.15);
     c.strokeStyle = rgba(t, 0.7); c.lineWidth = 1.4;
-    if (hp >= 2) { shapePath(c, shape, w, BH, 7); c.stroke(); }
-    if (hp >= 3 && shape === 'bar') { c.beginPath(); c.moveTo(14, BH / 2); c.lineTo(w - 14, BH / 2); c.stroke(); }
+    if (hp >= 2 && shape !== 'dia') { shapePath(c, shape, w, BH, 7); c.stroke(); }
+    if (hp >= 3 && (shape === 'bar' || shape === 'hex')) { c.beginPath(); c.moveTo(14, BH / 2); c.lineTo(w - 14, BH / 2); c.stroke(); }
     if (shape === 'pin') { c.beginPath(); c.arc(w / 2, BH / 2, 3, 0, TAU); c.fillStyle = WHITE; c.fill(); }
   }));
   return cached('brick' + kind + hp + col, (res) => makeSprite(BW, BH, 24, res, (c) => {
@@ -823,7 +843,8 @@ export class Game {
       : this.daily ? dailyStage(this.daily) : getStage(this.index);
     if (this.nightmare && !this.endless && !this.bonus && !this.special) st = nightmareStage(st, this.index);
     this.stage = st;
-    this.stageT = 0;          // seconds played since the first launch (the 3rd star)
+    softShapes = !this.endless && !this.nightmare && st.w !== undefined && st.w < 3;
+    this.stageT = 0;         // seconds played since the first launch (the 3rd star)
     this.lostLife = false;    // the 2nd star
     this.launched = false;
     this.mech = st.mech;
@@ -2104,7 +2125,8 @@ export class Game {
   // Marks the capsule bricks (see MARK_BAD): the front row is reached first, the back row last,
   // and the middle in between; each in a different column when it can.
   markBricks() {
-    const ok = this.bricks.filter((b) => counts(b) && b.kind === 'n' && !b.inf && b.phase === undefined);
+    if (this.bricks.some((b) => b.mark)) return;   // the stage places its own ? bricks
+    const ok = this.bricks.filter((b) => counts(b) && b.kind === 'n' && !b.shape && !b.inf && b.phase === undefined);   // a ? only on a full block: on a triangle it would sit outside it
     if (ok.length < 6) return;
     const rows = [...new Set(ok.map((b) => b.row))].sort((a, b) => b - a);   // front (lowest row) first
     const pickRow = (f) => rows[Math.min(rows.length - 1, Math.round(f * (rows.length - 1)))];
@@ -2126,7 +2148,7 @@ export class Game {
   // Boss fights: one ? at a time (two in the fury) on a random brick of the band; after it is
   // broken a new one comes in a few seconds, and an untouched one jumps to another brick.
   updateBossMark(dt) {
-    const live = this.bricks.filter((b) => !b.dead && counts(b) && b.kind === 'n' && b.phase === undefined);
+    const live = this.bricks.filter((b) => !b.dead && counts(b) && b.kind === 'n' && !b.shape && b.phase === undefined);
     for (const b of live) if (b.mark && b.inf) b.mark = null;   // a ? never sits under a virus
     const open = live.filter((b) => !b.inf);
     const marked = live.filter((b) => b.mark);
@@ -2887,7 +2909,7 @@ export class Game {
     }
 
     for (const br of this.bricks) {
-      const s = brickSprite(br.kind, Math.ceil(br.hp), col, br.shape, br.w);
+      const bc = brickCol(br, col), s = brickSprite(br.kind, Math.ceil(br.hp), bc, br.shape, br.w);
       if (br.phase !== undefined) {
         const blink = this.phaseWarn ? 0.5 + 0.5 * Math.sin(this.t * 40) : 0;
         if (br.out) {
@@ -2931,7 +2953,7 @@ export class Game {
         c.globalCompositeOperation = 'source-over';
         const cx = br.x + br.w / 2, cy = br.y + br.h / 2, d = Math.min(9, br.h * 0.3);
         c.beginPath(); c.moveTo(cx - d, cy - d); c.lineTo(cx + d, cy + d); c.moveTo(cx + d, cy - d); c.lineTo(cx - d, cy + d);
-        neonStroke(c, WHITE, col, 2.6, cx - d, cy, cx + d, cy, 0.7);
+        neonStroke(c, WHITE, bc, 2.6, cx - d, cy, cx + d, cy, 0.7);
       }
       if (br.mark && !this.tutorial) {   // ? brick: a capsule inside
         c.globalAlpha = 0.85 + 0.15 * Math.sin(this.t * 5 + br.col);

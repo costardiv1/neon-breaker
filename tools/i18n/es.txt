@@ -199,9 +199,9 @@
 199	Cada # s EL SISTEMA cambia la mecánica de la fase. La barra de arriba muestra cuál viene.
 200	SUBURBIO
 201	Golpea el núcleo cuando el iris se abra.
-202	PATIO
-203	CAMINO DE TIERRA
-204	AZOTEA
+202	ESTUDIO
+203	GATO DEL VECINO
+204	COHETE
 205	FIN DE LÍNEA
 206	Golpea el núcleo por la abertura del anillo.
 207	HORA SUELTA
@@ -622,3 +622,14 @@
 622	PRIMERA LÍNEA
 623	AGUJERO NEGRO
 624	PANTALLA AZUL
+625	DESHACE LOS CAMBIOS
+626	LA FASE EMPIEZA DE NUEVO CON ELLOS
+627	FÁCIL
+628	DIFÍCIL
+629	IA FÁCIL
+630	IA NORMAL
+631	IA DIFÍCIL
+632	ELIGE EL NIVEL DE LA IA
+633	ROMBO
+634	Sus cuatro caras inclinadas mandan el disco hacia los lados.
+635	Aguanta tres golpes y rebota el disco en ángulos nuevos.

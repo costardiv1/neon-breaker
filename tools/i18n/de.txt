@@ -199,9 +199,9 @@
 199	Alle # s tauscht DAS SYSTEM die Mechanik des Levels. Der Balken oben zeigt die nächste.
 200	VORORT
 201	Triff den Kern, wenn sich die Iris öffnet.
-202	HINTERHOF
-203	FELDWEG
-204	DACHTERRASSE
+202	KLEINE WOHNUNG
+203	NACHBARSKATZE
+204	RAKETE
 205	ENDSTATION
 206	Triff den Kern durch die Lücke im Ring.
 207	STUNDENTARIF
@@ -622,3 +622,14 @@
 622	FRONTLINIE
 623	SCHWARZES LOCH
 624	BLUESCREEN
+625	MACHT DIE ÄNDERUNGEN RÜCKGÄNGIG
+626	DAS LEVEL BEGINNT MIT IHNEN VON VORN
+627	LEICHT
+628	SCHWER
+629	KI LEICHT
+630	KI NORMAL
+631	KI SCHWER
+632	WÄHLE DIE KI-STUFE
+633	RAUTE
+634	Die vier schrägen Seiten lenken die Scheibe zur Seite.
+635	Hält drei Treffer aus und lenkt die Scheibe in neuen Winkeln ab.

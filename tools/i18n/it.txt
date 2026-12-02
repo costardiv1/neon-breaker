@@ -199,9 +199,9 @@
 199	Ogni # s IL SISTEMA cambia la meccanica del livello. La barra in alto mostra la prossima.
 200	PERIFERIA
 201	Colpisci il nucleo quando l'iride si apre.
-202	CORTILE
-203	STRADA STERRATA
-204	TERRAZZO
+202	MONOLOCALE
+203	GATTO DEL VICINO
+204	RAZZO
 205	CAPOLINEA
 206	Colpisci il nucleo dall'apertura dell'anello.
 207	ORA SINGOLA
@@ -622,3 +622,14 @@
 622	PRIMA LINEA
 623	BUCO NERO
 624	SCHERMATA BLU
+625	ANNULLA LE MODIFICHE
+626	IL LIVELLO RICOMINCIA CON ESSE
+627	FACILE
+628	DIFFICILE
+629	IA FACILE
+630	IA NORMALE
+631	IA DIFFICILE
+632	SCEGLI IL LIVELLO DELL'IA
+633	ROMBO
+634	Le quattro facce inclinate mandano il disco di lato.
+635	Regge tre colpi e fa rimbalzare il disco con angoli nuovi.

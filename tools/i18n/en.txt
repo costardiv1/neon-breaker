@@ -199,9 +199,9 @@
 199	Every # s THE SYSTEM swaps the stage's mechanic. The bar at the top shows what's next.
 200	SUBURB
 201	Hit the core when the iris opens.
-202	BACKYARD
-203	DIRT ROAD
-204	ROOFTOP
+202	STUDIO FLAT
+203	NEIGHBOR'S CAT
+204	ROCKET
 205	LAST STOP
 206	Hit the core through the gap in the ring.
 207	HOURLY RATE
@@ -622,3 +622,14 @@
 622	FRONT LINE
 623	BLACK HOLE
 624	BLUE SCREEN
+625	UNDOES THE CHANGES
+626	THE STAGE STARTS OVER WITH THEM
+627	EASY
+628	HARD
+629	EASY AI
+630	NORMAL AI
+631	HARD AI
+632	CHOOSE THE AI LEVEL
+633	DIAMOND
+634	Its four slanted sides send the disc sideways.
+635	Takes three hits and bounces the disc at new angles.

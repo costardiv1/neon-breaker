@@ -199,9 +199,9 @@ ATUALIZAÇÃO
 A cada # s O SISTEMA troca a mecânica da fase. A barra no topo mostra qual vem.
 SUBÚRBIO
 Acerte o núcleo quando a íris abrir.
-QUINTAL
-RUA DE TERRA
-LAJE
+KITNET
+GATO DO VIZINHO
+FOGUETE
 PONTO FINAL
 Acerte o núcleo pela abertura do anel.
 HORA AVULSA
@@ -622,3 +622,14 @@ APAGÃO GERAL
 LINHA DE FRENTE
 BURACO NEGRO
 TELA AZUL
+DESFAZ AS TROCAS
+A FASE COMEÇA DE NOVO COM ELAS
+FÁCIL
+DIFÍCIL
+IA FÁCIL
+IA NORMAL
+IA DIFÍCIL
+ESCOLHA O NÍVEL DA IA
+LOSANGO
+As quatro faces inclinadas mandam o disco para os lados.
+Aguenta três batidas e rebate o disco em ângulos novos.

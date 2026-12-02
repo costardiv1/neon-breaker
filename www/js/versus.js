@@ -21,9 +21,14 @@ const V0 = 500, V_STEP = 10, V_MAX = 740;   // disc speed: start, gain per hit, 
 // the AI plays like a person: it reacts late, speeds up and brakes (and
 // sometimes overshoots), reads the disc better as it comes closer, sometimes
 // starts the wrong way off a wall, and misses more when the disc is fast
-const AI_VMAX = 700;         // top speed of the AI platform (px/s)
-const AI_ACC = 2600;         // how hard it can speed up or brake (px/s²)
-const AI_REACT = [0.12, 0.24];   // reaction time when a disc turns toward it (s)
+// Three levels (NORMAL is the AI from before 1.16): top speed (px/s), how hard it speeds up and
+// brakes (px/s²), reaction time when a disc turns toward it (s), how far off its first reading is,
+// how often a wall fools it, how often it looks again (s) and the chance of a late reaction.
+export const AI_LEVELS = [
+  { name: 'FÁCIL',   vmax: 430, acc: 1500, react: [0.26, 0.42], err: 2.4,  wrong: 0.45, think: [0.16, 0.28], late: 0.25 },
+  { name: 'NORMAL',  vmax: 700, acc: 2600, react: [0.12, 0.24], err: 1,    wrong: 0.25, think: [0.08, 0.22], late: 0.08 },
+  { name: 'DIFÍCIL', vmax: 960, acc: 4200, react: [0.05, 0.1],  err: 0.3,  wrong: 0.05, think: [0.04, 0.09], late: 0.01 },
+];
 const COLS = 9, ROWS = 4, BX = 18, GAP = 6, BW = (W - 2 * BX - GAP * (COLS - 1)) / COLS, BH = 36;   // the campaign's bricks (71 × 36)
 const CR = 34;               // the rounded corners of the field, like the campaign's
 const COUNT = 3;             // the countdown before a new band (s)
@@ -81,8 +86,9 @@ const HOLD = 6;      // seconds a player can hold a disc before it goes by itsel
 const TRAIL = 520;   // the campaign's trail, scaled to this smaller disc
 
 export class Versus {
-  constructor(H, top, plat, col, two = false) {
+  constructor(H, top, plat, col, two = false, level = 1) {
     this.H = H; this.top = top; this.plat = plat; this.col = col; this.two = two;
+    this.lv = AI_LEVELS[level] || AI_LEVELS[1];
     this.drags = new Map();   // pointer id -> { who, x }
     this.aiCol = warm(col) ? '#00e5ff' : '#ff2d4a';
     this.aiPlat = { shape: 0, pal: 7, emb: 3, disc: 0, trail: 0, dash: false, detail: true };
@@ -246,11 +252,11 @@ export class Versus {
   // little off, and aim for a tip
   // (off the bricks it was already watching the disc: quicker and closer)
   aiRead(b, rebound = false) {
-    const hard = (b.s - V0) / (V_MAX - V0), steep = Math.abs(b.vx) / Math.max(1, Math.hypot(b.vx, b.vy));
-    b.react = this.t + (rebound ? 0.04 + Math.random() * 0.08 : AI_REACT[0] + Math.random() * (AI_REACT[1] - AI_REACT[0]) + (Math.random() < 0.08 + 0.12 * hard ? 0.22 : 0));
-    b.err = (Math.random() - 0.5) * (55 + 100 * hard + 45 * steep) * (rebound ? 0.6 : 1);
+    const L = this.lv, hard = (b.s - V0) / (V_MAX - V0), steep = Math.abs(b.vx) / Math.max(1, Math.hypot(b.vx, b.vy));
+    b.react = this.t + (rebound ? 0.04 + Math.random() * 0.08 : L.react[0] + Math.random() * (L.react[1] - L.react[0]) + (Math.random() < L.late + 0.12 * hard ? 0.22 : 0));
+    b.err = (Math.random() - 0.5) * (55 + 100 * hard + 45 * steep) * (rebound ? 0.6 : 1) * L.err;
     b.aim = (Math.random() - 0.5) * 1.6;
-    b.wrong = this.walls(b, this.ai.y + R) > 0 && Math.random() < 0.25;
+    b.wrong = this.walls(b, this.ai.y + R) > 0 && Math.random() < L.wrong;
   }
 
   // The AI: it watches the disc that will reach it first. After a reaction
@@ -274,9 +280,9 @@ export class Versus {
       if (e < capEta) { capEta = e; cap = q; }
     }
     const goCap = cap && (!inc || eta > capEta + 0.9);
-    let vmax = AI_VMAX;
+    let vmax = this.lv.vmax;
     if (ai.think <= 0) {
-      ai.think = 0.08 + Math.random() * 0.14;
+      ai.think = this.lv.think[0] + Math.random() * (this.lv.think[1] - this.lv.think[0]);
       const held = this.balls.find((b) => b.held === 'ai');
       if (goCap) ai.tx = cap.x;
       else if (inc && this.t >= inc.react) {
@@ -298,7 +304,7 @@ export class Versus {
     // speed up and brake toward the target (a spring with a little overshoot)
     const tx = ai.tx + Math.sin(this.t * 7.3) * 4;
     const want = Math.max(-vmax, Math.min(vmax, (tx - ai.x) * 7.5));
-    const dv = want - ai.vx, a = AI_ACC * dt;
+    const dv = want - ai.vx, a = this.lv.acc * dt;
     ai.vx += Math.max(-a, Math.min(a, dv));
     ai.x += ai.vx * dt;
     const lo = LEFT + EDGE + ai.hw, hi = RIGHT - EDGE - ai.hw;
@@ -766,7 +772,7 @@ export class Versus {
         glowText(c, won ? 'A IA FICOU SEM VIDAS' : 'A IA VENCEU ESTA', W / 2, H * 0.34 + 56, 18, '#ffffff', col, 'center', 600, 4);
       }
       glowText(c, `${this.me.lives} × ${this.ai.lives}`, W / 2, H * 0.47, 40, '#ffffff', col, 'center', 700, 6);
-      if (this.record) glowText(c, `VITÓRIAS  ${this.record.w}  ·  DERROTAS  ${this.record.l}`, W / 2, H * 0.47 + 46, 15, rgba(col, 0.9), col, 'center', 500, 4);
+      if (this.record) glowText(c, `IA ${this.lv.name}  ·  VITÓRIAS  ${this.record.w}  ·  DERROTAS  ${this.record.l}`, W / 2, H * 0.47 + 46, 15, rgba(col, 0.9), col, 'center', 500, 4);
       c.globalAlpha = 1;
     }
   }

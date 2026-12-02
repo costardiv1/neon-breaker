@@ -4,9 +4,10 @@
 // has none: it only teaches the basics.
 // Each district has its own music and border-light style, a list of stages and
 // a boss that guards the frontier to the next.
-// Rows: 9 columns. '.' empty, '1'..'4' hits needed, 'X' wall, 'E' explosive,
+// Rows: 9 columns. '.' empty, '1'..'4' hits needed, '?' a ? brick (1 hit, a random capsule inside;
+// a stage with none gets them in random places), 'X' wall, 'E' explosive,
 // 'V' infected (CONTÁGIO), 'B' shielded underneath (BLINDAGEM), 'L' leak (VAZAMENTO);
-// shapes: 'h' half brick, '=.' a bar over two cells, '/' '\' triangles, 'o' a pin (see Game.makeBrick).
+// shapes: 'h' half brick, '=.' a bar over two cells, '/' '\' triangles hanging, ']' '[' triangles standing (a roof), 'o' a pin, 'd' a diamond, 'H' a hexagon (see Game.makeBrick).
 // Every district has 4 stages and a boss.
 
 export const MECHS = {
@@ -28,33 +29,44 @@ export const WORLDS = [
     name: 'SUBÚRBIO', mech: null, music: 'w1', bossMusic: 'boss1', border: 'flow',
     boss: { type: 'sentinel', name: 'SENTINELA',
       text: 'Acerte o núcleo quando a íris abrir.' },
+    // drawn stages (art: they don't grow extra rows): almost every brick breaks with one hit
     stages: [
-      { name: 'QUINTAL', rows: [
-        '..22222..',
-        '.1111111.',
-        '.1111111.',
+      { name: 'KITNET', art: true, rows: [   // roof, two windows, the door and the sun
+        '...]?[.o.',
+        '..]111[..',
+        '.]11?11[.',
+        '.1d111d1.',
+        '.?11111?.',
+        '.11?.?11.',
       ] },
-      { name: 'RUA DE TERRA', rows: [
-        '...222...',
-        '..11111..',
-        '.1111....',
-        '....1111.',
-        '..11111..',
+      { name: 'GATO DO VIZINHO', art: true, rows: [   // ears, eyes, nose, whiskers and the mouth
+        '.][...][.',
+        '.11?1?11.',
+        '.1d111d1.',
+        'h1?1o1?1h',
+        '.11\\./11.',
+        '..11?11..',
       ] },
-      { name: 'LAJE', rows: [
-        '...333...',
-        '.22222...',
-        '...22222.',
-        '.1111....',
-        '....1111.',
-        '..11111..',
+      { name: 'FOGUETE', art: true, rows: [   // the fire is explosive; the pins around are stars
+        '....d....',
+        'o..]?[...',
+        '...121..o',
+        '...1o1...',
+        '.o.1?1...',
+        '...111.o.',
+        '...1?1...',
+        '..]121[..',
+        '.]?111?[.',
+        '../EEE\\..',
+        '....E....',
       ] },
-      { name: 'PONTO FINAL', rows: [
-        '2.2.2.2.2',
+      { name: 'PONTO FINAL', art: true, rows: [   // the bus: its sign, windows, headlights and wheels
+        '...1?1...',
         '.1111111.',
-        '..22222..',
-        '.1111111.',
-        '1.1.1.1.1',
+        '1d1d1d1d1',
+        '1?11?11?1',
+        '211111112',
+        '.o?1.1?o.',
       ] },
     ],
   },
@@ -256,7 +268,7 @@ export const WORLDS = [
       ] },
       { name: 'ESPELHO', bars: 2, rows: [
         '33.333.33',
-        '2.22222.2',
+        '2d22222d2',
         '.1111111.',
         'X.22L22.X',
         '.1111111.',
@@ -292,7 +304,7 @@ export const WORLDS = [
       ] },
       { name: 'PONTO DE ENCONTRO', bars: 1, rows: [
         '3B3B3B3B3',
-        '.2222222.',
+        '.22HHH22.',
         'B.2E2E2.B',
         '.1111111.',
         'BB..L..BB',
@@ -328,7 +340,7 @@ export const WORLDS = [
       { name: 'COBERTURA', wells: [[0.3, 0.5], [0.7, 0.5]], rows: [
         '4.33333.4',
         '.BBBBBBB.',
-        '3.22222.3',
+        '3d22H22d3',
         '.1111111.',
         'X.2E2E2.X',
         '..1...1..',
@@ -469,7 +481,7 @@ const EXTRA_ROWS = 3, MAX_ROWS = 8;
 function growRows(rows, full = false) {
   const out = rows.slice(), n = rows.length, extra = EXTRA_ROWS + (full ? 1 : 0), max = MAX_ROWS + (full ? 1 : 0);
   for (let k = 0; k < extra && out.length < max && n - 2 - k >= 0; k++) {
-    let r = rows[n - 2 - k].replace(/[VL]/g, '1').replace(/[34]/g, '2');
+    let r = rows[n - 2 - k].replace(/[VL?]/g, '1').replace(/[34]/g, '2');
     if (full) r = r.replace(/(?<=[1-4BE])\.(?=[1-4BE])/g, '1');
     out.push(r);
   }
@@ -483,10 +495,10 @@ export function getStage(i) {
   const st = world.stages[s];
   const mech = st.mech === undefined ? world.mech : st.mech;
   const mechs = stageMechs(world, st);
-  return { w, s, world, mech, mechs, rows: growRows(st.rows, w >= 3 && !mechs.includes('descent')), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
+  return { w, s, world, mech, mechs, rows: st.art ? st.rows : growRows(st.rows, w >= 3 && !mechs.includes('descent')), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
 }
 // the shaped bricks a stage uses (their intro cards)
-export const SHAPE_CH = { h: 'half', '=': 'bar', '/': 'tri', '\\': 'tri', o: 'pin' };
+export const SHAPE_CH = { h: 'half', '=': 'bar', '/': 'tri', '\\': 'tri', '[': 'tri', ']': 'tri', o: 'pin', d: 'dia', H: 'hex' };
 export function stageShapes(rows) {
   const s = new Set();
   for (const r of rows || []) for (const ch of r) if (SHAPE_CH[ch]) s.add(SHAPE_CH[ch]);

@@ -477,10 +477,10 @@ const SCENES = {
 function shapeScene(c, k, w, h, t, shape) {
   const bw = shape === 'bar' ? BRICK_W * 2 + 6 : shape === 'half' ? Math.round(BRICK_W / 2) : BRICK_W;
   const bx = w / 2 - bw / 2, by = h * 0.22, cy = by + BRICK_H / 2, u = (t / 2.4) % 1;
-  const out = { tri: [w * 0.95, cy + 10], pin: [w * 0.18, h * 0.95], bar: [w * 0.62, h * 0.95], half: [w * 0.4, h * 0.95] }[shape];
+  const out = { tri: [w * 0.95, cy + 10], pin: [w * 0.18, h * 0.95], bar: [w * 0.62, h * 0.95], half: [w * 0.4, h * 0.95], dia: [w * 0.05, cy + 30], hex: [w * 0.85, h * 0.95] }[shape];
   const hitY = shape === 'tri' ? cy : by + BRICK_H + 6;
   const pts = [[shape === 'tri' ? w / 2 - 6 : w * 0.62, h * 0.95], [shape === 'tri' ? w / 2 - 6 : w / 2, hitY], out];
-  drawSprite(c, brickSprite('n', shape === 'bar' ? 3 : 2, k, shape === 'tri' ? 'triL' : shape, bw), bx, by);
+  drawSprite(c, brickSprite('n', shape === 'bar' || shape === 'hex' ? 3 : 2, k, shape === 'tri' ? 'triL' : shape, bw), bx, by);
   if (u > 0.45 && u < 0.6) ring(c, k, pts[1][0], pts[1][1], 14 + seg(u, 0.45, 0.6) * 30, 1 - seg(u, 0.45, 0.6));
   ball(c, k, pts, u);
 }
