@@ -200,7 +200,7 @@
 200	SUBURB
 201	Hit the core when the iris opens.
 202	STUDIO FLAT
-203	NEIGHBOR'S CAT
+203	CAT
 204	ROCKET
 205	LAST STOP
 206	Hit the core through the gap in the ring.

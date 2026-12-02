@@ -20,7 +20,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas". *(subiu sem atualizar)*
 - [x] As 4 fases do capítulo 1 redesenhadas terminam sem erro e os ? ficam sempre nos mesmos lugares. *(testado pelo Claude)* *(subiu sem atualizar)*
 - [x] Os ? sorteados nunca caem num bloco de formato. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] KITNET, GATO DO VIZINHO, FOGUETE e PONTO FINAL lembram o desenho e são divertidas. *(subiu sem atualizar)*
+- [ ] KITNET, GATO, FOGUETE e PONTO FINAL lembram o desenho e são divertidas. *(subiu sem atualizar)*
 - [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer. *(subiu sem atualizar)*
 - [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes. *(subiu sem atualizar)*
 - [ ] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero. *(subiu sem atualizar)*
@@ -28,6 +28,8 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)* *(subiu sem atualizar)*
 - [ ] Os blocos novos não mostram cartão. *(subiu sem atualizar)*
 - [ ] O capítulo 1 tem poucos blocos de 2 vidas, e do capítulo 2 em diante os formatos pedem 2 batidas. *(subiu sem atualizar)*
+- [x] PERFURAR acaba em 5 s; no capítulo 1 é 10% das cápsulas boas. *(testado pelo Claude)* *(subiu sem atualizar)*
+- [ ] O GATO novo parece um gato. *(subiu sem atualizar)*
 
 ## 1.15.2 (01/12/2026)
 

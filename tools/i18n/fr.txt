@@ -200,7 +200,7 @@
 200	BANLIEUE
 201	Touche le noyau quand l'iris s'ouvre.
 202	STUDIO
-203	CHAT DU VOISIN
+203	CHAT
 204	FUSÉE
 205	TERMINUS
 206	Touche le noyau par l'ouverture de l'anneau.

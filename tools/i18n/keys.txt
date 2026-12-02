@@ -200,7 +200,7 @@ A cada # s O SISTEMA troca a mecânica da fase. A barra no topo mostra qual vem.
 SUBÚRBIO
 Acerte o núcleo quando a íris abrir.
 KITNET
-GATO DO VIZINHO
+GATO
 FOGUETE
 PONTO FINAL
 Acerte o núcleo pela abertura do anel.

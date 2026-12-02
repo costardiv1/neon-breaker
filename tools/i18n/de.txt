@@ -200,7 +200,7 @@
 200	VORORT
 201	Triff den Kern, wenn sich die Iris öffnet.
 202	KLEINE WOHNUNG
-203	NACHBARSKATZE
+203	KATZE
 204	RAKETE
 205	ENDSTATION
 206	Triff den Kern durch die Lücke im Ring.

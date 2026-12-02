@@ -200,7 +200,7 @@
 200	SUBURBIO
 201	Golpea el núcleo cuando el iris se abra.
 202	ESTUDIO
-203	GATO DEL VECINO
+203	GATO
 204	COHETE
 205	FIN DE LÍNEA
 206	Golpea el núcleo por la abertura del anillo.

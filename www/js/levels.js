@@ -39,13 +39,13 @@ export const WORLDS = [
         '.?11111?.',
         '.11?.?11.',
       ] },
-      { name: 'GATO DO VIZINHO', art: true, rows: [   // ears, eyes, nose, whiskers and the mouth
+      { name: 'GATO', art: true, rows: [   // pointed ears, diamond eyes, the pin nose, whiskers, a V smile and a round chin
         '.][...][.',
-        '.11?1?11.',
+        '.1?212?1.',
         '.1d111d1.',
-        'h1?1o1?1h',
-        '.11\\./11.',
-        '..21?12..',
+        'h11?o?11h',
+        'h11[.]11h',
+        '../1?1\\..',
       ] },
       { name: 'FOGUETE', art: true, rows: [   // the fire is explosive; the pins around are stars
         '....d....',

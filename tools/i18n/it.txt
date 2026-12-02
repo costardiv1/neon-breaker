@@ -200,7 +200,7 @@
 200	PERIFERIA
 201	Colpisci il nucleo quando l'iride si apre.
 202	MONOLOCALE
-203	GATTO DEL VICINO
+203	GATTO
 204	RAZZO
 205	CAPOLINEA
 206	Colpisci il nucleo dall'apertura dell'anello.

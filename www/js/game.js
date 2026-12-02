@@ -2177,7 +2177,8 @@ export class Game {
       const recent = this.recent || (this.recent = []);
       const badRun = recent.length >= 2 && recent.slice(-2).every((q) => !POWERS[q].good);
       const seenN = (k) => recent.filter((q) => q === k).length;
-      const wt = (k, v) => (this.boss && (k === 'laser' || k === 'missile') ? v.w * 2 : k === 'life' && this.lives === 1 ? v.w * 2 : v.w) * (v.good || want ? 1 : badRun ? 0 : luck) * Math.pow(0.25, seenN(k));
+      const early = !this.endless && !this.nightmare && this.stage.w === 0;   // chapter 1: PERFURAR comes far less often
+      const wt = (k, v) => (this.boss && (k === 'laser' || k === 'missile') ? v.w * 2 : k === 'life' && this.lives === 1 ? v.w * 2 : k === 'pierce' && early ? 0.5 : v.w) * (v.good || want ? 1 : badRun ? 0 : luck) * Math.pow(0.25, seenN(k));
       const pool = Object.entries(POWERS).filter(([k, v]) => (this.endless || v.d <= this.stage.w + 1) && !(k === 'life' && this.lives >= 6)
         && !(k === 'multi' && this.balls.length >= MULTI_MAX) && (!want || v.good === (want === 'good')));
       const total = pool.reduce((s, [k, v]) => s + wt(k, v), 0);
@@ -2251,7 +2252,7 @@ export class Game {
         this.effects.disc = { type, t: 12, max: 12, good: def.good }; break;
       case 'pierce':
         // in INFINITO (bricks never end) it is shorter
-        this.effects.pierce = this.endless ? { type, t: 3, max: 3, good: true } : { type, t: 8, max: 8, good: true }; break;
+        this.effects.pierce = this.endless ? { type, t: 3, max: 3, good: true } : { type, t: 5, max: 5, good: true }; break;
       case 'laser': {
         const left = this.effects.laser ? this.effects.laser.t : 0;
         const t = Math.min(14, left + 7);

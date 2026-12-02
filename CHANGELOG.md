@@ -23,10 +23,12 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
 - PERFURAR já aparece desde o capítulo 1.
 - NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".
-- Capítulo 1 redesenhado: as fases viraram desenhos feitos com os formatos (KITNET, GATO DO VIZINHO, FOGUETE e PONTO FINAL), com poucos blocos de mais de 1 batida.
+- Capítulo 1 redesenhado: as fases viraram desenhos feitos com os formatos (KITNET, GATO, FOGUETE e PONTO FINAL), com poucos blocos de mais de 1 batida.
 - Nas fases redesenhadas, os blocos ? ficam sempre no mesmo lugar do desenho; só a cápsula de dentro é sorteada.
 - No capítulo 1, triângulo, pino e losango quebram com 1 batida e há só 1 ou 2 blocos de 2 batidas por fase; do capítulo 2 em diante os formatos voltam a ter 2.
 - Os blocos de formato novos não têm mais cartão de tutorial.
+- PERFURAR dura 5 s em vez de 8, e no capítulo 1 aparece bem menos.
+- A fase 1-2 agora se chama GATO, com um desenho novo: orelhas pontudas, bigodes, sorriso e queixo redondo.
 - Itens bloqueados por estrelas mostram quantas você tem e quantas pede, como "★ 36 / 150".
 - BREAKERS na pausa: VOLTAR desfaz as trocas e a fase continua; RECOMEÇAR usa as trocas e a fase começa do zero.
 - Todos os blocos, formatos e explosivos na cor do tema.
