@@ -185,12 +185,12 @@
 185	PORTALS
 186	In through one portal, out the other.
 187	CHAIN REACTION
-188	Bricks with an X blow up their neighbors.
+188	Hexagons blow up their neighbors.
 189	PHASE
 190	The disc passes through dashed bricks.
 191	Bricks move down. Don't let them touch the line.
 192	CONTAGION
-193	The virus grows bricks around it. Break it first.
+193	The virus diamond spreads diamonds around it. Break it first.
 194	LEAK
 195	Bars bounce the disc. Hit the drop to bring them down.
 196	ARMOR
@@ -199,9 +199,9 @@
 199	Every # s THE SYSTEM swaps the stage's mechanic. The bar at the top shows what's next.
 200	SUBURB
 201	Hit the core when the iris opens.
-202	STUDIO FLAT
-203	CAT
-204	ROCKET
+202	BACKYARD
+203	DIRT ROAD
+204	ROOFTOP
 205	LAST STOP
 206	Hit the core through the gap in the ring.
 207	HOURLY RATE

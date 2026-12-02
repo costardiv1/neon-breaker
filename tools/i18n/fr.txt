@@ -185,12 +185,12 @@
 185	PORTAILS
 186	On entre par un portail, on sort par l'autre.
 187	RÉACTION
-188	Les briques avec un X font exploser leurs voisines.
+188	Les hexagones font exploser leurs voisins.
 189	PHASE
 190	Le disque traverse les briques en pointillé.
 191	Les briques descendent. Ne les laisse pas toucher la ligne.
 192	CONTAGION
-193	Le virus crée des briques autour de lui. Casse-le d'abord.
+193	Le losange infecté répand des losanges autour de lui. Casse-le en premier.
 194	FUITE
 195	Les bandes renvoient le disque. Touche la goutte pour les faire tomber.
 196	BLINDAGE
@@ -199,9 +199,9 @@
 199	Toutes les # s LE SYSTÈME change la mécanique du niveau. La barre en haut montre la suivante.
 200	BANLIEUE
 201	Touche le noyau quand l'iris s'ouvre.
-202	STUDIO
-203	CHAT
-204	FUSÉE
+202	ARRIÈRE-COUR
+203	CHEMIN DE TERRE
+204	TOIT-TERRASSE
 205	TERMINUS
 206	Touche le noyau par l'ouverture de l'anneau.
 207	HEURE À L'UNITÉ

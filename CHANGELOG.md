@@ -11,24 +11,20 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Cosméticos de estrela: o rastro COMETA (50 estrelas), o emblema ESTRELA (100) e o disco DOURADO (150).
 - MODO PESADELO, depois de zerar: as 50 fases com uma mecânica a mais, blocos mais fortes e chefões que já começam na fúria. O botão fica no canto do mapa, e o progresso é separado.
 - DESAFIO DO DIA: uma fase nova a cada dia, igual para todo mundo, com duas mecânicas sorteadas. A primeira vitória do dia vale 20 moedas.
-- Blocos de outros formatos: MEIO BLOCO, BARRA (duas casas, 3 batidas), TRIÂNGULO (desvia o disco para o lado) e PINO (rebate como fliperama), cada um com um cartão na primeira vez.
+- Blocos de outros formatos, cada um com uma função: o TRIÂNGULO (pendurado ou de pé) desvia o disco para o lado, o HEXÁGONO é o bloco que explode (no lugar do bloco com X) e o LOSANGO é o vírus, que espalha losangos em volta.
 - Perk passivo AMPULHETA: os poderes duram até 60% mais e as desvantagens até 50% menos.
 - Botão BREAKERS na pausa: troca o visual e os perks sem sair da fase.
 - NEON FIGHTERS: toque duplo em qualquer lugar solta a ONDA DE CHOQUE.
 - 1x1 contra a IA com 3 níveis, FÁCIL, NORMAL e DIFÍCIL, cada um com o seu recorde.
-- Blocos LOSANGO (capítulo 7, as quatro faces desviam o disco) e HEXÁGONO (capítulo 8, 3 batidas), e o TRIÂNGULO de pé, para montar telhados.
 
 ### Alterado
 
 - A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
 - PERFURAR já aparece desde o capítulo 1.
 - NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".
-- Capítulo 1 redesenhado: as fases viraram desenhos feitos com os formatos (KITNET, GATO, FOGUETE e PONTO FINAL), com poucos blocos de mais de 1 batida.
-- Nas fases redesenhadas, os blocos ? ficam sempre no mesmo lugar do desenho; só a cápsula de dentro é sorteada.
-- No capítulo 1, triângulo, pino e losango quebram com 1 batida e há só 1 ou 2 blocos de 2 batidas por fase; do capítulo 2 em diante os formatos voltam a ter 2.
+- Os triângulos pedem 2 batidas (1 no capítulo 1).
 - Os blocos de formato novos não têm mais cartão de tutorial.
 - PERFURAR dura 5 s em vez de 8, e no capítulo 1 aparece bem menos.
-- A fase 1-2 agora se chama GATO, com um desenho novo: orelhas pontudas, bigodes, sorriso e queixo redondo.
 - Itens bloqueados por estrelas mostram quantas você tem e quantas pede, como "★ 36 / 150".
 - BREAKERS na pausa: VOLTAR desfaz as trocas e a fase continua; RECOMEÇAR usa as trocas e a fase começa do zero.
 - Todos os blocos, formatos e explosivos na cor do tema.

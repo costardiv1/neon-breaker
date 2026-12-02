@@ -7,7 +7,7 @@
 // Rows: 9 columns. '.' empty, '1'..'4' hits needed, '?' a ? brick (1 hit, a random capsule inside;
 // a stage with none gets them in random places), 'X' wall, 'E' explosive,
 // 'V' infected (CONTÁGIO), 'B' shielded underneath (BLINDAGEM), 'L' leak (VAZAMENTO);
-// shapes: 'h' half brick, '=.' a bar over two cells, '/' '\' triangles hanging, ']' '[' triangles standing (a roof), 'o' a pin, 'd' a diamond, 'H' a hexagon (see Game.makeBrick).
+// shapes: '/' '\' triangles hanging, ']' '[' triangles standing (a roof); the explosive 'E' is a hexagon and the virus 'V' a diamond (see Game.makeBrick).
 // Every district has 4 stages and a boss.
 
 export const MECHS = {
@@ -15,10 +15,10 @@ export const MECHS = {
   gravity:  { name: 'GRAVIDADE', text: 'Núcleos puxam e curvam o disco.' },
   walls:    { name: 'MURALHA',   text: 'Blocos riscados não quebram.' },
   portals:  { name: 'PORTAIS',   text: 'Entra num portal, sai pelo outro.' },
-  blast:    { name: 'REAÇÃO',    text: 'Blocos com X explodem os vizinhos.' },
+  blast:    { name: 'REAÇÃO',    text: 'Hexágonos explodem os vizinhos.' },
   phase:    { name: 'FASE',      text: 'O disco atravessa os blocos tracejados.' },
   descent:  { name: 'PRESSÃO',   text: 'Os blocos descem. Não deixe tocarem a linha.' },
-  viral:    { name: 'CONTÁGIO',  text: 'O vírus cria blocos em volta. Quebre ele primeiro.' },
+  viral:    { name: 'CONTÁGIO',  text: 'O losango com vírus espalha losangos em volta. Quebre ele primeiro.' },
   censor:   { name: 'VAZAMENTO', text: 'Tarjas rebatem o disco. Acerte a gota para derrubá-las.' },
   armor:    { name: 'BLINDAGEM', text: 'A placa protege por baixo. Acerte por cima ou pelo lado.' },
   update:   { name: 'ATUALIZAÇÃO', text: 'A cada 15 s O SISTEMA troca a mecânica da fase. A barra no topo mostra qual vem.' },
@@ -29,44 +29,33 @@ export const WORLDS = [
     name: 'SUBÚRBIO', mech: null, music: 'w1', bossMusic: 'boss1', border: 'flow',
     boss: { type: 'sentinel', name: 'SENTINELA',
       text: 'Acerte o núcleo quando a íris abrir.' },
-    // drawn stages (art: they don't grow extra rows): almost every brick breaks with one hit
     stages: [
-      { name: 'KITNET', art: true, rows: [   // roof, two windows, the door and the sun
-        '...]?[.o.',
-        '..]121[..',
-        '.]11?11[.',
-        '.1d111d1.',
-        '.?11111?.',
-        '.11?.?11.',
-      ] },
-      { name: 'GATO', art: true, rows: [   // pointed ears, diamond eyes, the pin nose, whiskers, a V smile and a round chin
-        '.][...][.',
-        '.1?212?1.',
-        '.1d111d1.',
-        'h11?o?11h',
-        'h11[.]11h',
-        '../1?1\\..',
-      ] },
-      { name: 'FOGUETE', art: true, rows: [   // the fire is explosive; the pins around are stars
-        '....d....',
-        'o..]?[...',
-        '...121..o',
-        '...1o1...',
-        '.o.1?1...',
-        '...111.o.',
-        '...1?1...',
-        '..]121[..',
-        '.]?111?[.',
-        '../EEE\\..',
-        '....E....',
-      ] },
-      { name: 'PONTO FINAL', art: true, rows: [   // the bus: its sign, windows, headlights and wheels
-        '...1?1...',
+      { name: 'QUINTAL', rows: [
+        '..22222..',
         '.1111111.',
-        '1d1d1d1d1',
-        '1?11?11?1',
-        '211111112',
-        '.o?1.1?o.',
+        '.1111111.',
+      ] },
+      { name: 'RUA DE TERRA', rows: [
+        '...222...',
+        '..11111..',
+        '.1111....',
+        '....1111.',
+        '..11111..',
+      ] },
+      { name: 'LAJE', rows: [
+        '...333...',
+        '.22222...',
+        '...22222.',
+        '.1111....',
+        '....1111.',
+        '..11111..',
+      ] },
+      { name: 'PONTO FINAL', rows: [
+        '2.2.2.2.2',
+        '.1111111.',
+        '..22222..',
+        '.1111111.',
+        '1.1.1.1.1',
       ] },
     ],
   },
@@ -85,7 +74,7 @@ export const WORLDS = [
         '222222222',
         '.11111...',
         '...11111.',
-        '2.h.h.h.2',
+        '2.1.1.1.2',
       ] },
       { name: 'ÚLTIMA PARTIDA', rows: [
         '.3.3.3.3.',
@@ -97,7 +86,7 @@ export const WORLDS = [
       { name: 'CORUJÃO', rows: [
         '33.222.33',
         '.2222222.',
-        '11h111h11',
+        '111111111',
         '.1111111.',
       ] },
     ],
@@ -119,12 +108,12 @@ export const WORLDS = [
         '.....2222',
         '...222222',
         '.11111111',
-        '.=.=.=.=.',
+        '.22222222',
       ] },
       { name: 'CORTE DE GASTOS', rows: [
         'X2222222X',
         '.1111111.',
-        'X.=.=.=.X',
+        'X.222222X',
         '..11111..',
       ] },
       { name: 'BANCO DE HORAS', also: ['slide'], rows: [
@@ -180,11 +169,11 @@ export const WORLDS = [
       { name: 'HELLO WORLD', also: ['slide'], portals: [[0.14, 0.4, 0.86, 0.4]], rows: [
         '.2222222.',
         '.1111111.',
-        '22o222o22',
+        '22E222E22',
         '.1111111.',
       ] },
       { name: 'GOTO', portals: [[0.12, 0.6, 0.88, 0.12], [0.88, 0.6, 0.12, 0.12]], rows: [
-        '333.o.333',
+        '333.E.333',
         '111111111',
         '.22222.2.',
         '111111111',
@@ -214,7 +203,7 @@ export const WORLDS = [
       { name: 'PRIMEIRO SHARE', also: ['slide'], rows: [
         '..22222..',
         '.1111111.',
-        '.o..V..o.',
+        '.E..V..E.',
         '.1111111.',
       ] },
       { name: 'CORRENTE', portals: [[0.14, 0.45, 0.86, 0.45]], rows: [
@@ -229,7 +218,7 @@ export const WORLDS = [
         '.2222222.',
         'V.......V',
         '.1111111.',
-        '.o2...2o.',
+        '.E2...2E.',
       ] },
       { name: 'MIL CÓPIAS', also: ['descent'], rows: [
         'X..V.V..X',
@@ -255,7 +244,7 @@ export const WORLDS = [
       { name: 'TARJA PRETA', bars: 2, rows: [
         '3.33333.3',
         '111111111',
-        '/22h2h22\\',
+        '/2212122\\',
         '111111111',
         '..2.L.2..',
       ] },
@@ -268,7 +257,7 @@ export const WORLDS = [
       ] },
       { name: 'ESPELHO', bars: 2, rows: [
         '33.333.33',
-        '2d22222d2',
+        '2V22222V2',
         '.1111111.',
         'X.22L22.X',
         '.1111111.',
@@ -296,7 +285,7 @@ export const WORLDS = [
         '..1.1.1..',
       ] },
       { name: 'GARAGEM', rows: [
-        '333=.o333',
+        '33322E333',
         '.BBB.BBB.',
         '.2222222.',
         '..V...V..',
@@ -304,7 +293,7 @@ export const WORLDS = [
       ] },
       { name: 'PONTO DE ENCONTRO', bars: 1, rows: [
         '3B3B3B3B3',
-        '.22HHH22.',
+        '.22EEE22.',
         'B.2E2E2.B',
         '.1111111.',
         'BB..L..BB',
@@ -340,7 +329,7 @@ export const WORLDS = [
       { name: 'COBERTURA', wells: [[0.3, 0.5], [0.7, 0.5]], rows: [
         '4.33333.4',
         '.BBBBBBB.',
-        '3d22H22d3',
+        '3V22E22V3',
         '.1111111.',
         'X.2E2E2.X',
         '..1...1..',
@@ -368,7 +357,7 @@ export const WORLDS = [
         '1.1.1.1.1',
       ] },
       { name: 'KERNEL', pool: ['censor', 'gravity', 'armor', 'portals'], rows: [
-        '44o444o44',
+        '44E444E44',
         '.3333333.',
         'X2E222E2X',
         '.2222222.',
@@ -380,7 +369,7 @@ export const WORLDS = [
         '3.2E2E2.3',
         '222222222',
         '.1111111.',
-        '.=.1o1=..',
+        '.221E122.',
       ] },
     ],
   },
@@ -498,7 +487,7 @@ export function getStage(i) {
   return { w, s, world, mech, mechs, rows: st.art ? st.rows : growRows(st.rows, w >= 3 && !mechs.includes('descent')), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
 }
 // the shaped bricks a stage uses (their intro cards)
-export const SHAPE_CH = { h: 'half', '=': 'bar', '/': 'tri', '\\': 'tri', '[': 'tri', ']': 'tri', o: 'pin', d: 'dia', H: 'hex' };
+export const SHAPE_CH = { '/': 'tri', '\\': 'tri', '[': 'tri', ']': 'tri' };
 export function stageShapes(rows) {
   const s = new Set();
   for (const r of rows || []) for (const ch of r) if (SHAPE_CH[ch]) s.add(SHAPE_CH[ch]);
@@ -555,7 +544,7 @@ export function dailyStage(key) {
     const half = [];
     for (let c = 0; c < 5; c++) {
       const q = rnd();
-      half.push(q < 0.18 ? '.' : q < 0.22 ? 'E' : q < 0.26 ? 'o' : q < 0.3 ? 'h' : String(1 + Math.floor(rnd() * (r < 2 ? 4 : 3))));
+      half.push(q < 0.18 ? '.' : q < 0.24 ? 'E' : String(1 + Math.floor(rnd() * (r < 2 ? 4 : 3))));
     }
     rows.push(half.join('') + half.slice(0, 4).reverse().join(''));
   }

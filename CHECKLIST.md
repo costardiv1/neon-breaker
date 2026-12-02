@@ -6,7 +6,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 
 - [x] As 50 fases, as 10 secretas, o PESADELO, 5 dias do DESAFIO DO DIA, o INFINITO, o 1x1 e o FIGHTERS rodam sem erro, e nenhum bloco fica sobreposto. *(testado pelo Claude)*
 - [x] Estrelas: 3 passando rápido sem perder vida, 2 perdendo uma vida ou demorando; no chefão também. *(testado pelo Claude)*
-- [x] Triângulo desvia o disco para o lado e o pino rebate sem o disco entrar nele. *(testado pelo Claude)*
+- [x] Triângulo desvia o disco para o lado. *(testado pelo Claude)*
 - [x] AMPULHETA: no nível 3, PERFURAR dura 12,8 s em vez de 8 e RÁPIDO, 5 s em vez de 10. *(testado pelo Claude)*
 - [x] BREAKERS na pausa abre e o VOLTAR volta para a pausa. *(testado pelo Claude)*
 - [x] Toque duplo no NEON FIGHTERS solta a onda. *(testado pelo Claude)*
@@ -15,21 +15,20 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Com 12 estrelas num capítulo, o portão abre e a fase secreta é divertida.
 - [ ] O DESAFIO DO DIA muda no dia seguinte.
 - [ ] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria.
-- [ ] Os cartões dos blocos novos aparecem uma vez só.
 - [ ] Em inglês, os textos novos aparecem traduzidos.
 - [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas". *(subiu sem atualizar)*
-- [x] As 4 fases do capítulo 1 redesenhadas terminam sem erro e os ? ficam sempre nos mesmos lugares. *(testado pelo Claude)* *(subiu sem atualizar)*
 - [x] Os ? sorteados nunca caem num bloco de formato. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] KITNET, GATO, FOGUETE e PONTO FINAL lembram o desenho e são divertidas. *(subiu sem atualizar)*
 - [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer. *(subiu sem atualizar)*
 - [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes. *(subiu sem atualizar)*
 - [ ] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero. *(subiu sem atualizar)*
 - [x] No mapa, a nota e as estrelas da fase na borda não passam por cima do painel. *(testado pelo Claude)* *(subiu sem atualizar)*
 - [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)* *(subiu sem atualizar)*
 - [ ] Os blocos novos não mostram cartão. *(subiu sem atualizar)*
-- [ ] O capítulo 1 tem poucos blocos de 2 vidas, e do capítulo 2 em diante os formatos pedem 2 batidas. *(subiu sem atualizar)*
 - [x] PERFURAR acaba em 5 s; no capítulo 1 é 10% das cápsulas boas. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] O GATO novo parece um gato. *(subiu sem atualizar)*
+- [x] As 50 fases e as 10 secretas só têm triângulos, hexágonos explosivos e losangos com vírus, sem bloco sobreposto. *(testado pelo Claude)* *(subiu sem atualizar)*
+- [ ] O hexágono explode os vizinhos e o losango com vírus espalha losangos; dá para reconhecer os dois. *(subiu sem atualizar)*
+- [ ] O capítulo 1 (QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL) está como antes. *(subiu sem atualizar)*
+- [ ] Na pausa, o aviso do VOLTAR e RECOMEÇAR não passa por cima dos botões dos perks. *(subiu sem atualizar)*
 
 ## 1.15.2 (01/12/2026)
 

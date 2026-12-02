@@ -185,12 +185,12 @@
 185	PORTALES
 186	Entra por un portal, sale por el otro.
 187	REACCIÓN
-188	Los bloques con X explotan a sus vecinos.
+188	Los hexágonos explotan a sus vecinos.
 189	FASE
 190	El disco atraviesa los bloques punteados.
 191	Los bloques bajan. No dejes que toquen la línea.
 192	CONTAGIO
-193	El virus crea bloques a su alrededor. Rómpelo primero.
+193	El rombo con virus esparce rombos a su alrededor. Rómpelo primero.
 194	FUGA
 195	Las franjas rebotan el disco. Golpea la gota para tumbarlas.
 196	BLINDAJE
@@ -199,9 +199,9 @@
 199	Cada # s EL SISTEMA cambia la mecánica de la fase. La barra de arriba muestra cuál viene.
 200	SUBURBIO
 201	Golpea el núcleo cuando el iris se abra.
-202	ESTUDIO
-203	GATO
-204	COHETE
+202	PATIO
+203	CAMINO DE TIERRA
+204	AZOTEA
 205	FIN DE LÍNEA
 206	Golpea el núcleo por la abertura del anillo.
 207	HORA SUELTA

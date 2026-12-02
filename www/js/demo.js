@@ -30,7 +30,9 @@ function brick(c, k, x, y, w, h, o = {}) {
   if (a <= 0.01) return;
   c.save(); c.globalAlpha *= a;
   const hp = o.hp || 1;
-  roundRectPath(c, x, y, w, h, 5);
+  if (o.hex) { const q = w / 4; c.beginPath(); c.moveTo(x, y + h / 2); c.lineTo(x + q, y); c.lineTo(x + w - q, y); c.lineTo(x + w, y + h / 2); c.lineTo(x + w - q, y + h); c.lineTo(x + q, y + h); c.closePath(); }   // the explosive
+  else if (o.dia) { c.beginPath(); c.moveTo(x + w / 2, y); c.lineTo(x + w, y + h / 2); c.lineTo(x + w / 2, y + h); c.lineTo(x, y + h / 2); c.closePath(); }   // the virus and what it grows
+  else roundRectPath(c, x, y, w, h, 5);
   c.fillStyle = o.flash ? 'rgba(255,255,255,0.55)' : rgba(k, 0.06 + 0.07 * hp); c.fill();
   if (o.dash) c.setLineDash([5, 5]);
   c.strokeStyle = o.flash ? '#ffffff' : rgba(k, 0.45 + 0.18 * hp); c.lineWidth = 2; c.stroke();
@@ -47,7 +49,7 @@ function brick(c, k, x, y, w, h, o = {}) {
     c.moveTo(x + w / 2 + 7, y + h / 2 - 7); c.lineTo(x + w / 2 - 7, y + h / 2 + 7); c.stroke();
   }
   if (o.armor) { c.fillStyle = '#ffffff'; c.fillRect(x + 4, y + h - 5, w - 8, 4); }
-  if (o.virus) { c.strokeStyle = '#ffffff'; c.fillStyle = '#ffffff'; c.lineWidth = 1.6; drawVirus(c, x + w / 2, y + h / 2, h * 0.8, o.rot || 0); }
+  if (o.virus) { c.strokeStyle = '#ffffff'; c.fillStyle = '#ffffff'; c.lineWidth = 1.6; drawVirus(c, x + w / 2, y + h / 2, h * (o.dia ? 0.55 : 0.8), o.rot || 0); }
   if (o.leak) {
     const cx = x + w / 2, cy = y + h / 2;
     c.beginPath(); c.moveTo(cx, cy - 8); c.quadraticCurveTo(cx + 7, cy + 2, cx, cy + 7); c.quadraticCurveTo(cx - 7, cy + 2, cx, cy - 8);
@@ -232,7 +234,7 @@ const SCENES = {
     const boom = seg(u, 0.32, 0.5), back = seg(u, 0.85, 1);
     xs.forEach((x, i) => {
       const near = i >= 1 && i <= 3;
-      brick(c, k, x, by, bw, bh, { x: i === 2, flash: near && boom > 0 && boom < 1, a: near && boom >= 1 ? back : 1 });
+      brick(c, k, x, by, bw, bh, { hex: i === 2, flash: near && boom > 0 && boom < 1, a: near && boom >= 1 ? back : 1 });
     });
     if (boom > 0 && boom < 1) ring(c, k, w / 2, by + bh / 2, 20 + boom * (bw * 1.6), 1 - boom);
     if (u < 0.32) ball(c, k, [[w * 0.42, h * 0.95], [w / 2, by + bh + 8]], u / 0.32);
@@ -263,9 +265,9 @@ const SCENES = {
       if (a <= 0) return;
       c.save(); const x = cx + dx * (bw + 8), y = cy + dy * (bh + 8);
       c.translate(x + bw / 2, y + bh / 2); c.scale(a, a); c.translate(-(x + bw / 2), -(y + bh / 2));
-      brick(c, k, x, y, bw, bh, { a: u > 0.92 ? 1 - seg(u, 0.92, 1) : 1 }); c.restore();
+      brick(c, k, x, y, bw, bh, { dia: true, a: u > 0.92 ? 1 - seg(u, 0.92, 1) : 1 }); c.restore();
     });
-    brick(c, k, cx, cy, bw, bh, { hp: 2, virus: true, rot: t });
+    brick(c, k, cx, cy, bw, bh, { hp: 2, dia: true, virus: true, rot: t });
   },
   censor(c, k, w, h, t) {
     const u = (t / 3.6) % 1, bw = w * 0.12, bh = h * 0.11, by = h * 0.1;

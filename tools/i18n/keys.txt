@@ -185,12 +185,12 @@ Blocos riscados não quebram.
 PORTAIS
 Entra num portal, sai pelo outro.
 REAÇÃO
-Blocos com X explodem os vizinhos.
+Hexágonos explodem os vizinhos.
 FASE
 O disco atravessa os blocos tracejados.
 Os blocos descem. Não deixe tocarem a linha.
 CONTÁGIO
-O vírus cria blocos em volta. Quebre ele primeiro.
+O losango com vírus espalha losangos em volta. Quebre ele primeiro.
 VAZAMENTO
 Tarjas rebatem o disco. Acerte a gota para derrubá-las.
 BLINDAGEM
@@ -199,9 +199,9 @@ ATUALIZAÇÃO
 A cada # s O SISTEMA troca a mecânica da fase. A barra no topo mostra qual vem.
 SUBÚRBIO
 Acerte o núcleo quando a íris abrir.
-KITNET
-GATO
-FOGUETE
+QUINTAL
+RUA DE TERRA
+LAJE
 PONTO FINAL
 Acerte o núcleo pela abertura do anel.
 HORA AVULSA

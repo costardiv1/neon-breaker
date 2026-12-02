@@ -174,9 +174,10 @@ export const fmtTime = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 6
 const counts = (br) => br.kind !== 'wall' && br.kind !== 'leak';
 // '1'..'4' hits, 'X' wall, 'E' explosive, 'V' infected, 'B' armored, 'L' leak;
 // other shapes: '/' and '\' triangles hanging from the top (the slope faces down and turns the
-// disc 45°), 'o' a round pin, '=' a long bar over this cell and the next (write it '=.'), 'h' a half brick
-const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], ']': ['triUR', 2], '[': ['triUL', 2], o: ['pin', 2], '=': ['bar', 3], h: ['half', 1], d: ['dia', 2], H: ['hex', 3] };
-let softShapes = false;   // chapter 1: the triangles, pins and diamonds break with one hit
+// disc 45°), ']' and '[' triangles standing.
+// The explosive is a hexagon ('E') and the virus a diamond ('V'); the bricks it grows are diamonds too.
+const SHAPED = { '/': ['triR', 2], '\\': ['triL', 2], ']': ['triUR', 2], '[': ['triUL', 2] };
+let softShapes = false;   // chapter 1: the triangles break with one hit
 function makeBrick(ch, c, y, row) {
   if (SHAPED[ch]) {
     const [shape, hp0] = SHAPED[ch];
@@ -197,6 +198,8 @@ function makeBrick(ch, c, y, row) {
   const x = MARGIN + c * (BW + GAP);
   const br = { x, baseX: x, y, w: BW, h: BH, hp, kind, inf, armor, row, col: c, flash: 0, dead: false };
   if (ch === '?') br.mark = '?';
+  if (kind === 'exp') br.shape = 'hex';   // the explosive is a hexagon
+  if (inf) br.shape = 'dia';             // the virus is a diamond
   return br;
 }
 
@@ -1048,8 +1051,8 @@ export class Game {
       }
     }
     if (m === 'viral') {
-      if (on) { for (const br of pick(1)) { br.inf = true; br.hp = Math.max(br.hp, 2); br.flash = 1; } this.viralT = 4.2; }
-      else for (const br of this.bricks) br.inf = false;
+      if (on) { for (const br of pick(1)) { br.inf = true; br.shape = 'dia'; br.hp = Math.max(br.hp, 2); br.flash = 1; } this.viralT = 4.2; }
+      else for (const br of this.bricks) if (br.inf) { br.inf = false; if (br.shape === 'dia') delete br.shape; }
     }
     if (m === 'armor') {
       if (on) for (const br of pick(4)) { br.armor = true; br.upd = true; br.hp = Math.max(br.hp, 2); br.flash = 1; }
@@ -1579,7 +1582,7 @@ export class Game {
       if (y + BH > this.dangerY - 120) continue;
       if (this.bricks.some((b) => !b.dead && b.row === r && col >= b.col && col < b.col + (b.span || 1))) continue;
       const step = dc * (BW + GAP);
-      this.bricks.push({ x: src.x + step, baseX: src.baseX + step, y, w: BW, h: BH, hp: 1, kind: 'n', inf: false, row: r, col, flash: 1, dead: false });
+      this.bricks.push({ x: src.x + step, baseX: src.baseX + step, y, w: BW, h: BH, hp: 1, kind: 'n', shape: 'dia', inf: false, row: r, col, flash: 1, dead: false });   // the virus spreads diamonds
       if (this.endless && r < this.endless.rowTop) { this.endless.rowTop = r; this.endless.rowY = Math.min(this.endless.rowY, y); }
       this.alive++;
       if (!this.boss && this.mechs.includes('slide')) {
@@ -1597,7 +1600,7 @@ export class Game {
     const list = this.bricks.filter((b) => b.row >= 100 && !b.dead && !b.inf && !b.mark);
     if (!list.length) return;
     const br = list[Math.floor(Math.random() * list.length)];
-    br.inf = true; br.hp = Math.max(br.hp, 2); br.flash = 1;
+    br.inf = true; if (!br.shape && br.w === BW) br.shape = 'dia'; br.hp = Math.max(br.hp, 2); br.flash = 1;
     this.ring(br.x + br.w / 2, br.y + br.h / 2, 90);
   }
 
@@ -2935,7 +2938,7 @@ export class Game {
       c.globalAlpha = 1;
       if (br.inf) {   // CONTÁGIO: a pulsing virus mark
         c.strokeStyle = c.fillStyle = WHITE; c.lineWidth = 1.6;
-        drawVirus(c, br.x + br.w / 2, br.y + br.h / 2, 11.5 + Math.sin(this.t * 6 + br.col) * 1.2, this.t * 0.8);
+        drawVirus(c, br.x + br.w / 2, br.y + br.h / 2, (br.shape === 'dia' ? 9 : 11.5) + Math.sin(this.t * 6 + br.col) * 1.2, this.t * 0.8);
       }
       if (br.armor) {   // BLINDAGEM: a bright plate on the underside
         const yb = br.y + br.h - 4;
@@ -2946,15 +2949,12 @@ export class Game {
         c.fillStyle = rgba(col, 0.9);
         for (const fx of [0.22, 0.5, 0.78]) { c.beginPath(); c.arc(br.x + br.w * fx, yb, 1.8, 0, TAU); c.fill(); }
       }
-      if (br.kind === 'exp') {   // REAÇÃO: a pulsing glow and an X
+      if (br.kind === 'exp') {   // REAÇÃO: the hexagon glows
         c.globalCompositeOperation = 'lighter';
         c.globalAlpha = 0.25 + 0.25 * Math.sin(this.t * 6 + br.col);
         drawSprite(c, s, br.x, br.y);
         c.globalAlpha = 1;
         c.globalCompositeOperation = 'source-over';
-        const cx = br.x + br.w / 2, cy = br.y + br.h / 2, d = Math.min(9, br.h * 0.3);
-        c.beginPath(); c.moveTo(cx - d, cy - d); c.lineTo(cx + d, cy + d); c.moveTo(cx + d, cy - d); c.lineTo(cx - d, cy + d);
-        neonStroke(c, WHITE, bc, 2.6, cx - d, cy, cx + d, cy, 0.7);
       }
       if (br.mark && !this.tutorial) {   // ? brick: a capsule inside
         c.globalAlpha = 0.85 + 0.15 * Math.sin(this.t * 5 + br.col);

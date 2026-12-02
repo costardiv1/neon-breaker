@@ -185,12 +185,12 @@
 185	PORTALI
 186	Entri da un portale, esci dall'altro.
 187	REAZIONE
-188	I blocchi con la X fanno esplodere i vicini.
+188	Gli esagoni fanno esplodere i vicini.
 189	FASE
 190	Il disco attraversa i blocchi tratteggiati.
 191	I blocchi scendono. Non farli toccare la linea.
 192	CONTAGIO
-193	Il virus crea blocchi intorno a sé. Distruggilo per primo.
+193	Il rombo col virus sparge rombi intorno. Rompilo per primo.
 194	PERDITA
 195	Le bande respingono il disco. Colpisci la goccia per abbatterle.
 196	CORAZZA
@@ -199,9 +199,9 @@
 199	Ogni # s IL SISTEMA cambia la meccanica del livello. La barra in alto mostra la prossima.
 200	PERIFERIA
 201	Colpisci il nucleo quando l'iride si apre.
-202	MONOLOCALE
-203	GATTO
-204	RAZZO
+202	CORTILE
+203	STRADA STERRATA
+204	TERRAZZO
 205	CAPOLINEA
 206	Colpisci il nucleo dall'apertura dell'anello.
 207	ORA SINGOLA

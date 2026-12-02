@@ -185,12 +185,12 @@
 185	PORTALE
 186	In ein Portal hinein, aus dem anderen heraus.
 187	KETTENREAKTION
-188	Blöcke mit X sprengen ihre Nachbarn.
+188	Sechsecke sprengen ihre Nachbarn.
 189	PHASE
 190	Die Scheibe fliegt durch gestrichelte Blöcke.
 191	Die Blöcke sinken. Lass sie die Linie nicht berühren.
 192	ANSTECKUNG
-193	Das Virus baut Blöcke um sich herum. Zerstör es zuerst.
+193	Die Raute mit Virus verbreitet Rauten um sich. Zerstöre sie zuerst.
 194	LECK
 195	Balken werfen die Scheibe zurück. Triff den Tropfen, um sie zu stürzen.
 196	PANZERUNG
@@ -199,9 +199,9 @@
 199	Alle # s tauscht DAS SYSTEM die Mechanik des Levels. Der Balken oben zeigt die nächste.
 200	VORORT
 201	Triff den Kern, wenn sich die Iris öffnet.
-202	KLEINE WOHNUNG
-203	KATZE
-204	RAKETE
+202	HINTERHOF
+203	FELDWEG
+204	DACHTERRASSE
 205	ENDSTATION
 206	Triff den Kern durch die Lücke im Ring.
 207	STUNDENTARIF

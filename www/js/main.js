@@ -992,7 +992,7 @@ function renderPerks(c, now) {
   }
   if (!platMsg(c, now, H - 232)) {
     c.font = `500 13px ${BODY_FONT}`; c.fillStyle = 'rgba(255,255,255,0.5)'; c.textAlign = 'center';
-    c.fillText(perkKind ? 'Equipe 1 passivo: ele vale o tempo todo.' : 'Equipe 1 ativo: ele carrega quebrando blocos.', cx, H - 232);
+    c.fillText(platBack === 'restart' ? 'VOLTAR: DESFAZ AS TROCAS  ·  RECOMEÇAR: A FASE COMEÇA DE NOVO COM ELAS' : perkKind ? 'Equipe 1 passivo: ele vale o tempo todo.' : 'Equipe 1 ativo: ele carrega quebrando blocos.', cx, H - 232);
   }
 }
 
@@ -1225,7 +1225,7 @@ function renderPlatScreen(c, now) {
   const k = col();
   if (platTab === 0) markShapesSeen();
   neonTitle(c, 'BREAKERS', W / 2, safeTop + 66, 44, k, k, 10);
-  if (platBack === 'restart') {
+  if (platBack === 'restart' && platTab !== PERK_TAB) {   // on PERKS the buttons sit here: the hint takes the line above them
     glowText(c, 'VOLTAR: DESFAZ AS TROCAS', W / 2, H - 176, 12, rgba('#ffffff', 0.75), k, 'center', 700, 3);
     glowText(c, 'RECOMEÇAR: A FASE COMEÇA DE NOVO COM ELAS', W / 2, H - 154, 12, rgba('#ffffff', 0.75), k, 'center', 700, 3);
   }
@@ -1295,9 +1295,9 @@ function renderPlatScreen(c, now) {
     glowText(c, 'BLOQUEADO', W / 2, y + 96, 16, rgba(k, 0.9), k, 'center', 700, 6);
     glowText(c, key === 'shape' ? shapeNeed(i) + ' PARA LIBERAR' : '★ ' + starsTotal() + ' / ' + starNeed(key, i), W / 2, y + 126, key === 'shape' ? 13 : 16, '#ffffff', k, 'center', 500, 3);
   }
-  if (!platMsg(c, now, y + 200) && key !== 'shape') {
+  if (!platMsg(c, now, y + 218) && key !== 'shape') {   // below the COMPRAR button
     c.font = `500 14px ${BODY_FONT}`; c.fillStyle = 'rgba(255,255,255,0.6)'; c.textAlign = 'center';
-    c.fillText('Moedas caem dos blocos de vez em quando. Pegue com a plataforma.', W / 2, y + 200);
+    c.fillText('Moedas caem dos blocos de vez em quando. Pegue com a plataforma.', W / 2, y + 218);
   }
 }
 
