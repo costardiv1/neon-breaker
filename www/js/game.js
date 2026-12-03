@@ -1,4 +1,4 @@
-import { view, TAU, rgba, mix, roundRectPath, neonStroke, makeSprite, drawSprite, glowText, neonTitle, drawVirus, drawHeart } from './render.js';
+import { view, TAU, rgba, mix, roundRectPath, neonStroke, makeSprite, drawSprite, glowText, neonTitle, drawVirus, drawBomb, drawHeart } from './render.js';
 import { getStage, stageLabel, MECHS, TOTAL_STAGES, worldStart, worldCount, WORLDS, getBonus, bonusIndex, getSecret, nightmareStage, dailyStage } from './levels.js';
 import { SHAPES, drawPlatform, hitTransform, paletteColors, samplePal, shapePoints } from './platform.js';
 import { createBoss, collideRect } from './boss.js';
@@ -2955,6 +2955,8 @@ export class Game {
         drawSprite(c, s, br.x, br.y);
         c.globalAlpha = 1;
         c.globalCompositeOperation = 'source-over';
+        c.strokeStyle = c.fillStyle = WHITE; c.lineWidth = 2;   // and carries a bomb
+        drawBomb(c, br.x + br.w / 2 - 4, br.y + br.h / 2 + 2, 8.5, 0.5 + 0.5 * Math.sin(this.t * 14 + br.col));
       }
       if (br.mark && !this.tutorial) {   // ? brick: a capsule inside
         c.globalAlpha = 0.85 + 0.15 * Math.sin(this.t * 5 + br.col);

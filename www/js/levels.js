@@ -87,7 +87,7 @@ export const WORLDS = [
         '33.222.33',
         '.2222222.',
         '111111111',
-        '.1111111.',
+        '/1111111\\',
       ] },
     ],
   },
@@ -98,13 +98,14 @@ export const WORLDS = [
       text: 'Acerte o olho quando ele abrir.' },
     stages: [
       { name: 'EXPEDIENTE', also: ['slide'], rows: [
-        '222222222',
-        '111111111',
-        '.1.1.1.1.',
+        '22.222.22',
+        '11.111.11',
+        '22.222.22',
+        '/1.111.1\\',
       ] },
       { name: 'META DO TRIMESTRE', rows: [
-        '........3',
-        '.......33',
+        '.......]3',
+        '......]33',
         '.....2222',
         '...222222',
         '.11111111',
@@ -114,12 +115,12 @@ export const WORLDS = [
         'X2222222X',
         '.1111111.',
         'X.222222X',
-        '..11111..',
+        './11111\\.',
       ] },
       { name: 'BANCO DE HORAS', also: ['slide'], rows: [
         '3X33333X3',
         '222222222',
-        '.1111111.',
+        '/1111111\\',
         '1.1.1.1.1',
       ] },
     ],
@@ -142,14 +143,14 @@ export const WORLDS = [
         '111111111',
         '.2222222.',
         '111111111',
-        '..2...2..',
+        './2...2\\.',
       ] },
       { name: 'TRÊS DA MANHÃ', also: ['descent'], rows: [
         'X2222222X',
         '.1111111.',
         '3.33333.3',
         '.1111111.',
-        '..22.22..',
+        './22.22\\.',
       ] },
       { name: 'CAFÉ FRIO', rows: [
         '.3333333.',
@@ -170,12 +171,12 @@ export const WORLDS = [
         '.2222222.',
         '.1111111.',
         '22E222E22',
-        '.1111111.',
+        '/1111111\\',
       ] },
       { name: 'GOTO', portals: [[0.12, 0.6, 0.88, 0.12], [0.88, 0.6, 0.12, 0.12]], rows: [
         '333.E.333',
         '111111111',
-        '.22222.2.',
+        '/22222.2\\',
         '111111111',
       ] },
       { name: 'COMMIT', also: ['descent'], portals: [[0.5, 0.62, 0.5, 0.1]], rows: [
@@ -183,14 +184,14 @@ export const WORLDS = [
         '.1111111.',
         'X.33333.X',
         '.1111111.',
-        '..2E2E2..',
+        './2E2E2\\.',
       ] },
       { name: 'DEPLOY', portals: [[0.2, 0.5, 0.8, 0.5]], rows: [
         'E3333333E',
         '.2222222.',
         'X.11111.X',
         '.2222222.',
-        '..1E1E1..',
+        './1E1E1\\.',
       ] },
     ],
   },
@@ -204,27 +205,27 @@ export const WORLDS = [
         '..22222..',
         '.1111111.',
         '.E..V..E.',
-        '.1111111.',
+        '/1111111\\',
       ] },
       { name: 'CORRENTE', portals: [[0.14, 0.45, 0.86, 0.45]], rows: [
         'V.......V',
         '.2222222.',
         '..11111..',
-        '.2222222.',
+        '/2222222\\',
         '....V....',
       ] },
       { name: 'TRENDING', also: ['slide'], rows: [
         '3.3.V.3.3',
         '.2222222.',
         'V.......V',
-        '.1111111.',
+        '/1111111\\',
         '.E2...2E.',
       ] },
       { name: 'MIL CÓPIAS', also: ['descent'], rows: [
         'X..V.V..X',
         '.2222222.',
         '.V.....V.',
-        '.1111111.',
+        '/1111111\\',
         '...E.E...',
       ] },
     ],
@@ -239,7 +240,7 @@ export const WORLDS = [
         '222222222',
         '.1111111.',
         '222222222',
-        '.111L111.',
+        '/111L111\\',
       ] },
       { name: 'TARJA PRETA', bars: 2, rows: [
         '3.33333.3',
@@ -253,7 +254,7 @@ export const WORLDS = [
         '.2222222.',
         '..11111..',
         '.2222222.',
-        'L.1E1E1..',
+        'L.1E1E1\\.',
       ] },
       { name: 'ESPELHO', bars: 2, rows: [
         '33.333.33',
@@ -261,7 +262,7 @@ export const WORLDS = [
         '.1111111.',
         'X.22L22.X',
         '.1111111.',
-        '..22.22..',
+        './22.22\\.',
       ] },
     ],
   },
@@ -274,13 +275,13 @@ export const WORLDS = [
       { name: 'MUTIRÃO', also: ['descent'], rows: [
         '..22222..',
         '.BBBBBBB.',
-        '.1111111.',
+        '/1111111\\',
         '..1...1..',
       ] },
       { name: 'RÁDIO PIRATA', also: ['slide'], rows: [
         '2.2.2.2.2',
         'BB.BBB.BB',
-        '.2222222.',
+        '/2222222\\',
         'B.11111.B',
         '..1.1.1..',
       ] },
@@ -289,13 +290,13 @@ export const WORLDS = [
         '.BBB.BBB.',
         '.2222222.',
         '..V...V..',
-        '.BB...BB.',
+        '/BB...BB\\',
       ] },
       { name: 'PONTO DE ENCONTRO', bars: 1, rows: [
         '3B3B3B3B3',
         '.22EEE22.',
         'B.2E2E2.B',
-        '.1111111.',
+        '/1111111\\',
         'BB..L..BB',
       ] },
     ],
@@ -317,13 +318,13 @@ export const WORLDS = [
         '.BBBBBBB.',
         '222222222',
         '.1.1.1.1.',
-        '..2...2..',
+        './2...2\\.',
       ] },
       { name: 'ANDAR 99', wells: [[0.5, 0.4]], orbit: true, portals: [[0.12, 0.7, 0.88, 0.7]], rows: [
         'X3333333X',
         '.2222222.',
         '..11111..',
-        '.2222222.',
+        '/2222222\\',
         '...E.E...',
       ] },
       { name: 'COBERTURA', wells: [[0.3, 0.5], [0.7, 0.5]], rows: [
@@ -332,7 +333,7 @@ export const WORLDS = [
         '3V22E22V3',
         '.1111111.',
         'X.2E2E2.X',
-        '..1...1..',
+        './1...1\\.',
       ] },
     ],
   },
@@ -346,14 +347,14 @@ export const WORLDS = [
         'X4444444X',
         '.3333333.',
         '222222222',
-        '.1111111.',
+        '/1111111\\',
         '..1.1.1..',
       ] },
       { name: 'BACKUP', pool: ['phase', 'armor', 'viral'], rows: [
         '333333333',
         '2.2E2E2.2',
         '222222222',
-        '.1111111.',
+        '/1111111\\',
         '1.1.1.1.1',
       ] },
       { name: 'KERNEL', pool: ['censor', 'gravity', 'armor', 'portals'], rows: [
@@ -361,7 +362,7 @@ export const WORLDS = [
         '.3333333.',
         'X2E222E2X',
         '.2222222.',
-        '..11111..',
+        './11111\\.',
       ] },
       { name: 'ROOT', pool: ['slide', 'gravity', 'phase', 'descent', 'portals'], rows: [
         '4.44444.4',
@@ -369,7 +370,7 @@ export const WORLDS = [
         '3.2E2E2.3',
         '222222222',
         '.1111111.',
-        '.221E122.',
+        '/221E122\\',
       ] },
     ],
   },
@@ -470,7 +471,8 @@ const EXTRA_ROWS = 3, MAX_ROWS = 8;
 function growRows(rows, full = false) {
   const out = rows.slice(), n = rows.length, extra = EXTRA_ROWS + (full ? 1 : 0), max = MAX_ROWS + (full ? 1 : 0);
   for (let k = 0; k < extra && out.length < max && n - 2 - k >= 0; k++) {
-    let r = rows[n - 2 - k].replace(/[VL?]/g, '1').replace(/[34]/g, '2');
+    // mirrored: a hanging triangle comes back standing and the other way round
+    let r = rows[n - 2 - k].replace(/[VL?]/g, '1').replace(/[34]/g, '2').replace(/[\/\\\]\[]/g, (ch) => ({ '/': ']', '\\': '[', ']': '/', '[': '\\' })[ch]);
     if (full) r = r.replace(/(?<=[1-4BE])\.(?=[1-4BE])/g, '1');
     out.push(r);
   }
@@ -499,16 +501,16 @@ export function stageShapes(rows) {
 // stars (see the stars in main.js). Each takes the chapter's mechanic to the extreme.
 export const SECRET_NEED = 12;
 export const SECRETS = [
-  { name: 'MURO ALTO', rows: ['444444444', '3.3.3.3.3', '333333333', '2h2h2h2h2', '222222222', '1.1.1.1.1', '111111111'] },
+  { name: 'MURO ALTO', rows: ['444444444', '3.3.3.3.3', '333333333', '212121212', '222222222', '1.1.1.1.1', '111111111'] },
   { name: 'LAG TOTAL', also: ['phase'], rows: ['333333333', '.2222222.', '222222222', '.1111111.', '111111111', '.1111111.', '2.2.2.2.2'] },
-  { name: 'VIRADA DE TURNO', also: ['slide'], rows: ['444444444', 'X3333333X', '333333333', '.2222222.', '222222222', '1111h1111'] },
+  { name: 'VIRADA DE TURNO', also: ['slide'], rows: ['444444444', 'X3333333X', '333333333', '.2222222.', '222222222', '111111111'] },
   { name: 'SONÂMBULO', also: ['slide'], rows: ['/3333333\\', '222222222', '222222222', '222222222', '111111111', '111111111', '1.1.1.1.1'] },
-  { name: 'ESPAGUETE', portals: [[0.12, 0.3, 0.88, 0.7], [0.88, 0.3, 0.12, 0.7], [0.5, 0.15, 0.5, 0.85]], rows: ['3o33333o3', '222222222', 'E.22E22.E', '.1111111.', '111111111'] },
-  { name: 'PANDEMIA', also: ['slide'], rows: ['V.V.V.V.V', '222222222', '.V.....V.', '111111111', '..V...V..', '1o11111o1'] },
+  { name: 'ESPAGUETE', portals: [[0.12, 0.3, 0.88, 0.7], [0.88, 0.3, 0.12, 0.7], [0.5, 0.15, 0.5, 0.85]], rows: ['3E33333E3', '222222222', 'E.22E22.E', '.1111111.', '111111111'] },
+  { name: 'PANDEMIA', also: ['slide'], rows: ['V.V.V.V.V', '222222222', '.V.....V.', '111111111', '..V...V..', '1E11111E1'] },
   { name: 'APAGÃO GERAL', bars: 3, rows: ['3333L3333', '222222222', '.2222222.', '222222222', 'L.11111.L', '111111111'] },
-  { name: 'LINHA DE FRENTE', also: ['descent'], rows: ['BBBBBBBBB', '3B3B3B3B3', 'BBBBBBBBB', '.2222222.', 'B=.BBB=.B', '111111111'] },
-  { name: 'BURACO NEGRO', wells: [[0.25, 0.4], [0.75, 0.4], [0.5, 0.75]], orbit: true, rows: ['4.44444.4', '3333o3333', '.2222222.', '2E22222E2', '111111111'] },
-  { name: 'TELA AZUL', pool: ['slide', 'phase', 'portals', 'gravity', 'armor', 'viral', 'descent'], rows: ['X4444444X', '4o44444o4', '333E3E333', '/2222222\\', 'BBBBBBBBB', '111111111'] },
+  { name: 'LINHA DE FRENTE', also: ['descent'], rows: ['BBBBBBBBB', '3B3B3B3B3', 'BBBBBBBBB', '.2222222.', 'B22BBB22B', '111111111'] },
+  { name: 'BURACO NEGRO', wells: [[0.25, 0.4], [0.75, 0.4], [0.5, 0.75]], orbit: true, rows: ['4.44444.4', '3333E3333', '.2222222.', '2E22222E2', '111111111'] },
+  { name: 'TELA AZUL', pool: ['slide', 'phase', 'portals', 'gravity', 'armor', 'viral', 'descent'], rows: ['X4444444X', '4E44444E4', '333E3E333', '/2222222\\', 'BBBBBBBBB', '111111111'] },
 ];
 export function getSecret(w) {
   const world = WORLDS[w], st = SECRETS[w];

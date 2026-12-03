@@ -2,7 +2,7 @@
 // drawDemo(c, key, x, y, w, h, t, k) draws a tiny scene inside the box: a
 // mechanic, a perk, a capsule or a step of the tutorial, so the card can
 // show how it works instead of explaining it in a long text.
-import { view, TAU, rgba, roundRectPath, neonStroke, drawSprite, glowText, drawVirus } from './render.js';
+import { view, TAU, rgba, roundRectPath, neonStroke, drawSprite, glowText, drawVirus, drawBomb } from './render.js';
 import { dropSprite, drawAbilityIcon, drawChipIcon, coinSprite, brickSprite, BRICK_W, BRICK_H } from './game.js';
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -48,6 +48,7 @@ function brick(c, k, x, y, w, h, o = {}) {
     c.moveTo(x + w / 2 - 7, y + h / 2 - 7); c.lineTo(x + w / 2 + 7, y + h / 2 + 7);
     c.moveTo(x + w / 2 + 7, y + h / 2 - 7); c.lineTo(x + w / 2 - 7, y + h / 2 + 7); c.stroke();
   }
+  if (o.hex) { c.strokeStyle = '#ffffff'; c.fillStyle = '#ffffff'; c.lineWidth = 2; drawBomb(c, x + w / 2 - h * 0.08, y + h / 2 + 1, h * 0.21); }
   if (o.armor) { c.fillStyle = '#ffffff'; c.fillRect(x + 4, y + h - 5, w - 8, 4); }
   if (o.virus) { c.strokeStyle = '#ffffff'; c.fillStyle = '#ffffff'; c.lineWidth = 1.6; drawVirus(c, x + w / 2, y + h / 2, h * (o.dia ? 0.55 : 0.8), o.rot || 0); }
   if (o.leak) {

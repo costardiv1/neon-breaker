@@ -137,6 +137,19 @@ export function glowText(c, text, x, y, size, fill, glow, align = 'center', weig
   c.restore();
 }
 
+// REAÇÃO: a bomb, a round body with a fuse and a spark (s = body radius, sp = spark 0..1).
+// Uses the current strokeStyle / fillStyle / lineWidth.
+export function drawBomb(c, x, y, s, sp = 1) {
+  c.beginPath(); c.arc(x, y + s * 0.15, s, 0, TAU); c.fill();
+  c.fillRect(x + s * 0.35, y - s * 0.95, s * 0.55, s * 0.5);   // the cap
+  c.beginPath(); c.moveTo(x + s * 0.62, y - s * 0.95);
+  c.quadraticCurveTo(x + s * 0.9, y - s * 1.6, x + s * 1.45, y - s * 1.35); c.stroke();   // the fuse
+  const r = s * (0.28 + 0.22 * sp), fx = x + s * 1.5, fy = y - s * 1.38;
+  c.beginPath();
+  for (let q = 0; q < 4; q++) { const a = (q * TAU) / 8; c.moveTo(fx - Math.cos(a) * r, fy - Math.sin(a) * r); c.lineTo(fx + Math.cos(a) * r, fy + Math.sin(a) * r); }
+  c.stroke();   // the spark
+}
+
 // CONTÁGIO: a virus, a round body with knobbed spikes (s = outer radius).
 // Uses the current strokeStyle / fillStyle / lineWidth.
 export function drawVirus(c, x, y, s, rot = 0) {

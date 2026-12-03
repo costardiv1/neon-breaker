@@ -2,6 +2,27 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.17.0 (03/12/2026)
+
+- [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas".
+- [x] Os ? sorteados nunca caem num bloco de formato. *(testado pelo Claude)*
+- [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer.
+- [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes.
+- [ ] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero.
+- [x] No mapa, a nota e as estrelas da fase na borda não passam por cima do painel. *(testado pelo Claude)*
+- [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)*
+- [ ] Os blocos novos não mostram cartão.
+- [x] PERFURAR acaba em 5 s; no capítulo 1 é 10% das cápsulas boas. *(testado pelo Claude)*
+- [x] As 50 fases e as 10 secretas só têm triângulos, hexágonos explosivos e losangos com vírus, sem bloco sobreposto. *(testado pelo Claude)*
+- [ ] O hexágono explode os vizinhos e o losango com vírus espalha losangos; dá para reconhecer os dois.
+- [ ] O capítulo 1 (QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL) está como antes.
+- [ ] Na pausa, o aviso do VOLTAR e RECOMEÇAR não passa por cima dos botões dos perks.
+- [x] As 50 fases e as 10 secretas carregam sem erro; toda fase do capítulo 3 em diante e a 2-4 têm triângulo; as secretas não têm mais buracos. *(testado pelo Claude)*
+- [x] 40 segundos de jogo simulado em 14 fases com triângulos e hexágonos, sem erro. *(testado pelo Claude)*
+- [ ] O hexágono com a bomba dá para reconhecer de longe como o bloco que explode.
+- [ ] A 3-1 (EXPEDIENTE) não lembra mais a 2-1.
+- [ ] Os triângulos nas bordas das fases fazem sentido e desviam o disco de um jeito divertido.
+
 ## 1.16.0 (01/12/2026)
 
 - [x] As 50 fases, as 10 secretas, o PESADELO, 5 dias do DESAFIO DO DIA, o INFINITO, o 1x1 e o FIGHTERS rodam sem erro, e nenhum bloco fica sobreposto. *(testado pelo Claude)*
@@ -16,19 +37,6 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] O DESAFIO DO DIA muda no dia seguinte.
 - [ ] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria.
 - [ ] Em inglês, os textos novos aparecem traduzidos.
-- [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas". *(subiu sem atualizar)*
-- [x] Os ? sorteados nunca caem num bloco de formato. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer. *(subiu sem atualizar)*
-- [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes. *(subiu sem atualizar)*
-- [ ] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero. *(subiu sem atualizar)*
-- [x] No mapa, a nota e as estrelas da fase na borda não passam por cima do painel. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] Os blocos novos não mostram cartão. *(subiu sem atualizar)*
-- [x] PERFURAR acaba em 5 s; no capítulo 1 é 10% das cápsulas boas. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [x] As 50 fases e as 10 secretas só têm triângulos, hexágonos explosivos e losangos com vírus, sem bloco sobreposto. *(testado pelo Claude)* *(subiu sem atualizar)*
-- [ ] O hexágono explode os vizinhos e o losango com vírus espalha losangos; dá para reconhecer os dois. *(subiu sem atualizar)*
-- [ ] O capítulo 1 (QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL) está como antes. *(subiu sem atualizar)*
-- [ ] Na pausa, o aviso do VOLTAR e RECOMEÇAR não passa por cima dos botões dos perks. *(subiu sem atualizar)*
 
 ## 1.15.2 (01/12/2026)
 

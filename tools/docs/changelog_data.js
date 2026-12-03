@@ -1,6 +1,31 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.17.0', date: '03/12/2026', title: 'Blocos com função',
+    added: [
+      'Cada formato de bloco tem uma função: o TRIÂNGULO desvia o disco para o lado (2 batidas, 1 no capítulo 1), o HEXÁGONO é o bloco que explode, com o desenho de uma bomba, e o LOSANGO é o vírus, que espalha losangos em volta.',
+      'Triângulos nas fases: 2 na 2-4 (CORUJÃO) e pelo menos um par em cada fase do capítulo 3 em diante. Na META DO TRIMESTRE eles formam a linha do gráfico subindo.',
+      '1x1 contra a IA com 3 níveis, FÁCIL, NORMAL e DIFÍCIL, cada um com o seu recorde.',
+    ],
+    changed: [
+      'MEIO BLOCO, BARRA e PINO saíram do jogo, e o bloco com X virou o HEXÁGONO.',
+      'Todos os blocos, formatos e explosivos na cor do tema.',
+      'Os blocos de formato não têm mais cartão de tutorial.',
+      'A fase 3-1 (EXPEDIENTE) foi redesenhada, com colunas de baias e corredores, para não ficar parecida com a 2-1.',
+      'Na parte de baixo das fases, que repete a de cima espelhada, os triângulos também ficam espelhados.',
+      'PERFURAR dura 5 s em vez de 8, e no capítulo 1 aparece bem menos.',
+      'Itens bloqueados por estrelas mostram quantas você tem e quantas pede, como "★ 36 / 150".',
+      'BREAKERS na pausa: VOLTAR desfaz as trocas e a fase continua; RECOMEÇAR usa as trocas e a fase começa do zero.',
+      'NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".',
+    ],
+    fixed: [
+      'O bloco ? não cai mais em triângulo ou outro formato, onde o ? ficava para fora do bloco.',
+      'No mapa, a pontuação e as estrelas das fases não passam mais por cima do painel do capítulo.',
+      'Algumas fases secretas tinham buracos no lugar de blocos antigos; agora eles são blocos normais e hexágonos.',
+      'Na pausa, o aviso do VOLTAR e do RECOMEÇAR não passa mais por cima dos botões dos perks.',
+    ],
+  },
+  {
     v: '1.16.0', date: '01/12/2026', title: 'Estrelas, segredos e pesadelos',
     added: [
       'Estrelas: cada fase e cada chefão dá até 3, uma por passar, uma por passar sem perder vida e uma por passar dentro do tempo. A tela LIMPO mostra o que cada uma pede, o mapa mostra as estrelas de cada fase e o total (até 150). As fases já vencidas começam com 1 estrela.',
@@ -8,27 +33,16 @@ module.exports = [
       'Cosméticos de estrela: o rastro COMETA (50 estrelas), o emblema ESTRELA (100) e o disco DOURADO (150).',
       'MODO PESADELO, depois de zerar: as 50 fases com uma mecânica a mais, blocos mais fortes e chefões que já começam na fúria. O botão fica no canto do mapa, e o progresso é separado.',
       'DESAFIO DO DIA: uma fase nova a cada dia, igual para todo mundo, com duas mecânicas sorteadas. A primeira vitória do dia vale 20 moedas.',
-      'Blocos de outros formatos, cada um com uma função: o TRIÂNGULO (pendurado ou de pé) desvia o disco para o lado, o HEXÁGONO é o bloco que explode (no lugar do bloco com X) e o LOSANGO é o vírus, que espalha losangos em volta.',
+      'Blocos de outros formatos: MEIO BLOCO, BARRA (duas casas, 3 batidas), TRIÂNGULO (desvia o disco para o lado) e PINO (rebate como fliperama), cada um com um cartão na primeira vez.',
       'Perk passivo AMPULHETA: os poderes duram até 60% mais e as desvantagens até 50% menos.',
       'Botão BREAKERS na pausa: troca o visual e os perks sem sair da fase.',
       'NEON FIGHTERS: toque duplo em qualquer lugar solta a ONDA DE CHOQUE.',
-      '1x1 contra a IA com 3 níveis, FÁCIL, NORMAL e DIFÍCIL, cada um com o seu recorde.',
     ],
     changed: [
       'A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.',
       'PERFURAR já aparece desde o capítulo 1.',
-      'NEON FIGHTERS: na abertura, a linha "o breaker virou nave" agora é "o breaker ganhou asas".',
-      'Os triângulos pedem 2 batidas (1 no capítulo 1).',
-      'Os blocos de formato novos não têm mais cartão de tutorial.',
-      'PERFURAR dura 5 s em vez de 8, e no capítulo 1 aparece bem menos.',
-      'Itens bloqueados por estrelas mostram quantas você tem e quantas pede, como "★ 36 / 150".',
-      'BREAKERS na pausa: VOLTAR desfaz as trocas e a fase continua; RECOMEÇAR usa as trocas e a fase começa do zero.',
-      'Todos os blocos, formatos e explosivos na cor do tema.',
     ],
-    fixed: [
-      'O bloco ? não cai mais em triângulo ou outro formato, onde o ? ficava para fora do bloco.',
-      'No mapa, a pontuação e as estrelas das fases não passam mais por cima do painel do capítulo.',
-    ],
+    fixed: [],
   },
   {
     v: '1.15.2', date: '01/12/2026', title: 'O CENSOR e as moedas',
