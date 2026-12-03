@@ -2,6 +2,11 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.17.1 (03/12/2026)
+
+- [x] A 1-3 abre sem erro, com a caixa d'água, a laje e as colunas. *(testado pelo Claude)*
+- [ ] A 1-3 (LAJE) não lembra mais a 1-2 (RUA DE TERRA) e é divertida de jogar.
+
 ## 1.17.0 (03/12/2026)
 
 - [ ] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas".

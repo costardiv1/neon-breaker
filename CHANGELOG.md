@@ -2,6 +2,12 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.17.1] · 03/12/2026 · A laje
+
+### Alterado
+
+- A fase 1-3 (LAJE) foi redesenhada: caixa d'água em cima, a laje inteira, colunas embaixo e outra laje. Antes ela era um zigue-zague quase igual ao da 1-2.
+
 ## [1.17.0] · 03/12/2026 · Blocos com função
 
 ### Adicionado

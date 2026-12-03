@@ -1,6 +1,14 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.17.1', date: '03/12/2026', title: 'A laje',
+    added: [],
+    changed: [
+      'A fase 1-3 (LAJE) foi redesenhada: caixa d\'água em cima, a laje inteira, colunas embaixo e outra laje. Antes ela era um zigue-zague quase igual ao da 1-2.',
+    ],
+    fixed: [],
+  },
+  {
     v: '1.17.0', date: '03/12/2026', title: 'Blocos com função',
     added: [
       'Cada formato de bloco tem uma função: o TRIÂNGULO desvia o disco para o lado (2 batidas, 1 no capítulo 1), o HEXÁGONO é o bloco que explode, com o desenho de uma bomba, e o LOSANGO é o vírus, que espalha losangos em volta.',

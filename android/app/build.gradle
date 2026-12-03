@@ -12,8 +12,8 @@ android {
         applicationId "io.github.costardiv1.neonbreaker"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11700   // 1.15.0 -> 11500 and 11501, 1.15.1 -> 11502, 1.15.2 -> 11503, 1.16.0 -> 11600, 1.17.0 -> 11700; must go up with every upload
-        versionName "1.17.0"
+        versionCode 11701   // 1.15.0 -> 11500 and 11501, 1.15.1 -> 11502, 1.15.2 -> 11503, 1.16.0 -> 11600, 1.17.0 -> 11700, 1.17.1 -> 11701; must go up with every upload
+        versionName "1.17.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
