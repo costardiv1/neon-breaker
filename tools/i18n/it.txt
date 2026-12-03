@@ -633,3 +633,28 @@
 633	ROMBO
 634	Le quattro facce inclinate mandano il disco di lato.
 635	Regge tre colpi e fa rimbalzare il disco con angoli nuovi.
+636	GENNAIO
+637	FEBBRAIO
+638	MARZO
+639	APRILE
+640	MAGGIO
+641	GIUGNO
+642	LUGLIO
+643	AGOSTO
+644	SETTEMBRE
+645	OTTOBRE
+646	NOVEMBRE
+647	DICEMBRE
+648	DOM
+649	LUN
+650	MAR
+651	MER
+652	GIO
+653	VEN
+654	SAB
+655	✓ SUPERATO
+656	▶ GUARDA UNA PUBBLICITÀ PER GIOCARE
+657	Oggi vale # monete; un giorno passato, #.
+658	Un livello nuovo ogni giorno, uguale per tutti.
+659	GIORNI SUPERATI
+660	OGGI

@@ -633,3 +633,28 @@ ESCOLHA O NÍVEL DA IA
 LOSANGO
 As quatro faces inclinadas mandam o disco para os lados.
 Aguenta três batidas e rebate o disco em ângulos novos.
+JANEIRO
+FEVEREIRO
+MARÇO
+ABRIL
+MAIO
+JUNHO
+JULHO
+AGOSTO
+SETEMBRO
+OUTUBRO
+NOVEMBRO
+DEZEMBRO
+DOM
+SEG
+TER
+QUA
+QUI
+SEX
+SÁB
+✓ VENCIDO
+▶ ASSISTA UM ANÚNCIO PARA JOGAR
+Hoje vale # moedas; um dia passado, #.
+Uma fase nova a cada dia, igual para todo mundo.
+DIAS VENCIDOS
+HOJE

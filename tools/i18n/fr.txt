@@ -633,3 +633,28 @@
 633	LOSANGE
 634	Ses quatre faces inclinées envoient le disque sur les côtés.
 635	Encaisse trois coups et renvoie le disque sous de nouveaux angles.
+636	JANVIER
+637	FÉVRIER
+638	MARS
+639	AVRIL
+640	MAI
+641	JUIN
+642	JUILLET
+643	AOÛT
+644	SEPTEMBRE
+645	OCTOBRE
+646	NOVEMBRE
+647	DÉCEMBRE
+648	DIM
+649	LUN
+650	MAR
+651	MER
+652	JEU
+653	VEN
+654	SAM
+655	✓ RÉUSSI
+656	▶ REGARDE UNE PUB POUR JOUER
+657	Aujourd'hui vaut # pièces ; un jour passé, #.
+658	Un nouveau niveau chaque jour, le même pour tous.
+659	JOURS RÉUSSIS
+660	AUJ.

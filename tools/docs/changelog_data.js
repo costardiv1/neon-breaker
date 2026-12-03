@@ -1,6 +1,18 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.18.0', date: '03/12/2026', title: 'O calendário do desafio',
+    added: [
+      'O DESAFIO DO DIA virou um calendário do mês. Hoje é de graça e vale 20 moedas; um dia passado abre com um anúncio (uma vez, depois fica aberto) e vale 10 moedas. Os dias vencidos ganham um ✓, e as setas mostram os meses anteriores.',
+    ],
+    changed: [
+      'A fase do dia agora é criada do zero, com faixas de formatos diferentes, triângulos nos cantos, hexágonos, vírus e duas mecânicas sorteadas. Ela nunca se repete e é igual para todo mundo.',
+    ],
+    fixed: [
+      'RESETAR PROGRESSO agora também apaga as estrelas, as fases secretas, o desafio do dia e o modo pesadelo.',
+    ],
+  },
+  {
     v: '1.17.1', date: '03/12/2026', title: 'A laje',
     added: [],
     changed: [

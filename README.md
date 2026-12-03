@@ -7,7 +7,7 @@
 **Um quebra-blocos minimalista em neon, feito para o celular.**
 Rebata o disco, atravesse os capítulos de uma cidade cibernética e derrube O SISTEMA.
 
-![versão](https://img.shields.io/badge/vers%C3%A3o-1.17.1-00e5ff?style=for-the-badge)
+![versão](https://img.shields.io/badge/vers%C3%A3o-1.18.0-00e5ff?style=for-the-badge)
 
 Jogar no navegador: https://costardiv1.github.io/neon-breaker/
 
@@ -58,7 +58,7 @@ Depois abra **http://localhost:5173**.
 ## Documentação
 
 - [Documentação do jogo (Word)](docs/Neon_Breaker_Documentacao.docx)
-- [Changelog (Word)](docs/CHANGELOG.docx) e [CHANGELOG.md](CHANGELOG.md): da 0.1 alpha até a 1.17.1.
+- [Changelog (Word)](docs/CHANGELOG.docx) e [CHANGELOG.md](CHANGELOG.md): da 0.1 alpha até a 1.18.0.
 
 ## Créditos
 

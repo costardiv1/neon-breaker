@@ -536,21 +536,61 @@ export function nightmareStage(st, index) {
 // ---------- DESAFIO DO DIA ----------
 // A stage made from the date: the same for everyone on that day.
 export function dayKey(d = new Date()) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+// The stage is built from scratch from the date (nothing is stored): the field is split in two
+// or three bands, each drawn with a shape (pyramid, columns, checkerboard, frame, waves...), the
+// left half is mirrored, the hits fade from the top down, and the special bricks go where they
+// make sense: triangles on the outer corners, hexagons inside the wall, the virus in the middle.
+const DAILY_SHAPES = [
+  (r, c, n) => true,                                        // full
+  (r, c, n) => c >= 4 - Math.floor(((r + 1) * 5) / n),      // pyramid
+  (r, c, n) => c >= Math.floor((r * 5) / n),                // upside-down pyramid
+  (r, c) => c % 2 === 0,                                    // columns
+  (r, c) => (r + c) % 2 === 0,                              // checkerboard
+  (r, c, n) => r === 0 || r === n - 1 || c === 0 || (c === 4 && r === n >> 1),   // frame with a core
+  (r, c) => (c + r) % 4 !== 3,                              // diagonal stripes
+  (r, c) => Math.abs(((c + r) % 6) - 3) > 0,                // waves
+  (r, c) => r % 2 === 0 || c === 0 || c === 4,              // ladders
+  (r, c, n) => c !== 2 && c !== 3,                          // three towers
+];
 export function dailyStage(key) {
   let s = key >>> 0;
   const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let k = 0; k < 4; k++) rnd();   // dates next to each other start far apart
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
   const w = 3 + Math.floor(rnd() * 7), world = WORLDS[w];
-  const rows = [], n = 6 + Math.floor(rnd() * 3);
-  for (let r = 0; r < n; r++) {
-    const half = [];
-    for (let c = 0; c < 5; c++) {
-      const q = rnd();
-      half.push(q < 0.18 ? '.' : q < 0.24 ? 'E' : String(1 + Math.floor(rnd() * (r < 2 ? 4 : 3))));
-    }
-    rows.push(half.join('') + half.slice(0, 4).reverse().join(''));
-  }
-  const pool = ['slide', 'phase', 'portals', 'gravity', 'descent'], mechs = [];
+  const pool = ['slide', 'phase', 'portals', 'gravity', 'descent', 'viral'], mechs = [];
   while (mechs.length < 2) { const m = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; if (!(m === 'descent' && mechs.includes('slide'))) mechs.push(m); }
+  // the bands
+  const n = 6 + Math.floor(rnd() * 3), half = [];
+  let r0 = 0;
+  while (r0 < n) {
+    const h = Math.min(n - r0, 2 + Math.floor(rnd() * 3)), f = pick(DAILY_SHAPES), gap = rnd() < 0.35;
+    for (let r = 0; r < h; r++) half.push([0, 1, 2, 3, 4].map((c) => (f(r, c, h) ? '1' : '.')));
+    r0 += h;
+    if (gap && r0 < n - 1) { half.push(['.', '.', '.', '.', '.']); r0++; }   // an empty lane between bands
+  }
+  while (half.length > n) half.pop();
+  const at = (r, c) => (half[r] && half[r][c]) || '.';
+  // hits: strongest on top, fading down
+  const top = 3 + Math.floor(rnd() * 2);
+  half.forEach((row, r) => row.forEach((ch, c) => {
+    if (ch !== '.') row[c] = String(Math.max(1, Math.min(4, Math.round(top - (r * (top - 1)) / (n - 1) + (rnd() < 0.2 ? 1 : 0)))));
+  }));
+  // special bricks
+  const cells = [];
+  half.forEach((row, r) => row.forEach((ch, c) => { if (ch !== '.') cells.push([r, c]); }));
+  const full = (r, c) => at(r, c) !== '.';
+  for (const [r, c] of cells) {   // triangles: a brick on an outer corner (nothing beside it outside, nothing below)
+    if (c < 4 && !full(r, c - 1) && !full(r + 1, c) && full(r, c + 1) && rnd() < 0.5) half[r][c] = '/';
+  }
+  const inner = cells.filter(([r, c]) => half[r][c] !== '/' && full(r - 1, c) && full(r, c - 1) && full(r, c + 1));
+  for (let k = 0, m = 1 + Math.floor(rnd() * 3); k < m && inner.length; k++) { const [r, c] = inner.splice(Math.floor(rnd() * inner.length), 1)[0]; half[r][c] = 'E'; }
+  if (mechs.includes('viral')) {
+    const mid = cells.filter(([r, c]) => c >= 2 && /[1-4]/.test(half[r][c]));
+    for (let k = 0; k < 2 && mid.length; k++) { const [r, c] = mid.splice(Math.floor(rnd() * mid.length), 1)[0]; half[r][c] = 'V'; }
+  }
+  let rows = half.map((h) => h.join('') + h.slice(0, 4).reverse().map((ch) => (ch === '/' ? '\\' : ch)).join(''));
+  if (rows.join('').replace(/\./g, '').length < 24) rows = ['333333333', '222222222', '.2222222.', '111111111', '/1111111\\', '..11111..'];   // too empty: a plain wall
   const st = { w, s: -3, world, mech: mechs[0], mechs, rows, name: 'DESAFIO DO DIA', daily: key };
   if (mechs.includes('portals')) st.portals = [[0.14, 0.45, 0.86, 0.45]];
   if (mechs.includes('gravity')) st.wells = [[0.3 + rnd() * 0.4, 0.45]];

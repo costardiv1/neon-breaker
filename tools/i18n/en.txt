@@ -633,3 +633,28 @@
 633	DIAMOND
 634	Its four slanted sides send the disc sideways.
 635	Takes three hits and bounces the disc at new angles.
+636	JANUARY
+637	FEBRUARY
+638	MARCH
+639	APRIL
+640	MAY
+641	JUNE
+642	JULY
+643	AUGUST
+644	SEPTEMBER
+645	OCTOBER
+646	NOVEMBER
+647	DECEMBER
+648	SUN
+649	MON
+650	TUE
+651	WED
+652	THU
+653	FRI
+654	SAT
+655	✓ BEATEN
+656	▶ WATCH AN AD TO PLAY
+657	Today is worth # coins; a past day, #.
+658	A new stage every day, the same for everyone.
+659	DAYS BEATEN
+660	TODAY

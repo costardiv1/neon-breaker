@@ -2,6 +2,20 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.18.0] · 03/12/2026 · O calendário do desafio
+
+### Adicionado
+
+- O DESAFIO DO DIA virou um calendário do mês. Hoje é de graça e vale 20 moedas; um dia passado abre com um anúncio (uma vez, depois fica aberto) e vale 10 moedas. Os dias vencidos ganham um ✓, e as setas mostram os meses anteriores.
+
+### Alterado
+
+- A fase do dia agora é criada do zero, com faixas de formatos diferentes, triângulos nos cantos, hexágonos, vírus e duas mecânicas sorteadas. Ela nunca se repete e é igual para todo mundo.
+
+### Corrigido
+
+- RESETAR PROGRESSO agora também apaga as estrelas, as fases secretas, o desafio do dia e o modo pesadelo.
+
 ## [1.17.1] · 03/12/2026 · A laje
 
 ### Alterado

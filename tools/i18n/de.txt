@@ -633,3 +633,28 @@
 633	RAUTE
 634	Die vier schrägen Seiten lenken die Scheibe zur Seite.
 635	Hält drei Treffer aus und lenkt die Scheibe in neuen Winkeln ab.
+636	JANUAR
+637	FEBRUAR
+638	MÄRZ
+639	APRIL
+640	MAI
+641	JUNI
+642	JULI
+643	AUGUST
+644	SEPTEMBER
+645	OKTOBER
+646	NOVEMBER
+647	DEZEMBER
+648	SO
+649	MO
+650	DI
+651	MI
+652	DO
+653	FR
+654	SA
+655	✓ GESCHAFFT
+656	▶ SIEH DIR EINE WERBUNG AN, UM ZU SPIELEN
+657	Heute gibt es # Münzen; für einen vergangenen Tag #.
+658	Jeden Tag ein neues Level, für alle gleich.
+659	GESCHAFFTE TAGE
+660	HEUTE

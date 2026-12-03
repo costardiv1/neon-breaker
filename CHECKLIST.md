@@ -2,6 +2,15 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.18.0 (03/12/2026)
+
+- [x] O calendário abre em dezembro de 2026 com hoje destacado e os dias futuros apagados. *(testado pelo Claude)*
+- [x] Um dia passado abre depois do anúncio e fica aberto; vencer marca o ✓ e volta ao calendário. *(testado pelo Claude)*
+- [x] 400 dias seguidos de fases do dia, nenhuma repetida; textos do calendário nos 8 idiomas. *(testado pelo Claude)*
+- [ ] RESETAR PROGRESSO apaga as estrelas, as fases secretas e os dias vencidos do calendário.
+- [ ] O anúncio de um dia passado funciona no celular (AdMob) e, fechado antes do fim, não abre o dia.
+- [ ] As fases do dia são divertidas e parecem fases de verdade.
+
 ## 1.17.1 (03/12/2026)
 
 - [x] A 1-3 abre sem erro, com a caixa d'água, a laje e as colunas. *(testado pelo Claude)*

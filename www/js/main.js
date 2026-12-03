@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.17.1';
+export const VERSION = '1.18.0';
 
 let H = 1280;
 let safeTop = 0;
@@ -63,7 +63,13 @@ const nightOpen = () => prog >= TOTAL_STAGES || devAll();
 const night = () => nightOn && nightOpen();
 // DESAFIO DO DIA: the stage of the day; the first win of each day pays DAILY_COINS
 let daily = store.get('daily', { key: 0, best: 0, won: false });
-const DAILY_COINS = 20, SECRET_COINS = 30;
+// each day on its own: { yyyymmdd: { won, best, open } }; open = a past day unlocked with an ad
+if (!daily.days) { daily.days = {}; if (daily.key && daily.won) daily.days[daily.key] = { won: true, best: daily.best }; }
+const DAILY_COINS = 20, PAST_COINS = 10, SECRET_COINS = 30;
+const DAILY_FIRST = 2026 * 12 + 11;   // the first month of the calendar (December 2026)
+const dayWon = (k) => !!(daily.days[k] && daily.days[k].won);
+let calMonth = null;   // the month the calendar shows: { y, m }
+let dayAd = 0;         // the past day an ad is unlocking
 let lastMode = {};          // the mode of the stage being played (TENTAR DE NOVO keeps it)
 let starItem = null;        // a cosmetic the stars just unlocked
 let devUI = null;                          // in-game dev panel (created further down)
@@ -340,15 +346,15 @@ const game = new Game({
       saveChips();
       return;
     }
-    if (e === 'bonusDone' || e === 'specialDone') { setScene('map'); return; }
+    if (e === 'bonusDone' || e === 'specialDone') { setScene(e === 'specialDone' && game.daily ? 'calendar' : 'map'); return; }
     if (e === 'specialClear') {
       lastScore = game.score; game.starsWon = null;
       let pay = 0;
       if (game.secret !== null) { if (!secretWon[game.secret]) { secretWon[game.secret] = true; store.set('secret', secretWon); pay = SECRET_COINS; } }
       else if (game.daily) {
-        if (daily.key !== game.daily) daily = { key: game.daily, best: 0, won: false };
-        if (!daily.won) { daily.won = true; pay = DAILY_COINS; }
-        daily.best = Math.max(daily.best, game.score); store.set('daily', daily);
+        const it = daily.days[game.daily] || (daily.days[game.daily] = {});
+        if (!it.won) { it.won = true; pay = game.daily === dayKey() ? DAILY_COINS : PAST_COINS; }
+        it.best = Math.max(it.best || 0, game.score); store.set('daily', daily);
       }
       if (pay) { coins += pay; game.stageCoins += pay; game.float('+' + pay + ' MOEDAS', W / 2, game.paddle.y - 200, 22); }
       saveChips();
@@ -548,6 +554,10 @@ function resetProgress() {
   Object.assign(plat, { shape: 0, pal: PALETTES.length - 1, emb: 1, disc: 0, trail: 0, dash: false, detail: true });
   store.set('seen', {}); store.set('tutDone', false); store.set('prog', 0); store.set('plat', plat);
   litD = -1; store.set('litD', -1); mapProg = -1; store.set('mapProg', -1);   // the map lights the chapters up again
+  // stars, secret stages, the daily challenge and MODO PESADELO start over too
+  stars = {}; store.set('stars', {}); secretWon = {}; store.set('secret', {});
+  daily = { key: 0, best: 0, won: false, days: {} }; store.set('daily', daily);
+  nprog = 0; nbest = {}; nightOn = false; store.set('nprog', 0); store.set('nbest', {}); store.set('nightOn', false);
   saveChips();
   optMsg = { text: 'PROGRESSO RESETADO', t: performance.now() / 1000 };
 }
@@ -866,7 +876,7 @@ function mapButtons() {
   }
   // the corners: DESAFIO DO DIA on the left, MODO PESADELO on the right (after the ending)
   const s = 64, ty = safeTop + 40;
-  list.push({ x: 22, y: ty, w: s, h: s, label: daily.key === dayKey() && daily.won ? 'DESAFIO  ✓' : 'DESAFIO', fn: startDaily, icon: 'cal', round: true, tag: true, bang: !(daily.key === dayKey() && daily.won) });
+  list.push({ x: 22, y: ty, w: s, h: s, label: dayWon(dayKey()) ? 'DESAFIO  ✓' : 'DESAFIO', fn: openCalendar, icon: 'cal', round: true, tag: true, bang: !dayWon(dayKey()) });
   if (nightOpen()) list.push({ x: W - 22 - s, y: ty, w: s, h: s, label: 'PESADELO', fn: toggleNight, icon: 'moon', round: true, tag: true, dim: !nightOn });
   // next to VOLTAR: the secret stage of the chapter in the strip
   const sw = mapStrip.w;
@@ -1320,7 +1330,7 @@ function startAd(revive = false) {
   showReward().then((r) => {
     if (r === 'rewarded') finishAd();
     else if (r === 'failed') houseAd(revive);
-    else { ad = null; setScene(back); }   // closed early: no prize
+    else { ad = null; dayAd = 0; setScene(back); }   // closed early: no prize
   });
 }
 // on FIM DE JOGO in the campaign, once per try: an ad brings the 3 hearts back and the stage goes on
@@ -1336,6 +1346,11 @@ function reviveAfterAd() {
 const adDone = (now) => !!ad && now - ad.t0 >= AD_T;
 function finishAd() {
   if (ad && ad.revive) { reviveAfterAd(); return; }
+  if (dayAd) {   // a past day of the DESAFIO DO DIA: open for good, and play it
+    const k = dayAd; dayAd = 0; ad = null;
+    (daily.days[k] || (daily.days[k] = {})).open = true; store.set('daily', daily);
+    startDaily(k); return;
+  }
   if (reward && !reward.done) { coins += reward.n; reward.done = true; saveChips(); sfx.coin(); }
   ad = null;
   setScene(reward && reward.back === 'world' ? 'world' : 'reward');
@@ -2469,6 +2484,7 @@ function layoutRaw() {
     case 'perktut': return perkTutButtons();
     case 'credits': return creditButtons();
     case 'scores': return scoreButtons();
+    case 'calendar': return calendarButtons();
     case 'devgate': {
       const y = safeTop + 640;
       if (gateMsg && gateMsg.off && performance.now() / 1000 - gateMsg.t < 1.3) return [];   // just switched off: back to the menu
@@ -2628,7 +2644,57 @@ function starUnlocks(was) {
     if (need && was < need && now >= need) { starItem = catName(key, i); game.float('LIBERADO: ' + starItem, W / 2, game.paddle.y - 240, 22); }
   }
 }
-function startDaily() { startGame(0, null, false, { daily: dayKey() }); }
+function startDaily(k = dayKey()) {
+  calMonth = { y: Math.floor(k / 10000), m: Math.floor(k / 100) % 100 - 1 };
+  startGame(0, null, false, { daily: k });
+}
+// DESAFIO DO DIA: the month's calendar. Today is free; a past day opens with an ad (once, then it stays open).
+function openCalendar() { const d = new Date(); calMonth = { y: d.getFullYear(), m: d.getMonth() }; setScene('calendar'); }
+function playDay(k) {
+  const it = daily.days[k];
+  if (k === dayKey() || (it && (it.open || it.won)) || devAll()) { startDaily(k); return; }
+  dayAd = k; reward = null; startAd(false);
+}
+function calendarGrid() {
+  if (!calMonth) { const d = new Date(); calMonth = { y: d.getFullYear(), m: d.getMonth() }; }
+  const { y, m } = calMonth, cw = Math.min(112, (W - 60) / 7);
+  return { y, m, cw, x0: W / 2 - cw * 3.5, y0: safeTop + 330, first: new Date(y, m, 1).getDay(), days: new Date(y, m + 1, 0).getDate() };
+}
+function calendarButtons() {
+  const G = calendarGrid(), today = dayKey(), list = [];
+  for (let d = 1; d <= G.days; d++) {
+    const k = G.y * 10000 + (G.m + 1) * 100 + d, i = G.first + d - 1, it = daily.days[k] || {};
+    const future = k > today, locked = k < today && !it.open && !it.won && !devAll();
+    list.push({ x: G.x0 + (i % 7) * G.cw + 4, y: G.y0 + Math.floor(i / 7) * G.cw + 4, w: G.cw - 8, h: G.cw - 8,
+      label: String(d), day: { won: !!it.won, locked, today: k === today }, small: true, fs: 20, sel: k === today, off: future,
+      fn: future ? () => {} : () => playDay(k) });
+  }
+  const now = new Date(), idx = G.y * 12 + G.m, ay = safeTop + 215;
+  if (idx > DAILY_FIRST) list.push(btn(W / 2 - 260, ay, 76, 76, '', () => { const t = idx - 1; calMonth = { y: Math.floor(t / 12), m: t % 12 }; }, { arrow: -1 }));
+  if (idx < now.getFullYear() * 12 + now.getMonth()) list.push(btn(W / 2 + 260, ay, 76, 76, '', () => { const t = idx + 1; calMonth = { y: Math.floor(t / 12), m: t % 12 }; }, { arrow: 1 }));
+  list.push(backBtn('VOLTAR', () => setScene('map')));
+  return list;
+}
+const MONTHS = ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'];
+function renderCalendar(c, now) {
+  const k = col(), cx = W / 2, G = calendarGrid();
+  neonTitle(c, 'DESAFIO DO DIA', cx, safeTop + 100, 42, k, k, 12);
+  glowText(c, MONTHS[G.m] + '  ' + G.y, cx, safeTop + 215, 24, '#ffffff', k, 'center', 700, 4);
+  ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'].forEach((t, i) => glowText(c, t, G.x0 + (i + 0.5) * G.cw, G.y0 - 24, 15, rgba(k, 0.9), k, 'center', 700, 1));
+  const rows = Math.ceil((G.first + G.days) / 7), yb = G.y0 + rows * G.cw + 40;
+  const won = Object.keys(daily.days).filter((d) => daily.days[d].won).length;
+  glowText(c, '✓ VENCIDO   ·   ▶ ASSISTA UM ANÚNCIO PARA JOGAR', cx, yb, 14, rgba('#ffffff', 0.75), k, 'center', 600, 1);
+  glowText(c, 'Hoje vale ' + DAILY_COINS + ' moedas; um dia passado, ' + PAST_COINS + '.', cx, yb + 34, 15, rgba('#ffffff', 0.65), k, 'center', 500, 1);
+  glowText(c, 'Uma fase nova a cada dia, igual para todo mundo.', cx, yb + 62, 15, rgba('#ffffff', 0.65), k, 'center', 500, 1);
+  if (won) glowText(c, 'DIAS VENCIDOS  ' + won, cx, yb + 108, 17, k, k, 'center', 700, 4);
+}
+// the marks on a calendar day (drawn over its button)
+function drawDayMark(c, b) {
+  const k = col(), x = b.x + b.w - 15, y = b.y + 15;
+  if (b.day.won) glowText(c, '✓', x, y + 1, 16, k, k, 'center', 900, 3);
+  else if (b.day.locked) { c.beginPath(); c.moveTo(x - 5, y - 7); c.lineTo(x + 7, y); c.lineTo(x - 5, y + 7); c.closePath(); c.fillStyle = rgba('#ffffff', 0.8); c.fill(); }
+  if (b.day.today) glowText(c, 'HOJE', b.x + b.w / 2, b.y + b.h - 13, 10, '#ffffff', k, 'center', 700, 1);
+}
 function startSecret(w) { startGame(0, null, false, { secret: w }); }
 function toggleNight() {
   nightOn = !nightOn; store.set('nightOn', nightOn);
@@ -2957,6 +3023,7 @@ function drawButton(c, b) {
     if (sel) neonStroke(c, k, k, 2, b.x, b.y, b.x + b.w, b.y + b.h, 0.6);
     else { c.strokeStyle = rgba(k, 0.55); c.lineWidth = 1.5; c.stroke(); }
     glowText(c, b.label, b.x + b.w / 2, b.y + b.h / 2 + 1, b.fs || (b.ptab !== undefined ? 14 : 12), '#ffffff', k, 'center', 700, b.ptab !== undefined ? 0.5 : 1);
+    if (b.day) drawDayMark(c, b);
     c.globalAlpha = 1;
     return;
   }
@@ -4160,6 +4227,8 @@ function render() {
     if (card) renderCard(ctx, now);
   } else if (scene === 'scores') {
     renderScores(ctx, now);
+  } else if (scene === 'calendar') {
+    renderCalendar(ctx, now);
   } else if (scene === 'devgate') {
     renderDevGate(ctx, now);
   } else if (scene === 'options') {
