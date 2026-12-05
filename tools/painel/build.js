@@ -83,7 +83,13 @@ const pw = process.env.PAINEL_SENHA || (fs.existsSync(pwFile) ? fs.readFileSync(
 if (!pw) {
   console.log('Sem senha (tools/painel/senha.txt): só o painel_aberto.html foi gerado; o painel.html do site não mudou.');
 } else {
-  const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), it = 600000;
+  // the salt stays the same from build to build (kept in the gitignored sal.txt), so the key a
+  // device remembered keeps opening new builds; a new salt would log every device out at each build.
+  // The IV is new each build, as AES-GCM needs.
+  const saltFile = path.join(__dirname, 'sal.txt');
+  if (!fs.existsSync(saltFile)) fs.writeFileSync(saltFile, crypto.randomBytes(16).toString('base64'));
+  const salt = Buffer.from(fs.readFileSync(saltFile, 'utf8').trim(), 'base64');
+  const iv = crypto.randomBytes(12), it = 600000;
   const key = crypto.pbkdf2Sync(pw, salt, it, 32, 'sha256');
   const c = crypto.createCipheriv('aes-256-gcm', key, iv);
   const data = Buffer.concat([c.update(out, 'utf8'), c.final(), c.getAuthTag()]);
