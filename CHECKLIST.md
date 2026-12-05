@@ -2,6 +2,20 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.19.0 (05/12/2026)
+
+- [x] A MORTE SÚBITA começa quando o relógio zera: aviso na tela, o relógio vira MORTE SÚBITA piscando e o disco acelera. *(testado pelo Claude)*
+- [x] As 4 cápsulas novas do 1x1 funcionam contra a IA: CONGELA, CURVA, APAGÃO e ÍMÃ. *(testado pelo Claude)*
+- [x] O chefe do PESADELO começa na fúria com uma barra só, cheia. *(testado pelo Claude)*
+- [x] Textos novos nos 8 idiomas. *(testado pelo Claude)*
+- [ ] O tempo da MORTE SÚBITA está bom: dá para passar a fase com calma, mas aperta quem demora.
+- [ ] No 1x1, as cápsulas novas são divertidas e justas (ÍMÃ: segure o dedo, mire mexendo e solte).
+- [ ] Os sons novos são agradáveis no celular: bloco quebrando, derrota, cápsulas, e cada breaker com o seu som.
+- [ ] Na pausa e no anúncio o jogo fica mudo, e o som volta ao continuar.
+- [ ] O chefe do PESADELO tem a vida inteira na barra única.
+- [ ] BREAKERS: sem a opção tracejada; DETALHES desligado apaga o tracejado do meio e o contorno do emblema.
+- [ ] Atualizador automático: com a 1.18.1 instalada, ao abrir o jogo a tela de atualização do Google aparece e instala a 1.19.0.
+
 ## 1.18.1 (04/12/2026)
 
 - [x] O jogo abre e toca o som novo do bloco sem erro no navegador. *(testado pelo Claude)*

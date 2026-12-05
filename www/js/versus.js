@@ -40,6 +40,9 @@ const COUNT = 3;             // the countdown before a new band (s)
 const MARK_N = 4, MARK_WAIT = 4;
 const CAP_V = 230, CAP_W = 60, CAP_H = 30, CAP_CATCH = 92;
 const EDGE = 4;               // the platforms keep this far from the walls
+const FREEZE = 1.2, FREEZE_WARN = 0.5;   // CONGELA: stopped this long, after blinking this long
+const MAG_HOLD = 2;           // ÍMÃ: how long a caught disc can be held
+const CURVE = 850, CURVE_T = 0.65;   // CURVA: the sideways pull on the disc (px/s²), and for how long
 export const VS_CAPS = {
   // text: what the player reads when they catch it, and when the AI does;
   // two: what the one who caught it reads, with 2 players
@@ -51,6 +54,14 @@ export const VS_CAPS = {
   invert: { name: 'INVERTE', text: ['IA COM CONTROLE INVERTIDO', 'SEU CONTROLE INVERTEU'], two: 'O OUTRO FICOU INVERTIDO', t: 4 },
   // the disc goes through the bricks until the other side sends it back
   pierce: { name: 'PERFURAR', text: ['DISCO PERFURANTE', 'DISCO DA IA PERFURANTE'], two: 'DISCO PERFURANTE', t: 0 },
+  // Sugestão do Wesley: the other platform blinks, then stops for FREEZE seconds
+  freeze: { name: 'CONGELA', text: ['IA CONGELADA', 'SUA PLATAFORMA CONGELOU'], two: 'O OUTRO CONGELOU', t: FREEZE + FREEZE_WARN },
+  // the next disc this side sends bends on its way
+  curve: { name: 'CURVA', text: ['DISCO COM EFEITO', 'DISCO DA IA COM EFEITO'], two: 'DISCO COM EFEITO', t: 0 },
+  // the other half goes dark: only the discs' trails show there
+  blackout: { name: 'APAGÃO', text: ['APAGÃO NA IA', 'APAGÃO NO SEU LADO'], two: 'APAGÃO NO OUTRO LADO', t: 3 },
+  // the next disc that reaches this platform sticks to it for up to MAG_HOLD s, to aim
+  magnet: { name: 'ÍMÃ', text: ['ÍMÃ: SEGURE E MIRE', 'IA COM ÍMÃ'], two: 'ÍMÃ: SEGURE E MIRE', t: 0 },
 };
 const CAP_KEYS = Object.keys(VS_CAPS);
 // the capsule's icon, in white, like the campaign's capsules
@@ -75,13 +86,24 @@ function capIcon(c, kind, cx, m) {
     case 'pierce':   // the campaign's: a disc with an arrow through it
       c.beginPath(); c.arc(cx - 6, m, 4, 0, TAU); c.stroke();
       line([cx - 15, m, cx + 14, m]); line([cx + 9, m - 5, cx + 14, m, cx + 9, m + 5]); break;
+    case 'freeze':   // a snowflake
+      for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3 + Math.PI / 2, dx = Math.cos(a) * 9, dy = Math.sin(a) * 9; line([cx - dx, m - dy, cx + dx, m + dy]); }
+      break;
+    case 'curve':   // a bent arrow
+      c.beginPath(); c.moveTo(cx - 13, m + 6); c.quadraticCurveTo(cx - 2, m - 14, cx + 12, m - 2); c.stroke();
+      line([cx + 5, m - 4, cx + 12, m - 2, cx + 9, m + 5]); break;
+    case 'blackout':   // a crescent: the lights go out
+      c.beginPath(); c.arc(cx, m, 9, Math.PI * 0.35, Math.PI * 1.65); c.arc(cx + 5, m, 7, Math.PI * 1.45, Math.PI * 0.55, true); c.closePath(); c.fill(); break;
+    case 'magnet':   // a U magnet
+      c.beginPath(); c.moveTo(cx - 8, m - 9); c.lineTo(cx - 8, m + 1); c.arc(cx, m + 1, 8, Math.PI, 0, true); c.lineTo(cx + 8, m - 9); c.stroke();
+      line([cx - 11, m - 9, cx - 5, m - 9]); line([cx + 5, m - 9, cx + 11, m - 9]); break;
   }
   c.restore();
 }
 
 // the AI gets a color that stands apart from the player's theme
 const warm = (c) => ['#ff7a1a', '#ff2d4a', '#ff45c0', '#ffd21f'].includes(c);
-const side = () => ({ fx: { grow: 0, shrink: 0, fast: 0, invert: 0 }, shield: false, hw: HW, queue: 0, serveT: 0, pulses: [] });
+const side = () => ({ fx: { grow: 0, shrink: 0, fast: 0, invert: 0, freeze: 0, blackout: 0 }, shield: false, magnet: false, curveNext: false, hw: HW, queue: 0, serveT: 0, pulses: [] });
 const HOLD = 6;      // seconds a player can hold a disc before it goes by itself (both sides)
 const TRAIL = 520;   // the campaign's trail, scaled to this smaller disc
 
@@ -91,7 +113,7 @@ export class Versus {
     this.lv = AI_LEVELS[level] || AI_LEVELS[1];
     this.drags = new Map();   // pointer id -> { who, x }
     this.aiCol = warm(col) ? '#00e5ff' : '#ff2d4a';
-    this.aiPlat = { shape: 0, pal: 7, emb: 3, disc: 0, trail: 0, dash: false, detail: true };
+    this.aiPlat = { shape: 0, pal: 7, emb: 3, disc: 0, trail: 0, detail: true };
     this.bottom = H - 62;
     this.me = Object.assign(side(), { x: W / 2, tx: W / 2, y: this.bottom - PAD_GAP, lives: LIVES, pts: 0, hit: 0 });
     this.ai = Object.assign(side(), { x: W / 2, tx: W / 2, vx: 0, y: top + PAD_GAP, lives: LIVES, pts: 0, hit: 0, think: 0, lazy: 0 });
@@ -111,6 +133,16 @@ export class Versus {
   }
 
   get midY() { return (this.top + this.bottom) / 2; }
+  frozen(p) { return p.fx.freeze > 0 && p.fx.freeze <= FREEZE; }   // CONGELA, after its warning blink
+  // CURVA: a charge bends the disc this side sends now, sideways toward the middle of the field
+  curveOf(b, p) {
+    b.curve = 0;
+    if (!p.curveNext) return;
+    p.curveNext = false;
+    b.curve = b.vx > 40 ? -CURVE : b.vx < -40 ? CURVE : (b.x < W / 2 ? CURVE : -CURVE);   // it bends back against its own sideways drift
+    b.bendT = 0;
+    sfx.curve();
+  }
   side(who) { return who === 'me' ? this.me : this.ai; }
 
   // a new band; with `slow`, the bricks light up one at a time in a random order
@@ -153,16 +185,18 @@ export class Versus {
   }
   place(b) {
     const p = this.side(b.held);
-    b.x = p.x; b.y = b.held === 'me' ? p.y - R - 6 : p.y + R + 6;
+    b.x = p.x + (b.mag ? b.off : 0); b.y = b.held === 'me' ? p.y - R - 6 : p.y + R + 6;
     b.path = [{ x: b.x, y: b.y }];
   }
   mark(b) { b.path.push({ x: b.x, y: b.y }); }   // a corner of the trail
   launch(b, k) {
-    const who = b.held, th = k * 0.55, d = who === 'me' ? -1 : 1;
+    const who = b.held, d = who === 'me' ? -1 : 1, p = this.side(who);
+    // a disc held by the ÍMÃ leaves the way a hit there would send it: the player aims by moving
+    const th = b.mag ? outAngle(who === 'me' ? this.plat.shape : this.aiPlat.shape, Math.max(-1, Math.min(1, b.off / p.hw)), p.hw) : k * 0.55;
     b.vx = Math.sin(th) * b.s; b.vy = d * Math.cos(th) * b.s;
-    b.held = null;
-    const p = this.side(who);
+    b.held = null; b.mag = false; b.own = who;
     b.pierce = !!p.pierceNext; p.pierceNext = false; b.thru = null;   // a PERFURAR charge goes with the serve too
+    this.curveOf(b, p);
     if (who === 'me') this.aiRead(b);
     this.side(who).serveT = 0.7;   // the next disc in line comes a moment later
     sfx.launch();
@@ -208,8 +242,8 @@ export class Versus {
       p.serveT = Math.max(0, p.serveT - dt);
     }
     const me = this.me;
-    me.x += (me.tx - me.x) * Math.min(1, dt * 22);
-    if (this.two) this.ai.x += (this.ai.tx - this.ai.x) * Math.min(1, dt * 22);   // the second player
+    if (!this.frozen(me)) me.x += (me.tx - me.x) * Math.min(1, dt * 22);
+    if (this.two) { if (!this.frozen(this.ai)) this.ai.x += (this.ai.tx - this.ai.x) * Math.min(1, dt * 22); }   // the second player
     else this.updateAi(dt);
     for (const who of ['me', 'ai']) {   // the next disc in line
       const p = this.side(who);
@@ -257,6 +291,7 @@ export class Versus {
     b.err = (Math.random() - 0.5) * (55 + 100 * hard + 45 * steep) * (rebound ? 0.6 : 1) * L.err;
     b.aim = (Math.random() - 0.5) * 1.6;
     b.wrong = this.walls(b, this.ai.y + R) > 0 && Math.random() < L.wrong;
+    if (this.ai.fx.blackout > 0) { b.err *= 2.4; b.react += 0.12; }   // APAGÃO: it barely sees the disc
   }
 
   // The AI: it watches the disc that will reach it first. After a reaction
@@ -301,6 +336,7 @@ export class Versus {
       if (ai.fx.invert > 0) ai.tx = W - ai.tx;   // the controls are inverted: it goes the wrong way
     }
     if (!inc && !goCap) vmax *= 0.75;   // no hurry while nothing comes
+    if (this.frozen(ai)) { ai.vx = 0; return; }
     // speed up and brake toward the target (a spring with a little overshoot)
     const tx = ai.tx + Math.sin(this.t * 7.3) * 4;
     const want = Math.max(-vmax, Math.min(vmax, (tx - ai.x) * 7.5));
@@ -325,6 +361,15 @@ export class Versus {
   }
 
   step(b, dt) {
+    if (b.curve) {   // CURVA: pulled sideways, same speed, never too flat
+      const sp = Math.hypot(b.vx, b.vy);
+      b.vx += b.curve * dt;
+      const k = sp / Math.max(1, Math.hypot(b.vx, b.vy));
+      b.vx *= k; b.vy *= k;
+      if (Math.abs(b.vy) < sp * 0.5) { b.vy = Math.sign(b.vy) * sp * 0.5; b.vx = Math.sign(b.vx) * Math.sqrt(sp * sp - b.vy * b.vy); }
+      if ((b.bendMk = (b.bendMk || 0) + dt) > 0.03) { b.bendMk = 0; this.mark(b); }   // the trail follows the bend
+      if ((b.bendT += dt) > CURVE_T) b.curve = 0;
+    }
     b.x += b.vx * dt; b.y += b.vy * dt;
     if (b.x < LEFT + R) { b.x = LEFT + R; b.vx = Math.abs(b.vx); this.mark(b); sfx.wall(); this.borderGlow = 1; }
     if (b.x > RIGHT - R) { b.x = RIGHT - R; b.vx = -Math.abs(b.vx); this.mark(b); sfx.wall(); this.borderGlow = 1; }
@@ -343,6 +388,7 @@ export class Versus {
       if (ox < oy) { b.vx = b.x < q.x + q.w / 2 ? -Math.abs(b.vx) : Math.abs(b.vx); b.x += b.vx > 0 ? ox : -ox; }
       else { b.vy = b.y < q.y + q.h / 2 ? -Math.abs(b.vy) : Math.abs(b.vy); b.y += b.vy > 0 ? oy : -oy; }
       this.mark(b);
+      b.curve = 0;
       if (up !== b.vy < 0) this.slow(b);   // turned back: VELOZ only pushes it toward the other side
       if (!up && b.vy < 0) this.aiRead(b, b.own === 'ai');   // bounced back toward the AI
       this.hitBrick(q, b.own);
@@ -374,7 +420,7 @@ export class Versus {
   // a shield sends the disc back once
   block(b, who) {
     this.side(who).shield = false;
-    b.pierce = false;   // sent back: PERFURAR ends
+    b.pierce = false; b.curve = 0;   // sent back: PERFURAR and CURVA end
     b.vy = -b.vy;
     this.slow(b);
     b.y = who === 'me' ? this.bottom - 4 : this.top + 4;
@@ -387,6 +433,16 @@ export class Versus {
   bounce(b, p, who) {
     const k = Math.max(-1, Math.min(1, (b.x - p.x) / p.hw)), si = who === 'me' ? this.plat.shape : this.aiPlat.shape;
     b.s = Math.min(V_MAX, b.s + V_STEP);
+    if (p.magnet) {   // ÍMÃ: the disc sticks where it touched; letting go (or MAG_HOLD) sends it
+      p.magnet = false;
+      Object.assign(b, { held: who, mag: true, off: Math.max(-p.hw, Math.min(p.hw, b.x - p.x)), vx: 0, vy: 0, curve: 0, pierce: false, boost: false, own: who,
+        wait: who === 'ai' && !this.two ? 0.5 + Math.random() * 0.5 : MAG_HOLD });
+      this.place(b);
+      p.hit = 1;
+      sfx.magnet();
+      if (who === 'me') vibrate(15);
+      return;
+    }
     b.boost = p.fx.fast > 0;   // VELOZ: the discs this side hits go faster toward the other side
     const s = b.s * (b.boost ? 1.3 : 1);
     const th = outAngle(si, k, p.hw), d = who === 'me' ? -1 : 1;
@@ -395,13 +451,14 @@ export class Versus {
     b.own = who;
     // PERFURAR lasts until the other side hits the disc back; a charge waits for the next hit
     b.pierce = !!p.pierceNext; p.pierceNext = false; b.thru = null;
+    this.curveOf(b, p);
     this.mark(b);
     p.hit = 1;
     // the campaign's hit: the platform's line lights up around the contact, and sparks
     p.pulses.push({ u: b.x - p.x, t: 0 });
     const pal = this.pal(who);
     this.burst(b.x, p.y, 8, 0.6, [samplePal(pal, this.t * 0.22), samplePal(pal, this.t * 0.22 + 0.5)]);
-    sfx.paddle();
+    sfx.paddle(who === 'me' ? this.plat.shape : this.aiPlat.shape);
     if (who === 'me') { this.aiRead(b); vibrate(10); }
     else this.ai.lazy = (Math.random() - 0.5) * 80;
   }
@@ -457,6 +514,14 @@ export class Versus {
     else if (kind === 'fast') p.fx.fast = def.t;
     else if (kind === 'shield') p.shield = true;
     else if (kind === 'invert') o.fx.invert = def.t;
+    else if (kind === 'freeze') o.fx.freeze = def.t;
+    else if (kind === 'blackout') o.fx.blackout = def.t;
+    else if (kind === 'magnet') p.magnet = true;
+    else if (kind === 'curve') {   // the discs on their way to the other side bend now; with none, the next one
+      const mine = this.balls.filter((b) => !b.dead && !b.held && b.own === who && (who === 'me' ? b.vy < 0 : b.vy > 0));
+      for (const b of mine) { p.curveNext = true; this.curveOf(b, p); }
+      if (!mine.length) p.curveNext = true;
+    }
     else if (kind === 'pierce') {   // the discs on their way to the other side; with none, the next one this side hits
       const mine = this.balls.filter((b) => !b.dead && !b.held && b.own === who && (who === 'me' ? b.vy < 0 : b.vy > 0));
       for (const b of mine) { b.pierce = true; b.thru = null; }
@@ -470,7 +535,9 @@ export class Versus {
     }
     this.say(this.two ? def.two : def.text[who === 'me' ? 0 : 1], who, 1.3, 20);
     this.ring(p.x, p.y, 70, this.tint(who));
-    sfx.power(who === 'me');
+    const own = { freeze: 'freeze', blackout: 'blackout', magnet: 'magnet' }[kind];
+    if (own) sfx[own](); else if (kind !== 'curve') sfx.power(who === 'me');
+    if (kind === 'curve' && p.curveNext) sfx.power(who === 'me');
     if (who === 'me') vibrate(20);
   }
 
@@ -596,11 +663,37 @@ export class Versus {
       neonStroke(c, k, '#ffffff', 2.4, x, y, x + CAP_W, y + CAP_H, 0.9 + 0.3 * Math.sin(q.t * 8));
       capIcon(c, q.kind, q.x, q.y);
     }
+    // APAGÃO: that half goes dark (its own platform still shows; the discs there only as trails)
+    for (const [p, y0, y1] of [[this.me, this.midY, H], [this.ai, 0, this.midY]]) {
+      const f = p.fx.blackout;
+      if (f <= 0) continue;
+      c.fillStyle = `rgba(0,0,0,${0.94 * Math.min(1, f / 0.4, (VS_CAPS.blackout.t - f) / 0.25)})`;
+      c.fillRect(0, y0, W, y1 - y0);
+    }
     // the platforms: the AI's is flipped, facing down
     drawPlatform(c, this.plat, this.me.x, this.me.y, this.me.hw, this.t, col, this.me.hit);
     c.save(); c.translate(this.ai.x, this.ai.y); c.scale(1, -1);
     drawPlatform(c, this.aiPlat, 0, 0, this.ai.hw, this.t, ai, this.ai.hit);
     c.restore();
+    // CONGELA: ice over the platform; it blinks before it holds
+    for (const p of [this.me, this.ai]) {
+      const f = p.fx.freeze;
+      if (f <= 0) continue;
+      const warn = f > FREEZE, a = warn ? 0.5 + 0.5 * Math.sin(this.t * 30) : Math.min(1, f / 0.2);
+      c.globalAlpha = Math.max(0, a);
+      roundRectPath(c, p.x - p.hw - 6, p.y - 14, p.hw * 2 + 12, 28, 10);
+      c.fillStyle = rgba('#bff6ff', warn ? 0.18 : 0.32); c.fill();
+      neonStroke(c, '#bff6ff', '#ffffff', 2, p.x - p.hw, p.y - 14, p.x + p.hw, p.y + 14, 0.9);
+      c.globalAlpha = 1;
+    }
+    // ÍMÃ charged: a soft field over the platform
+    for (const [p, d] of [[this.me, -1], [this.ai, 1]]) {
+      if (!p.magnet) continue;
+      c.globalAlpha = 0.35 + 0.25 * Math.sin(this.t * 6);
+      c.beginPath(); c.ellipse(p.x, p.y + d * 6, p.hw * 0.9, 16, 0, 0, TAU);
+      c.strokeStyle = this.tint(p === this.me ? 'me' : 'ai'); c.lineWidth = 2; c.stroke();
+      c.globalAlpha = 1;
+    }
     // the discs: the disc and trail picked in BREAKERS, each in the color of
     // whoever touched it last
     const ts = this.plat.trail || 0;
@@ -614,6 +707,8 @@ export class Versus {
     this.renderPulses(c, this.ai, this.aiPlat.shape, -1);
     for (const b of this.balls) {
       if (b.dead) continue;
+      const dark = (b.y > this.midY ? this.me : this.ai).fx.blackout > 0 && !b.held;   // APAGÃO: only the trail shows
+      if (dark) continue;
       c.save(); c.translate(b.x, b.y); c.rotate(b.spin);
       drawSprite(c, discSprite(b.pierce ? mix(this.tint(b.own), '#ffffff', 0.7) : this.tint(b.own), BALL_R, this.plat.disc || 0), -R, -R, R / BALL_R);
       c.restore();
@@ -623,9 +718,12 @@ export class Versus {
     if (this.two && this.state === 'play' && this.balls.some((b) => b.held === 'ai')) this.upright(c, W / 2, this.ai.y - 66, true, () => glowText(c, 'SOLTE PARA LANÇAR', 0, 0, 14, blink, ai, 'center', 600, 4));
     // the effects on each side, by its platform
     for (const [p, y, k] of [[this.me, this.me.y + 98, col], [this.ai, this.ai.y - 90, ai]]) {
-      const on = ['grow', 'shrink', 'fast', 'invert'].filter((f) => p.fx[f] > 0);
+      const on = ['grow', 'shrink', 'fast', 'invert', 'blackout'].filter((f) => p.fx[f] > 0).map((f) => `${VS_CAPS[f].name} ${Math.ceil(p.fx[f])}`);
+      if (p.fx.freeze > 0) on.push(VS_CAPS.freeze.name);
+      if (p.magnet) on.push(VS_CAPS.magnet.name);
+      if (p.curveNext) on.push(VS_CAPS.curve.name);
       if (!on.length) continue;
-      const txt = on.map((f) => `${VS_CAPS[f].name} ${Math.ceil(p.fx[f])}`).join('   ');
+      const txt = on.join('   ');
       this.upright(c, p.x, y, this.two && p === this.ai, () => glowText(c, txt, 0, 0, 11, rgba('#ffffff', p.fx.invert > 0 ? 0.6 + 0.4 * Math.sin(this.t * 10) : 0.75), k, 'center', 700, 3));
     }
     // sparks and rings, as in the campaign

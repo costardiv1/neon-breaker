@@ -4,6 +4,20 @@
 const SCALE = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]; // minor pentatonic
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
+// each breaker's own voice when the disc hits it (same order as SHAPES in platform.js)
+const PADDLE_TONES = [
+  { f: 196, play: (s, f) => s.bell(f, { dur: 0.22, vol: 0.07, ratio: 2, shine: 0.3 }) },                       // ARCO: round, warm
+  { f: 330, play: (s, f) => s.bell(f, { dur: 0.12, vol: 0.06, ratio: 3.5, shine: 0.45 }) },                    // LÂMINA: thin and quick
+  { f: 262, play: (s, f) => { s.bell(f, { dur: 0.14, vol: 0.07, shine: 0.2 }); s.air({ dur: 0.04, vol: 0.03, ff: 3000, fto: 1500 }); } },   // PONTA: a sharp tap
+  { f: 147, play: (s, f) => s.bell(f, { dur: 0.34, vol: 0.07, ratio: 2.76, shine: 0.45 }) },                   // FERRADURA: deep ring
+  { f: 220, play: (s, f) => { s.bell(f, { dur: 0.2, vol: 0.06, shine: 0.2 }); s.air({ dur: 0.18, vol: 0.03, ff: 1500, fto: 3500 }); } },   // ASA: airy whoosh
+  { f: 247, play: (s, f) => { s.bell(f, { dur: 0.24, vol: 0.05, shine: 0 }); s.bell(f * 1.012, { dur: 0.24, vol: 0.04, shine: 0 }); } },   // ONDA: a wobble
+  { f: 175, play: (s, f) => s.glide(f * 1.5, f, { dur: 0.2, vol: 0.07, type: 'sine' }) },                     // FUNIL: slides down to the center
+  { f: 233, play: (s, f) => { s.bell(f, { dur: 0.1, vol: 0.06, shine: 0 }); s.bell(f * 1.5, { dur: 0.14, vol: 0.05, shine: 0.2, delay: 0.06 }); } },   // DEGRAU: two steps
+  { f: 131, play: (s, f) => s.bell(f, { dur: 0.26, vol: 0.08, ratio: 2, shine: 0.15 }) },                     // ESCUDO: heavy and soft
+  { f: 294, play: (s, f) => [1, 1.25, 1.5].forEach((m, i) => s.bell(f * m, { dur: 0.18, vol: 0.035, shine: 0.3, delay: i * 0.025 })) },   // COROA: a sparkle
+];
+
 class Sfx {
   constructor() {
     this.ctx = null;
@@ -29,8 +43,16 @@ class Sfx {
   // Mute everything while the page is hidden / unfocused (suspends the clock too).
   // The master gain drops to zero first, so no tail (delay, reverb, engine
   // whine) escapes while the context takes a moment to suspend.
+  // The pause screens and the ads hush the whole game the same way (setHush),
+  // and coming back to the page while hushed keeps it quiet.
+  setHush(on) {
+    if (this.hush === on) return;
+    this.hush = on;
+    this.setFocus(this.wantFocus !== false);
+  }
   setFocus(on) {
-    on = on && !document.hidden;
+    this.wantFocus = on;
+    on = on && !document.hidden && !this.hush;
     this.focused = on;
     if (!this.ctx) return;
     try {
@@ -75,10 +97,10 @@ class Sfx {
 
     // engine: whine that rises with the platform's movement
     this.engGain = c.createGain(); this.engGain.gain.value = 0;
-    this.engLp = c.createBiquadFilter(); this.engLp.type = 'lowpass'; this.engLp.Q.value = 9; this.engLp.frequency.value = 400;
+    this.engLp = c.createBiquadFilter(); this.engLp.type = 'lowpass'; this.engLp.Q.value = 2; this.engLp.frequency.value = 400;
     this.engOsc = [];
     for (const dt of [-10, 10]) {
-      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 70; o.detune.value = dt;
+      const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = 70; o.detune.value = dt;
       o.connect(this.engLp); o.start(); this.engOsc.push(o);
     }
     this.engLp.connect(this.engGain); this.engGain.connect(this.master);
@@ -150,148 +172,197 @@ class Sfx {
     if (this.ctx && !on) this.engGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
   }
 
-  engine(speed) {
+  // the breaker's hum while it moves: soft, and pitched to the breaker (shape: index in SHAPES)
+  engine(speed, shape = 0) {
     if (!this.ctx || !this.playing || !this.enabled) return;
     const t = this.ctx.currentTime;
-    const s = Math.min(speed, 2500);
-    for (const o of this.engOsc) o.frequency.setTargetAtTime(70 + s * 0.16, t, 0.05);
-    this.engLp.frequency.setTargetAtTime(300 + s * 1.6, t, 0.05);
-    this.engGain.gain.setTargetAtTime(Math.min(0.06, s / 24000), t, 0.06);
+    const s = Math.min(speed, 2500), base = (PADDLE_TONES[shape] || PADDLE_TONES[0]).f * 0.4;
+    for (const o of this.engOsc) o.frequency.setTargetAtTime(base + s * 0.08, t, 0.05);
+    this.engLp.frequency.setTargetAtTime(250 + s * 0.6, t, 0.05);
+    this.engGain.gain.setTargetAtTime(Math.min(0.035, s / 40000), t, 0.06);
   }
 
   // ---------- effects ----------
   note(i, base = 220) { return base * Math.pow(2, SCALE[Math.min(i, SCALE.length - 1)] / 12); }
 
-  launch() {
-    this.voice({ f: 90, to: 360, dur: 0.45, detune: [-12, 12], vol: 0.16, ff: 300, fto: 3200, q: 9, send: 0.4 });
-    this.noise({ dur: 0.3, vol: 0.05, ff: 800, fto: 5000, q: 3 });
+  // ---- the building blocks of the 1.19 sound pass: everything is "neon glass" ----
+  // round sines and triangles, quiet bell partials, low-passed air; no square
+  // waves, no screaming resonant sweeps, and nothing piercing above ~2 kHz
+  bell(f, { dur = 0.3, vol = 0.07, delay = 0, send = 0.5, ratio = 2.76, shine = 0.3 } = {}) {
+    this.voice({ f, dur, type: 'sine', vol, ff: 6000, attack: 0.004, send, delay });
+    if (shine) this.voice({ f: f * ratio, dur: dur * 0.45, type: 'sine', vol: vol * shine, ff: 8000, attack: 0.002, send: send + 0.1, delay });
   }
-  paddle() {
-    this.voice({ f: 120, to: 50, dur: 0.22, type: 'sine', vol: 0.45, ff: 800, send: 0 });
-    this.voice({ f: 220, dur: 0.18, detune: [-9, 9], vol: 0.16, ff: 3200, fto: 220, q: 14, send: 0.45 });
+  thump(f, to, { dur = 0.25, vol = 0.3, delay = 0 } = {}) {
+    this.voice({ f, to, dur, type: 'sine', vol, ff: 900, send: 0.1, delay });
+  }
+  air({ dur = 0.2, vol = 0.04, ff = 2500, fto = 600, delay = 0, send = 0.4 } = {}) {
+    this.noise({ dur, vol, filter: 'lowpass', ff, fto, q: 0.7, send, delay });
+  }
+  glide(f, to, { dur = 0.3, vol = 0.07, type = 'triangle', delay = 0, send = 0.5, ff = 2600 } = {}) {
+    this.voice({ f, to, dur, type, vol, ff, fto: Math.min(ff, 1800), q: 1, send, delay, attack: 0.01 });
+  }
+
+  launch() {
+    this.glide(150, 420, { dur: 0.32, vol: 0.06 });
+    this.air({ dur: 0.25, vol: 0.03, ff: 900, fto: 2600 });
+  }
+  // each breaker hits with its own voice: a soft low knock under a tone of its own
+  paddle(shape = 0) {
+    const T = PADDLE_TONES[shape] || PADDLE_TONES[0];
+    this.thump(T.f * 0.5, T.f * 0.3, { dur: 0.16, vol: 0.22 });
+    T.play(this, T.f);
   }
   wall() {
-    this.voice({ f: 1320, to: 990, dur: 0.07, type: 'square', vol: 0.035, filter: 'bandpass', ff: 1800, q: 6, send: 0.5 });
+    this.bell(1046, { dur: 0.07, vol: 0.018, shine: 0, send: 0.4 });
   }
-  // a soft neon-glass tap: a round sine with a quiet bell partial (2.76x, like struck glass) and a tiny high tick;
-  // the note still climbs with the combo
+  // a soft neon-glass tap when a brick takes a hit but stays; the note climbs with the combo
   brick(combo) {
     const f = this.note(combo, 523);
-    this.voice({ f, dur: 0.26, type: 'sine', vol: 0.085, ff: 5000, attack: 0.004, send: 0.55 });
-    this.voice({ f: f * 2.76, dur: 0.12, type: 'sine', vol: 0.025, ff: 9000, attack: 0.002, send: 0.6 });
-    this.noise({ dur: 0.025, vol: 0.012, filter: 'highpass', ff: 6000, fto: 5000, q: 0.7, send: 0.2 });
+    this.bell(f, { dur: 0.26, vol: 0.08, send: 0.55, shine: 0.3 });
+    this.noise({ dur: 0.025, vol: 0.01, filter: 'highpass', ff: 6000, fto: 5000, q: 0.7, send: 0.2 });
   }
+  // the brick breaks: the same glass, struck harder, with a short shower of glassy shards
   brk(combo) {
-    const f = this.note(combo, 220);
-    this.voice({ f: f * 2, to: f * 0.5, dur: 0.24, detune: [-15, 15], vol: 0.16, ff: 6000, fto: 200, q: 13, send: 0.5 });
-    this.noise({ dur: 0.2, vol: 0.12, ff: 5000, fto: 400, q: 4, send: 0.4 });
+    const f = this.note(combo, 392);
+    this.bell(f, { dur: 0.34, vol: 0.09, send: 0.6, shine: 0.35 });
+    this.bell(f * 1.5, { dur: 0.22, vol: 0.035, send: 0.6, shine: 0.2, delay: 0.018 });
+    [0.01, 0.04, 0.075].forEach((dl, i) => this.noise({ dur: 0.04, vol: 0.012 - i * 0.003, filter: 'bandpass', ff: 4200 + i * 700, fto: 3000, q: 3, send: 0.5, delay: dl }));
+    this.air({ dur: 0.12, vol: 0.025, ff: 3000, fto: 800 });
   }
+  // capsules: a rising major arpeggio for the good ones, a soft falling minor one for the bad
   power(good) {
-    const steps = good ? [0, 2, 4, 5, 7] : [6, 4, 2, 0];
-    steps.forEach((s, i) => this.voice({ f: this.note(s, good ? 330 : 165), dur: 0.16, detune: [-10, 10],
-      vol: good ? 0.13 : 0.11, ff: good ? 4500 : 1500, fto: 400, q: 8, send: 0.6, delay: i * 0.065 }));
+    const steps = good ? [0, 4, 7, 12] : [7, 3, 0];
+    steps.forEach((st, i) => this.bell(mtof((good ? 72 : 64) + st), { dur: 0.22, vol: good ? 0.06 : 0.05, shine: good ? 0.25 : 0, delay: i * 0.06 }));
   }
   coin() {
-    [0, 4, 7].forEach((st, i) => this.voice({ f: this.note(st, 880), dur: 0.09, type: 'square', vol: 0.06, ff: 7000, fto: 2000, q: 2, send: 0.4, delay: i * 0.045 }));
+    this.bell(1568, { dur: 0.12, vol: 0.035, shine: 0.2, send: 0.4 });
+    this.bell(2093, { dur: 0.16, vol: 0.03, shine: 0.15, send: 0.45, delay: 0.05 });
   }
+  // a life lost: two soft falling notes over a low hum, no siren
   lose() {
-    this.voice({ f: 330, to: 38, dur: 1.1, detune: [-20, 0, 20], vol: 0.2, ff: 3500, fto: 90, q: 16, send: 0.6 });
-    this.noise({ dur: 0.9, vol: 0.16, ff: 6000, fto: 150, q: 3, send: 0.5 });
+    this.glide(392, 196, { dur: 0.5, vol: 0.08, type: 'sine' });
+    this.glide(294, 147, { dur: 0.7, vol: 0.06, type: 'triangle', delay: 0.14 });
+    this.thump(110, 55, { dur: 0.6, vol: 0.2 });
+    this.air({ dur: 0.5, vol: 0.03, ff: 1200, fto: 200 });
   }
   // bonus stages (coin rain): a soft hum when the shield sends a disc back, and
   // a rising chime for each combo level
   rainShield() {
-    this.voice({ f: 220, to: 330, dur: 0.14, type: 'sine', vol: 0.12, ff: 3000, send: 0.4 });
-    this.noise({ dur: 0.08, vol: 0.04, ff: 5000, fto: 1500, q: 2, send: 0.3 });
+    this.glide(220, 330, { dur: 0.14, vol: 0.07, type: 'sine' });
   }
-  // ATUALIZAÇÃO: a little download chirp, then a glitchy swoosh when it installs
+  // ATUALIZAÇÃO: a little download chirp, then a swoosh when it installs
   download() {
-    [0, 7, 12].forEach((st, i) => this.voice({ f: this.note(st, 990), dur: 0.07, type: 'square', vol: 0.05, ff: 6000, fto: 2000, q: 2, send: 0.3, delay: i * 0.07 }));
+    [0, 7, 12].forEach((st, i) => this.bell(mtof(76 + st), { dur: 0.08, vol: 0.03, shine: 0, delay: i * 0.07 }));
   }
   update() {
-    this.voice({ f: 120, to: 1600, dur: 0.35, type: 'sawtooth', vol: 0.09, ff: 4000, fto: 800, q: 6, send: 0.5 });
-    this.noise({ dur: 0.25, vol: 0.08, ff: 7000, fto: 900, q: 4, send: 0.4 });
-    [12, 7, 0].forEach((st, i) => this.voice({ f: this.note(st, 660), dur: 0.08, type: 'square', vol: 0.05, ff: 5000, q: 2, send: 0.3, delay: 0.2 + i * 0.06 }));
+    this.glide(180, 900, { dur: 0.35, vol: 0.05 });
+    this.air({ dur: 0.3, vol: 0.04, ff: 800, fto: 3000 });
+    [12, 7, 0].forEach((st, i) => this.bell(mtof(72 + st), { dur: 0.12, vol: 0.035, shine: 0.2, delay: 0.22 + i * 0.06 }));
   }
   // NEON FIGHTERS: the ship's twin lasers (soft, they fire all the time)
   shipShot() {
-    this.voice({ f: 1700, to: 900, dur: 0.05, type: 'square', vol: 0.025, ff: 5000, q: 1, send: 0.1 });
+    this.glide(1200, 700, { dur: 0.05, vol: 0.015, type: 'sine', send: 0.1 });
   }
   // O SISTEMA beaten: the market crashes, a long sad slide down
   marketCrash() {
-    this.voice({ f: 880, to: 55, dur: 1.8, type: 'sawtooth', detune: [-15, 15], vol: 0.12, ff: 3000, fto: 200, q: 4, send: 0.6 });
-    this.voice({ f: 440, to: 40, dur: 2.2, type: 'square', vol: 0.05, ff: 1500, fto: 150, q: 2, send: 0.5, delay: 0.2 });
-    this.noise({ dur: 1.4, vol: 0.1, ff: 4000, fto: 200, q: 2, send: 0.5 });
+    this.glide(660, 82, { dur: 1.8, vol: 0.07, type: 'triangle', send: 0.6, ff: 2000 });
+    this.glide(440, 55, { dur: 2.2, vol: 0.05, type: 'sine', send: 0.5, delay: 0.2 });
+    this.thump(90, 30, { dur: 1.4, vol: 0.25 });
+    this.air({ dur: 1.4, vol: 0.05, ff: 1500, fto: 150 });
   }
   rainCombo(m) {
-    [0, 4, 7].forEach((st, i) => this.voice({ f: this.note(st + m * 2, 660), dur: 0.14, type: 'triangle', vol: 0.1, ff: 7000, fto: 2500, q: 2, send: 0.6, delay: i * 0.05 }));
+    [0, 4, 7].forEach((st, i) => this.bell(this.note(st + m * 2, 523), { dur: 0.14, vol: 0.05, shine: 0.2, delay: i * 0.05 }));
   }
   portal() {
-    this.voice({ f: 180, to: 1400, dur: 0.22, type: 'sine', vol: 0.14, ff: 5000, send: 0.6 });
-    this.voice({ f: 1400, to: 180, dur: 0.22, type: 'triangle', vol: 0.08, ff: 5000, send: 0.6, delay: 0.05 });
+    this.glide(220, 880, { dur: 0.22, vol: 0.06, type: 'sine', send: 0.6 });
+    this.glide(880, 220, { dur: 0.22, vol: 0.04, type: 'sine', send: 0.6, delay: 0.05 });
   }
   blast() {
-    this.voice({ f: 140, to: 35, dur: 0.45, type: 'sine', vol: 0.5, ff: 900, send: 0.2 });
-    this.noise({ dur: 0.4, vol: 0.2, filter: 'lowpass', ff: 3500, fto: 120, q: 1, send: 0.5 });
+    this.thump(120, 35, { dur: 0.45, vol: 0.4 });
+    this.air({ dur: 0.4, vol: 0.12, ff: 1800, fto: 120 });
   }
   // INFINITO, boss arrival: one deep boom and a short hiss of shards
   shatter() {
-    this.voice({ f: 75, to: 26, dur: 1.2, detune: [-12, 12], type: 'sine', vol: 0.5, ff: 600, send: 0.35 });
-    this.noise({ dur: 0.9, vol: 0.18, filter: 'lowpass', ff: 1800, fto: 80, q: 1, send: 0.5 });
-    this.noise({ dur: 0.45, vol: 0.07, filter: 'highpass', ff: 7000, fto: 2500, q: 0.8, send: 0.4, delay: 0.05 });
-    [0.1, 0.18, 0.29, 0.41].forEach((d, i) => this.noise({ dur: 0.05, vol: 0.035 - i * 0.006, ff: 6000 + i * 900, fto: 3000, q: 6, send: 0.6, delay: d }));
+    this.thump(75, 26, { dur: 1.2, vol: 0.45 });
+    this.air({ dur: 0.9, vol: 0.12, ff: 1500, fto: 80, send: 0.5 });
+    [0.1, 0.18, 0.29, 0.41].forEach((dl, i) => this.bell(1760 - i * 190, { dur: 0.08, vol: 0.02, shine: 0, delay: dl }));
   }
   // INFINITO, the bricks reach the line: a sweep rising through the rows
   purge() {
-    this.voice({ f: 70, to: 820, dur: 0.6, detune: [-14, 14], vol: 0.13, ff: 400, fto: 5000, q: 10, send: 0.5 });
-    this.noise({ dur: 0.6, vol: 0.12, ff: 500, fto: 6500, q: 2, send: 0.5 });
-    this.voice({ f: 120, to: 40, dur: 0.4, type: 'sine', vol: 0.35, ff: 700, send: 0.2 });
+    this.glide(90, 600, { dur: 0.6, vol: 0.07, send: 0.5 });
+    this.air({ dur: 0.6, vol: 0.06, ff: 400, fto: 2800 });
+    this.thump(120, 40, { dur: 0.4, vol: 0.3 });
   }
   laser() {
-    this.voice({ f: 2400, to: 700, dur: 0.09, type: 'square', vol: 0.025, filter: 'bandpass', ff: 2600, q: 3, send: 0.3 });
+    this.glide(1400, 600, { dur: 0.08, vol: 0.02, type: 'sine', send: 0.3 });
   }
   missile() {
-    this.noise({ dur: 0.5, vol: 0.09, ff: 600, fto: 3000, q: 2, send: 0.3 });
-    this.voice({ f: 200, to: 600, dur: 0.4, detune: [-10, 10], vol: 0.07, ff: 1500, q: 4, send: 0.3 });
+    this.air({ dur: 0.45, vol: 0.06, ff: 500, fto: 2000 });
+    this.glide(200, 500, { dur: 0.4, vol: 0.04 });
   }
   clang() {
-    this.voice({ f: 520, to: 480, dur: 0.18, type: 'square', vol: 0.06, filter: 'bandpass', ff: 1400, q: 10, send: 0.5 });
+    this.bell(523, { dur: 0.2, vol: 0.05, ratio: 2.4, shine: 0.4 });
   }
   bossHit() {
-    this.voice({ f: 90, to: 40, dur: 0.35, type: 'sine', vol: 0.5, ff: 800, send: 0.2 });
-    this.voice({ f: 880, to: 220, dur: 0.25, detune: [-20, 20], vol: 0.12, ff: 5000, fto: 300, q: 12, send: 0.6 });
-    this.noise({ dur: 0.25, vol: 0.14, ff: 4000, fto: 300, q: 3, send: 0.4 });
+    this.thump(90, 40, { dur: 0.35, vol: 0.4 });
+    this.bell(330, { dur: 0.3, vol: 0.07, shine: 0.35 });
+    this.air({ dur: 0.2, vol: 0.06, ff: 2000, fto: 300 });
   }
   charge() {
-    this.voice({ f: 110, to: 440, dur: 0.6, detune: [-15, 15], vol: 0.08, ff: 300, fto: 3000, q: 12, send: 0.5 });
+    this.glide(110, 330, { dur: 0.6, vol: 0.05, send: 0.5 });
   }
   deflect() {
-    this.voice({ f: 600, to: 1500, dur: 0.15, type: 'triangle', vol: 0.08, ff: 4000, send: 0.5 });
+    this.glide(600, 1100, { dur: 0.15, vol: 0.05, type: 'sine' });
   }
   capture() {
-    this.voice({ f: 300, to: 80, dur: 0.6, detune: [-25, 25], vol: 0.12, ff: 2000, fto: 200, q: 10, send: 0.6 });
+    this.glide(330, 110, { dur: 0.6, vol: 0.07, send: 0.6 });
   }
   hurt() {
-    this.voice({ f: 180, to: 70, dur: 0.3, type: 'square', vol: 0.1, ff: 1200, fto: 200, q: 6, send: 0.3 });
+    this.glide(220, 110, { dur: 0.25, vol: 0.07 });
+    this.thump(100, 50, { dur: 0.2, vol: 0.2 });
   }
   fury() {
-    this.voice({ f: 55, to: 220, dur: 1.4, detune: [-30, 0, 30], vol: 0.22, ff: 200, fto: 4000, q: 14, send: 0.7 });
-    this.noise({ dur: 1.2, vol: 0.12, ff: 300, fto: 6000, q: 2, send: 0.6 });
+    this.glide(55, 220, { dur: 1.4, vol: 0.12, ff: 1200, send: 0.7 });
+    this.thump(60, 30, { dur: 1.2, vol: 0.3 });
+    this.air({ dur: 1.2, vol: 0.06, ff: 300, fto: 2500, send: 0.6 });
   }
   bossDie() {
     for (let i = 0; i < 6; i++) this.blastAt(i * 0.28);
-    this.voice({ f: 440, to: 30, dur: 2.6, detune: [-30, 0, 30], vol: 0.2, ff: 5000, fto: 60, q: 16, send: 0.8 });
+    this.glide(440, 55, { dur: 2.6, vol: 0.08, type: 'sine', send: 0.8 });
+    [0, 4, 7, 12].forEach((st, i) => this.bell(mtof(72 + st), { dur: 0.5, vol: 0.05, shine: 0.3, delay: 1.7 + i * 0.12 }));
   }
   blastAt(d) {
-    this.voice({ f: 150, to: 30, dur: 0.5, type: 'sine', vol: 0.45, ff: 900, send: 0.2, delay: d });
-    this.noise({ dur: 0.45, vol: 0.18, filter: 'lowpass', ff: 4000, fto: 100, q: 1, send: 0.5, delay: d });
+    this.thump(150, 30, { dur: 0.5, vol: 0.35, delay: d });
+    this.air({ dur: 0.45, vol: 0.1, ff: 1800, fto: 100, delay: d });
   }
   pulse() {
-    this.voice({ f: 660, dur: 0.18, detune: [-6, 6], vol: 0.08, ff: 3000, fto: 500, q: 6, send: 0.6 });
+    this.bell(660, { dur: 0.18, vol: 0.05, shine: 0.2 });
   }
   // a countdown beep, clear over the game; higher on the last number
   count(last = false) {
-    this.voice({ f: last ? 1320 : 880, dur: last ? 0.22 : 0.14, type: 'triangle', detune: [-4, 4], vol: 0.2, ff: 5000, fto: 1800, q: 2, send: 0.35 });
+    this.bell(last ? 1046 : 784, { dur: last ? 0.24 : 0.14, vol: 0.09, shine: 0.2, send: 0.35 });
+  }
+  // MORTE SÚBITA starts: a low heartbeat and a rising tone
+  suddenDeath() {
+    this.thump(80, 45, { dur: 0.22, vol: 0.4 });
+    this.thump(80, 45, { dur: 0.22, vol: 0.3, delay: 0.24 });
+    this.glide(220, 440, { dur: 0.7, vol: 0.06, send: 0.6, delay: 0.1 });
+  }
+  // 1v1: CONGELA (ice), APAGÃO (power down), CURVA (a bend), ÍMÃ (a hum)
+  freeze() {
+    [0, 0.04, 0.09].forEach((dl, i) => this.bell(1568 + i * 220, { dur: 0.3, vol: 0.03, shine: 0.4, delay: dl }));
+    this.air({ dur: 0.35, vol: 0.03, ff: 4000, fto: 1500 });
+  }
+  blackout() {
+    this.glide(440, 80, { dur: 0.5, vol: 0.07, type: 'sine', send: 0.4 });
+    this.thump(70, 35, { dur: 0.3, vol: 0.25, delay: 0.2 });
+  }
+  curve() {
+    this.glide(330, 660, { dur: 0.12, vol: 0.05, type: 'sine' });
+    this.glide(660, 440, { dur: 0.16, vol: 0.04, type: 'sine', delay: 0.11 });
+  }
+  magnet() {
+    this.glide(150, 180, { dur: 0.35, vol: 0.06, send: 0.3 });
   }
   // recorded sounds (www/sfx): a royalty-free duck quack. Credits in the CRÉDITOS screen.
   loadSamples() {
@@ -320,24 +391,26 @@ class Sfx {
       filter: 'bandpass', ff: 1400, fto: 750, q: 3, send: 0.2, delay: i * 0.17 });
   }
   click() {
-    this.voice({ f: 1480, to: 740, dur: 0.06, type: 'square', vol: 0.05, filter: 'bandpass', ff: 2000, q: 4, send: 0.4 });
+    this.bell(880, { dur: 0.05, vol: 0.03, shine: 0, send: 0.3 });
   }
   clear() {
-    [0, 2, 4, 5, 7, 9, 10].forEach((s, i) => this.voice({ f: this.note(s, 262), dur: 0.3, detune: [-8, 8],
-      vol: 0.12, ff: 5000, fto: 600, q: 6, send: 0.7, delay: i * 0.07 }));
+    [0, 4, 7, 12, 16].forEach((st, i) => this.bell(mtof(64 + st), { dur: 0.36, vol: 0.06, shine: 0.25, send: 0.7, delay: i * 0.08 }));
   }
-  // fake crash: a stuck-buffer buzz, then nothing
+  // fake crash: a stuck-buffer buzz, then nothing (on purpose, it is the joke)
   crash() {
     for (let i = 0; i < 9; i++) {
-      this.voice({ f: 110 + (i % 3) * 37, dur: 0.07, type: 'square', vol: 0.09, ff: 3000, q: 1, send: 0, delay: i * 0.085 });
-      this.noise({ dur: 0.06, vol: 0.07, ff: 5000, q: 1, send: 0, delay: i * 0.085 });
+      this.voice({ f: 110 + (i % 3) * 37, dur: 0.07, type: 'square', vol: 0.06, ff: 1800, q: 1, send: 0, delay: i * 0.085 });
+      this.noise({ dur: 0.06, vol: 0.04, ff: 2500, q: 1, send: 0, delay: i * 0.085 });
     }
-    this.voice({ f: 50, dur: 0.9, type: 'square', vol: 0.12, ff: 600, q: 1, send: 0, delay: 0.8 });
+    this.voice({ f: 50, dur: 0.9, type: 'square', vol: 0.08, ff: 500, q: 1, send: 0, delay: 0.8 });
   }
+  // FIM DE JOGO: a slow, low minor fall, warm instead of shrill
   over() {
-    this.voice({ f: 220, to: 30, dur: 2.2, detune: [-25, 0, 25], vol: 0.22, ff: 2500, fto: 60, q: 18, send: 0.7 });
-    this.noise({ dur: 1.6, vol: 0.14, ff: 4000, fto: 100, q: 2, send: 0.6 });
+    [7, 3, 0, -5].forEach((st, i) => this.bell(mtof(60 + st), { dur: 0.7, vol: 0.07, shine: 0.15, send: 0.7, delay: i * 0.22 }));
+    this.thump(98, 40, { dur: 1.4, vol: 0.25, delay: 0.66 });
+    this.air({ dur: 1.2, vol: 0.03, ff: 900, fto: 120, delay: 0.3 });
   }
+
 }
 
 // ---------- music ----------

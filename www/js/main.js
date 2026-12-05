@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.18.1';
+export const VERSION = '1.19.0';
 
 let H = 1280;
 let safeTop = 0;
@@ -38,7 +38,6 @@ const plat = {
   emb: Math.min(savedPlat.emb ?? 1, EMBLEMS.length - 1),
   disc: Math.min(savedPlat.disc || 0, DISCS.length - 1),
   trail: Math.min(savedPlat.trail || 0, TRAILS.length - 1),
-  dash: !!savedPlat.dash,                 // dashed main line
   detail: savedPlat.detail !== false,     // extra decoration of each shape
 };
 // Campaign: each stage keeps its own best score (shown under it on the map).
@@ -408,6 +407,7 @@ let devOpen = false;
 let freeze = false;
 let drag = null;
 
+const HUSH = ['pause', 'fpause', 'vpause', 'guide', 'ad'];
 const IN_GAME = ['play', 'pause', 'over', 'card', 'world', 'crash', 'story', 'reward', 'ad', 'guide', 'fighters', 'fpause', 'versus', 'vpause'];
 function setScene(s) {
   if (s !== 'play') saveChips();
@@ -424,6 +424,7 @@ function setScene(s) {
   if (s === 'crash') music.play(null);
   else if (!IN_GAME.includes(s)) music.play('map');
   music.duck(s === 'pause' || s === 'fpause' || s === 'guide' || s === 'card' || s === 'over' || s === 'story' || s === 'reward' || s === 'ad');
+  sfx.setHush(HUSH.includes(s));   // paused or an ad on screen: the whole game goes quiet
   if (s !== 'play') devOpen = false;
 }
 setScene('menu');
@@ -551,7 +552,7 @@ function resetProgress() {
   sbest = {}; bestT = 0; eruns = []; bonusWon = {}; store.set('bonus', {}); store.set('sbest', {}); store.set('bestT', 0); store.set('eruns', []); seen = {}; prog = 0; chips = 0; coins = 0; equip = null; equipP = null; seenShape = 0; store.set('seenShape', 0);
   for (const k in upg) upg[k] = 0;
   Object.assign(owned, { pal: [PALETTES.length - 1], emb: [0, 1], disc: [0], trail: [0] });
-  Object.assign(plat, { shape: 0, pal: PALETTES.length - 1, emb: 1, disc: 0, trail: 0, dash: false, detail: true });
+  Object.assign(plat, { shape: 0, pal: PALETTES.length - 1, emb: 1, disc: 0, trail: 0, detail: true });
   store.set('seen', {}); store.set('tutDone', false); store.set('prog', 0); store.set('plat', plat);
   litD = -1; store.set('litD', -1); mapProg = -1; store.set('mapProg', -1);   // the map lights the chapters up again
   // stars, secret stages, the daily challenge and MODO PESADELO start over too
@@ -1219,10 +1220,8 @@ function platButtons() {
     list.push(btn(cx - 270, y, 84, 84, '', () => browseItem(-1), { arrow: -1 }));
     list.push(btn(cx + 270, y, 84, 84, '', () => browseItem(1), { arrow: 1 }));
     if (key !== 'shape' && !starNeed(key, i) && !itemOpen(key, i)) list.push(btn(cx, y + 135, 360, 96, 'COMPRAR  ·  ' + itemCost(key, i) + ' MOEDAS', buyItem, { licon: 'coin', bang: coins >= itemCost(key, i) }));
-    if (key === 'shape') {   // two switches, like the OPÇÕES
-      const tog = (k2) => () => { plat[k2] = !plat[k2]; store.set('plat', plat); };
-      list.push(btn(cx - 150, y + 190, 284, 68, 'TRACEJADA', tog('dash'), { licon: 'dash', optLine: true, sw: !!plat.dash }));
-      list.push(btn(cx + 150, y + 190, 284, 68, 'DETALHES', tog('detail'), { licon: 'detail', optLine: true, sw: !!plat.detail }));
+    if (key === 'shape') {   // a switch, like the OPÇÕES
+      list.push(btn(cx, y + 190, 284, 68, 'DETALHES', () => { plat.detail = !plat.detail; store.set('plat', plat); }, { licon: 'detail', optLine: true, sw: !!plat.detail }));
     }
   }
   if (platBack === 'restart') {

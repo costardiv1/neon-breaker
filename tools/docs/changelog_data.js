@@ -1,6 +1,24 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.19.0', date: '05/12/2026', title: 'Morte súbita e sons novos',
+    added: [
+      'MORTE SÚBITA (sugestão do Wesley): toda fase normal tem um relógio no topo. Quando ele zera, aparece o aviso na tela e o disco fica mais rápido a cada bloco quebrado. Chefes, fases bônus e o INFINITO ficam de fora.',
+      'Quatro cápsulas novas no 1x1 (sugestão do Wesley): CONGELA trava o breaker do outro por 1,2 s, piscando antes; CURVA faz o seu próximo disco sair em curva; APAGÃO escurece o lado do outro por 3 s, só o rastro do disco aparece; ÍMÃ segura o próximo disco no seu breaker por até 2 s para você mirar.',
+    ],
+    changed: [
+      'Todos os efeitos sonoros foram refeitos, mais macios e combinando entre si (as músicas ficaram como estavam). O bloco quebrando agora também é de vidro, e a derrota ficou mais grave e bonita.',
+      'Cada breaker tem o seu som: a batida do disco e o zumbido de quando ele se mexe mudam de um formato para o outro.',
+      'O jogo fica todo mudo na pausa e durante os anúncios, e o som volta ao continuar.',
+      'No modo PESADELO, o chefe começa na fúria com uma barra só, com a vida inteira dele e mais 20%.',
+      'BREAKERS: a opção de linha tracejada saiu, e DETALHES agora também apaga o tracejado do meio e o contorno do emblema.',
+    ],
+    fixed: [
+      'No modo PESADELO, o chefe vinha só com metade da vida.',
+      'No app, a música tocava por baixo do anúncio.',
+    ],
+  },
+  {
     v: '1.18.1', date: '04/12/2026', title: 'Tela cheia e som de vidro',
     added: [
       'No app, quando sai uma versão nova na Play Store, a tela de atualização do Google abre sozinha logo depois de abrir o jogo. Ela baixa e reinicia o jogo, sem precisar ir até a loja.',

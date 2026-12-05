@@ -858,6 +858,8 @@ export class Game {
     this.mt = 0;
     this.press = 0;
     this.furyMul = 1;
+    this.sd = null;           // MORTE SÚBITA: { n0 } once the stage's clock ran out
+    this.sdMul = 1;
     music.setFury(false);
     const y0 = this.top + BRICK_TOP;
     this.bricks = [];
@@ -891,6 +893,9 @@ export class Game {
     if (this.boss) this.fillBand(12);
     // the time for the 3rd star: by the stage's size, or by the chapter for a boss
     this.par = st.boss ? 100 + 12 * st.w : Math.round((30 + 1.4 * this.alive) / 5) * 5;
+    // MORTE SÚBITA (Sugestão do Wesley): every normal stage has a clock; when it runs out the disc
+    // speeds up with each brick broken
+    this.sdLimit = st.boss || this.endless || this.bonus || this.tutorial ? 0 : Math.max(60, Math.round(this.par * 1.5 / 5) * 5);
     this.worldDone = false;
     this.blasts = [];
     this.bolts = [];
@@ -918,8 +923,10 @@ export class Game {
     // a gentle ramp: 600 on the first stage, +5 per stage (845 on the last)
     this.baseSpeed = this.endless ? this.endlessSpeed() : 600 + this.index * 5;
     this.resetBall();
-    if (this.boss && st.nightmare) {   // MODO PESADELO: the boss starts in fury, with more life
-      this.boss.lives = 1; this.boss.hpMax = Math.ceil(this.boss.hpMax * 1.5); this.boss.hp = this.boss.hpMax;
+    if (this.boss && st.nightmare) {   // MODO PESADELO: the boss starts in fury with ONE bar holding both of its
+      // normal lives plus 20% (a normal boss has 2 bars of hpMax: it was only getting 1.5 bars, less than normal)
+      this.boss.lives = 1; this.boss.hpMax = Math.ceil(this.boss.hpMax * 2 * 1.2); this.boss.hp = this.boss.hpMax;
+      this.boss.oneBar = true;   // drawn as one long bar, not the empty first half of two
       this.boss.enterFury();
     }
     const vl = this.pLvl('vida');
@@ -1277,9 +1284,16 @@ export class Game {
       spin: Math.random() * TAU, lost: false, gk: 0, cap: null };
   }
 
+  suddenDeath() {
+    this.sd = { n0: Math.max(1, this.alive) };
+    this.banner = { text: 'MORTE SÚBITA', sub: 'O DISCO ACELERA A CADA BLOCO', t: 2.6, max: 2.6 };
+    this.shake = Math.max(this.shake, 0.5);
+    sfx.suddenDeath();
+  }
+
   speedFactor() {
     const e = this.effects.speed;
-    return (e ? (e.type === 'slow' ? 0.72 : 1.3) : 1) * this.speedMul * this.furyMul;
+    return (e ? (e.type === 'slow' ? 0.72 : 1.3) : 1) * this.speedMul * this.furyMul * (this.sdMul || 1);
   }
 
   sizeFactor() {
@@ -1346,7 +1360,7 @@ export class Game {
     const inst = Math.abs(p.x - p.lastX) / dt;
     p.speed += (inst - p.speed) * Math.min(1, dt * 12);
     p.lastX = p.x;
-    sfx.engine(p.speed);
+    sfx.engine(p.speed, this.plat.shape);
 
     this.updateFx(dt);
 
@@ -1393,6 +1407,8 @@ export class Game {
     }
 
     if (this.launched) this.stageT += dt;
+    if (this.sdLimit && !this.sd && this.alive > 0 && this.stageT >= this.sdLimit) this.suddenDeath();
+    if (this.sd) this.sdMul = 1.1 + 0.35 * (1 - Math.max(0, this.alive) / this.sd.n0);
     // a disc left sitting on the platform launches by itself
     if (this.holding) { this.holdT += dt; if (this.holdT >= AUTO_LAUNCH) this.launch(); } else this.holdT = 0;
 
@@ -2011,7 +2027,7 @@ export class Game {
     b.y = qy + ny * (r + PAD_TH / 2 + 0.5);
     this.mark(b);
     this.combo = 0;
-    sfx.paddle();
+    sfx.paddle(this.plat.shape);
     this.padPulses.push({ u: qx - p.x, t: 0 });
     p.hit = 1;
     const pal = this.palette();
@@ -3179,7 +3195,17 @@ export class Game {
     } else glowText(c, E ? fmtTime(E.t) : String(this.score), W / 2, hy, 36, WHITE, col, 'center', 700, 3);
     const sub = E ? this.score + ' PONTOS  ·  ' + (this.boss || E.intro ? 'CHEFÃO' : 'CHEFÃO EM ' + fmtTime(Math.max(0, E.bossT)))
       : this.bonus ? this.bonus.name + (this.rainMul > 1 ? '  ·  COMBO x' + this.rainMul : '') : stageLabel(this.index) + '  ·  ' + (this.boss ? 'CHEFÃO' : this.world.name);
-    glowText(c, sub, W / 2, hy + 36, 13, rgba(col, 0.85), col, 'center', 500, 4);
+    if (this.sd) {
+      // the clock ran out: the warning pulses where the stage name was
+      c.globalAlpha = 0.6 + 0.4 * Math.abs(Math.sin(this.t * 5));
+      glowText(c, 'MORTE SÚBITA', W / 2, hy + 36, 14, WHITE, '#ff2d4a', 'center', 700, 8);
+      c.globalAlpha = 1;
+    } else if (this.sdLimit) {
+      const left = Math.max(0, this.sdLimit - this.stageT), low = left <= 10;
+      if (low) c.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(this.t * 6));
+      glowText(c, sub + '  ·  ' + fmtTime(Math.ceil(left)), W / 2, hy + 36, 13, low ? WHITE : rgba(col, 0.85), low ? '#ff2d4a' : col, 'center', 500, 4);
+      c.globalAlpha = 1;
+    } else glowText(c, sub, W / 2, hy + 36, 13, rgba(col, 0.85), col, 'center', 500, 4);
     for (let i = 0; i < Math.min(this.bonus ? 1 : this.lives, 6); i++) drawHeart(c, 38 + i * 28, hy - 1, 10, col);   // the lives, as hearts
     if (this.wallet) {
       drawSprite(c, coinSprite(), 30, hy + 18, 0.62);
@@ -3203,15 +3229,15 @@ export class Game {
     const b = this.boss, col = this.col;
     const y = this.top + 26;
     glowText(c, b.name + (b.fury ? '  ·  FÚRIA' : ''), W / 2, y, 13, WHITE, col, 'center', 700, 4);
-    const bw = 250, gap = 14, x0 = W / 2 - bw - gap / 2;
-    for (let i = 0; i < 2; i++) {
+    const one = !!b.oneBar, n = one ? 1 : 2, gap = 14, bw = one ? 250 * 2 + gap : 250, x0 = W / 2 - (n * bw + (n - 1) * gap) / 2;
+    for (let i = 0; i < n; i++) {
       const x = x0 + i * (bw + gap);
-      const frac = i === 0 ? (b.lives === 2 ? b.hp / b.hpMax : 0) : (b.lives === 2 ? 1 : b.hp / b.hpMax);
+      const frac = one ? b.hp / b.hpMax : i === 0 ? (b.lives === 2 ? b.hp / b.hpMax : 0) : (b.lives === 2 ? 1 : b.hp / b.hpMax);
       roundRectPath(c, x, y + 14, bw, 10, 5);
       c.strokeStyle = rgba(col, 0.6); c.lineWidth = 1.5; c.stroke();
       if (frac > 0) {
         roundRectPath(c, x + 2, y + 16, (bw - 4) * Math.max(0, frac), 6, 3);
-        c.fillStyle = i === 1 && b.lives === 2 ? rgba(col, 0.35) : col;
+        c.fillStyle = !one && i === 1 && b.lives === 2 ? rgba(col, 0.35) : col;
         c.shadowColor = col; c.shadowBlur = 10 * view.blur; c.fill(); c.shadowBlur = 0;
       }
     }

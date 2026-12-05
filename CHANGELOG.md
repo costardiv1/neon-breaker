@@ -2,6 +2,26 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.19.0] · 05/12/2026 · Morte súbita e sons novos
+
+### Adicionado
+
+- MORTE SÚBITA (sugestão do Wesley): toda fase normal tem um relógio no topo. Quando ele zera, aparece o aviso na tela e o disco fica mais rápido a cada bloco quebrado. Chefes, fases bônus e o INFINITO ficam de fora.
+- Quatro cápsulas novas no 1x1 (sugestão do Wesley): CONGELA trava o breaker do outro por 1,2 s, piscando antes; CURVA faz o seu próximo disco sair em curva; APAGÃO escurece o lado do outro por 3 s, só o rastro do disco aparece; ÍMÃ segura o próximo disco no seu breaker por até 2 s para você mirar.
+
+### Alterado
+
+- Todos os efeitos sonoros foram refeitos, mais macios e combinando entre si (as músicas ficaram como estavam). O bloco quebrando agora também é de vidro, e a derrota ficou mais grave e bonita.
+- Cada breaker tem o seu som: a batida do disco e o zumbido de quando ele se mexe mudam de um formato para o outro.
+- O jogo fica todo mudo na pausa e durante os anúncios, e o som volta ao continuar.
+- No modo PESADELO, o chefe começa na fúria com uma barra só, com a vida inteira dele e mais 20%.
+- BREAKERS: a opção de linha tracejada saiu, e DETALHES agora também apaga o tracejado do meio e o contorno do emblema.
+
+### Corrigido
+
+- No modo PESADELO, o chefe vinha só com metade da vida.
+- No app, a música tocava por baixo do anúncio.
+
 ## [1.18.1] · 04/12/2026 · Tela cheia e som de vidro
 
 ### Adicionado

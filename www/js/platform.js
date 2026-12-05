@@ -150,13 +150,16 @@ function platformBody(c, plat, x, y, hw, t, theme, hit) {
   const rail = shapePoints(plat.shape, x, y, hw, 20, 0.84, 10);
   polyPath(c, rail);
   neon(c, g2, gb, ga, 2.4, 0.5);
-  const data = shapePoints(plat.shape, x, y, hw, 16, 0.6, 18);
-  c.save();
-  c.setLineDash([5, 7]);
-  c.lineDashOffset = -t * 36;
-  polyPath(c, data);
-  neon(c, g3, ga, gb, 1.6, 0.4);
-  c.restore();
+  const detail = plat.detail !== false;   // DETALHES off: no data line, no shape details, no frame around the emblem
+  if (detail) {
+    const data = shapePoints(plat.shape, x, y, hw, 16, 0.6, 18);
+    c.save();
+    c.setLineDash([5, 7]);
+    c.lineDashOffset = -t * 36;
+    polyPath(c, data);
+    neon(c, g3, ga, gb, 1.6, 0.4);
+    c.restore();
+  }
   // struts linking main line and rail
   c.beginPath();
   for (const k of [-0.62, -0.25, 0.25, 0.62]) {
@@ -167,15 +170,11 @@ function platformBody(c, plat, x, y, hw, t, theme, hit) {
   neon(c, g2, ga, gb, 1.4, 0.3);
 
   // details of each shape
-  if (plat.detail !== false) shapeDetail(c, plat.shape, x, y, hw, t, g2, g3, ga, gb);
+  if (detail) shapeDetail(c, plat.shape, x, y, hw, t, g2, g3, ga, gb);
 
-  // main line (solid, or dashed and flowing when the player picks it)
+  // main line
   polyPath(c, main);
-  if (plat.dash) {
-    c.save(); c.setLineDash([15, 8]); c.lineDashOffset = -t * 45;
-    neon(c, g1, ga, gb, 7, pulse);
-    c.restore();
-  } else neon(c, g1, ga, gb, 7, pulse);
+  neon(c, g1, ga, gb, 7, pulse);
   // LÂMINA blinks white when hit
   if (hit > 0 && SHAPES[plat.shape].name === 'LÂMINA') {
     const a = (0.5 - 0.5 * Math.cos((1 - hit) * 4 * Math.PI)) * hit;   // two soft pulses
@@ -207,7 +206,7 @@ function platformBody(c, plat, x, y, hw, t, theme, hit) {
   c.restore();
 
   const ey = y + Math.max(0, SHAPES[plat.shape].y(0, hw)) + 40;
-  if (EMBLEMS[plat.emb] !== 'NENHUM') emblemFrame(c, plat.shape, x, ey, t, g2, ga, gb);
+  if (detail && EMBLEMS[plat.emb] !== 'NENHUM') emblemFrame(c, plat.shape, x, ey, t, g2, ga, gb);
   drawEmblem(c, plat.emb, x, ey, t, g1, ga, gb);
 }
 
