@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Breaker · Painel</title>
+<style>
+@font-face { font-family: "Orbitron"; src: url(data:font/ttf;base64,/*FONT*/) format("truetype"); font-weight: 400 900; }
+:root { --c: #00e5ff; --bg: #05060a; --panel: #0b0e16; --ink: #e6f3ff; --dim: #8a93a6; --line: #1c2230; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 15px/1.5 "Segoe UI", Roboto, Arial, sans-serif; background:
+  radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--c) 16%, transparent), transparent 55%),
+  linear-gradient(color-mix(in srgb, var(--c) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 40px,
+  linear-gradient(90deg, color-mix(in srgb, var(--c) 5%, transparent) 1px, transparent 1px) 0 0 / 40px 100%;
+  min-height: 100vh; padding: 20px 16px 120px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1, h2, .orb { font-family: "Orbitron", sans-serif; letter-spacing: .08em; }
+h1 { margin: 6px 0 2px; font-size: clamp(22px, 5vw, 38px); font-weight: 900; color: var(--c); text-shadow: 0 0 12px var(--c), 0 0 30px color-mix(in srgb, var(--c) 50%, transparent); }
+.sub { color: var(--dim); font-size: 13px; }
+h2 { font-size: 15px; font-weight: 700; color: var(--c); margin: 0 0 14px; text-transform: uppercase; text-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.cbtn { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--bg)); cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 55%, transparent); flex: none; transition: transform .15s; }
+.cbtn:active { transform: scale(.92); }
+.cbtn svg { width: 26px; height: 26px; }
+.veil { position: fixed; inset: 0; background: #000c; z-index: 30; display: none; align-items: center; justify-content: center; padding: 16px; }
+.veil.on { display: flex; }
+.box { background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 14px; padding: 20px; width: min(420px, 100%); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 30%, transparent); }
+.box h2 { text-align: center; font-size: 26px; font-weight: 900; letter-spacing: .3em; margin-bottom: 18px; }
+.colors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.copt { --k: #fff; display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--k) 30%, transparent); background: color-mix(in srgb, var(--k) 4%, transparent); cursor: pointer; color: var(--ink); text-align: left; }
+.copt.sel { border-color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--k) 55%, transparent); }
+.copt .disc { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--k); display: grid; place-items: center; box-shadow: 0 0 6px var(--k); flex: none; }
+.copt .disc::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--k); }
+.copt b { font-family: Orbitron; font-size: 11px; letter-spacing: .06em; display: block; text-shadow: 0 0 6px var(--k); }
+.copt .blk { display: flex; gap: 3px; margin-top: 5px; }
+.copt .blk i { width: 15px; height: 6px; border: 1px solid var(--k); border-radius: 2px; }
+.copt .blk i:nth-child(1) { opacity: .35; } .copt .blk i:nth-child(2) { opacity: .55; } .copt .blk i:nth-child(3) { opacity: .75; }
+.nbtn { font-family: Orbitron; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink); background: color-mix(in srgb, var(--c) 8%, var(--bg)); border: 1.5px solid var(--c); border-radius: 10px; padding: 10px 12px; cursor: pointer; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); }
+.nbtn:active { transform: scale(.96); }
+.nbtn.back { display: block; margin: 18px auto 0; min-width: 120px; }
+.nrow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+textarea.notes { width: 100%; min-height: 240px; resize: vertical; background: color-mix(in srgb, var(--c) 4%, var(--bg)); color: var(--ink); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 10px; padding: 12px; font: 15px/1.5 "Segoe UI", Roboto, Arial, sans-serif; outline: none; }
+textarea.notes:focus { border-color: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); }
+.hint { color: var(--dim); font-size: 12px; text-align: center; margin-top: 8px; min-height: 18px; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 14px; }
+.two { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); margin-bottom: 14px; }
+.card { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; position: relative; }
+.card.glow { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 18%, transparent); }
+.kpi .n { font-family: Orbitron; font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.kpi .l { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.kpi .s { color: var(--dim); font-size: 12px; margin-top: 4px; }
+.meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 8px; }
+.meter i { display: block; height: 100%; background: var(--c); box-shadow: 0 0 8px var(--c); border-radius: 4px; }
+ul.list { list-style: none; margin: 0; padding: 0; }
+ul.list li { padding: 8px 0 8px 28px; border-top: 1px solid var(--line); position: relative; }
+ul.list li:first-child { border-top: 0; }
+ul.list li::before { content: "▸"; position: absolute; left: 6px; top: 8px; color: var(--c); }
+ul.list li.ok::before { content: "✓"; }
+ul.list li.wait::before { content: "◷"; color: #ffd21f; }
+.date { color: var(--dim); font-size: 12px; white-space: nowrap; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 9px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; vertical-align: 1px; }
+.tag.c { border-color: color-mix(in srgb, var(--c) 50%, transparent); color: var(--c); }
+code { background: var(--line); padding: 0 5px; border-radius: 4px; font-size: 13px; }
+details { border-top: 1px solid var(--line); }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; padding: 10px 0; list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary .v { font-family: Orbitron; color: var(--c); font-weight: 700; }
+summary::before { content: "+"; font-family: Orbitron; color: var(--c); width: 14px; flex: none; }
+details[open] > summary::before { content: "−"; }
+summary .grow { flex: 1; }
+label.chk { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0 7px 24px; cursor: pointer; }
+label.chk input { appearance: none; width: 18px; height: 18px; flex: none; margin-top: 2px; border: 2px solid var(--c); border-radius: 4px; background: transparent; cursor: pointer; display: grid; place-content: center; }
+label.chk input:checked { background: var(--c); box-shadow: 0 0 8px var(--c); }
+label.chk input:checked::after { content: "✓"; color: var(--bg); font-weight: 900; font-size: 13px; line-height: 1; }
+label.chk input:disabled { opacity: .55; cursor: default; }
+label.chk input:checked + span { color: var(--dim); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font: 11px "Segoe UI", Arial, sans-serif; fill: var(--dim); }
+.chart .lbl { fill: var(--ink); font-weight: 600; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.tip { position: fixed; pointer-events: none; background: #000d; border: 1px solid var(--c); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: var(--ink); z-index: 20; opacity: 0; transition: opacity .1s; max-width: 260px; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 35%, transparent); }
+.tip b { color: var(--c); font-family: Orbitron; font-weight: 700; }
+.idea h3 { font-family: Orbitron; font-size: 12px; color: var(--ink); letter-spacing: .06em; margin: 16px 0 4px; }
+.qbtn { position: fixed; right: 20px; bottom: 20px; width: 84px; height: 84px; border-radius: 50%; font-size: 44px; border: 3px solid var(--c); background: radial-gradient(circle, color-mix(in srgb, var(--c) 25%, var(--panel)), var(--panel)); cursor: pointer; z-index: 10; box-shadow: 0 0 22px var(--c), inset 0 0 14px color-mix(in srgb, var(--c) 40%, transparent); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.qbtn.hit { animation: bonk .22s; }
+@keyframes bonk { 30% { transform: scale(.85) rotate(-14deg); } 70% { transform: scale(1.12) rotate(8deg); } }
+.qcount { position: fixed; right: 20px; bottom: 108px; width: 84px; text-align: center; font-family: Orbitron; font-size: 12px; color: var(--c); z-index: 10; text-shadow: 0 0 6px var(--c); }
+.qua { position: fixed; font-family: Orbitron; font-weight: 900; color: var(--c); text-shadow: 0 0 10px var(--c); pointer-events: none; z-index: 11; animation: up 0.9s ease-out forwards; }
+@keyframes up { to { transform: translate(var(--dx), -110px) rotate(var(--r)); opacity: 0; } }
+footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>NEON BREAKER</h1>
+      <div class="sub orb">PAINEL DO DESENVOLVIMENTO · <span id="built"></span></div>
+    </div>
+    <button class="cbtn" id="colorBtn" title="Cor" aria-label="Cor"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2c-5 0-8.8 3.6-8.8 8.3 0 4.6 3.8 8.3 8.3 8.3 1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.8-1.6 1.8-1.6h2.1c2.6 0 4.6-1.6 4.6-4.4 0-3.6-3.9-6.2-8.8-6.2z"/><circle cx="7.6" cy="11" r="1.3" fill="#ff2d4a" stroke="none"/><circle cx="10" cy="7.3" r="1.3" fill="#ffd21f" stroke="none"/><circle cx="14.4" cy="7.1" r="1.3" fill="#2bff88" stroke="none"/><circle cx="17" cy="10.4" r="1.3" fill="#00e5ff" stroke="none"/></svg></button>
+  </header>
+
+  <div class="grid kpis" id="kpis"></div>
+
+  <div class="grid two">
+    <section class="card glow"><h2>Status</h2><ul class="list" id="status"></ul></section>
+    <section class="card"><h2>Próximos passos</h2><div id="next"></div></section>
+  </div>
+
+  <div class="grid two">
+    <section class="card"><h2>Versões ao longo do tempo</h2><div id="chCumul"></div></section>
+    <section class="card"><h2>Mudanças por versão</h2><div id="chBars"></div></section>
+  </div>
+
+  <div class="grid two">
+    <section class="card"><h2>Testes para fazer</h2><div class="sub" style="margin:-6px 0 8px">Marque aqui o que já testou (fica salvo neste aparelho).</div><div id="tests"></div></section>
+    <section class="card"><h2>Últimas versões</h2><div id="recent"></div></section>
+  </div>
+
+  <div class="grid two">
+    <section class="card idea"><h2>Ideias para o futuro</h2><div id="ideas"></div></section>
+    <section class="card"><h2>Tudo que já foi feito</h2><div id="chTotals"></div></section>
+  </div>
+
+  <footer>Gerado por <code>node tools/painel/build.js</code> a partir do BASTIDORES, do CHECKLIST e do histórico de versões.</footer>
+</div>
+
+<div class="qcount" id="qcount"></div>
+<button class="qbtn" id="quack" title="Clique: qua · Segure 1 s: notas">🪿</button>
+<div class="tip" id="tip"></div>
+<div class="veil" id="colorVeil"><div class="box"><h2>COR</h2><div class="colors" id="colors"></div><button class="nbtn back" id="colorBack">↰ VOLTAR</button></div></div>
+<div class="veil" id="notesVeil"><div class="box"><h2>NOTAS</h2>
+  <textarea class="notes" id="notes" placeholder="Anote aqui as sugestões para o jogo. Fica salvo sozinho neste aparelho."></textarea>
+  <div class="nrow"><button class="nbtn" id="nCopy">COPIAR</button><button class="nbtn" id="nSend">ENVIAR AO GITHUB</button><button class="nbtn" id="nClear">LIMPAR</button></div>
+  <div class="hint" id="nHint"></div>
+  <button class="nbtn back" id="notesBack">↰ VOLTAR</button></div></div>
+
+<script>
+const D = /*DATA*/;
+const QUACK = 'data:audio/wav;base64,/*QUACK*/';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/`(.+?)`/g, '<code>$1</code>');
+const splitDate = (t) => { const m = t.match(/^(.*?)\s*\((\d\d\/\d\d\/\d{4})\)\s*$/); return m ? [m[1], m[2]] : [t, '']; };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('painel_' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('painel_' + k, JSON.stringify(v)) };
+
+// ---- color ----
+let ci = store.get('color', 0) % D.themes.length;
+function paint() {
+  document.documentElement.style.setProperty('--c', D.themes[ci].c);
+  $('colors').innerHTML = D.themes.map((t, i) => `<button class="copt ${i === ci ? 'sel' : ''}" data-i="${i}" style="--k:${t.c}"><span class="disc"></span><span><b>${t.n}</b><span class="blk"><i></i><i></i><i></i><i></i></span></span></button>`).join('');
+  store.set('color', ci);
+  drawCharts();
+}
+const veil = (id, on) => $(id).classList.toggle('on', on);
+$('colorBtn').onclick = () => veil('colorVeil', true);
+$('colorBack').onclick = () => veil('colorVeil', false);
+$('colors').onclick = (e) => { const b = e.target.closest('.copt'); if (!b) return; ci = +b.dataset.i; paint(); veil('colorVeil', false); };
+document.querySelectorAll('.veil').forEach((v) => v.addEventListener('click', (e) => { if (e.target === v) v.classList.remove('on'); }));
+
+// ---- kpis ----
+$('built').textContent = 'ATUALIZADO EM ' + D.built;
+const testsTotal = D.testsDone + D.testsPending;
+const kpi = (n, l, s, pct) => `<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div>${pct != null ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ''}<div class="s">${s}</div></div>`;
+$('kpis').innerHTML =
+  kpi(D.curVer[0], 'Versão atual', 'publicada em ' + D.curVer[1]) +
+  kpi(D.TESTERS.n + ' / ' + D.TESTERS.goal, 'Testadores', 'no teste fechado em ' + D.TESTERS.when, D.TESTERS.n / D.TESTERS.goal * 100) +
+  kpi(D.nVersions, 'Versões lançadas', 'desde 04/11/2026') +
+  kpi(D.devDays, 'Dias de projeto', 'uma versão a cada ' + (D.devDays / D.nVersions).toFixed(1).replace('.', ',') + ' dia') +
+  kpi(D.suggestions.length + ' / 10', 'Sugestões na fila', D.suggestions.length >= 10 ? 'hora de fazer e subir!' : 'com 10, faz tudo e sobe', Math.min(100, D.suggestions.length * 10)) +
+  kpi(D.testsPending, 'Testes pendentes', Math.round(D.testsDone / testsTotal * 100) + '% de ' + testsTotal + ' já testados', D.testsDone / testsTotal * 100);
+
+// ---- status & next ----
+$('status').innerHTML = D.STATUS.map((s) => `<li class="${s.ok ? 'ok' : 'wait'}"><b>${esc(s.k)}</b><br><span class="sub">${esc(s.v)}</span></li>`).join('') +
+  D.goals.map((g) => `<li class="${g.done ? 'ok' : 'wait'}">${md(g.t)}</li>`).join('');
+const sugList = D.suggestions.map((s) => { const [t, d] = splitDate(s.t); return `<li>${md(t)} <span class="date">${d}</span></li>`; }).join('');
+$('next').innerHTML = `<div class="sub" style="margin-bottom:6px">Pedidos na fila, ainda não feitos:</div><ul class="list">${sugList || '<li>Nenhum pedido na fila.</li>'}</ul>`;
+
+// ---- tests ----
+const checked = store.get('tests', {});
+$('tests').innerHTML = D.ck.filter((s) => s.list.length).map((s, k) => {
+  const pend = s.list.filter((t) => !t.done).length;
+  return `<details ${k < 2 && pend ? 'open' : ''}><summary><span class="v">${esc(s.v)}</span><span class="grow date">${esc(s.date)}</span><span class="tag ${pend ? 'c' : ''}">${pend ? pend + ' para testar' : 'tudo testado'}</span></summary>` +
+    s.list.map((t) => {
+      const key = s.v + '|' + t.t;
+      return `<label class="chk"><input type="checkbox" data-k="${esc(key)}" ${t.done || checked[key] ? 'checked' : ''} ${t.done ? 'disabled' : ''}><span>${md(t.t)}${t.claude ? '<span class="tag">testado pelo Claude</span>' : ''}</span></label>`;
+    }).join('') + '</details>';
+}).join('');
+$('tests').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) checked[k] = 1; else delete checked[k]; store.set('tests', checked); });
+
+// ---- recent versions ----
+const sec = (title, arr) => arr.length ? `<div class="sub" style="margin-top:6px">${title}</div><ul class="list">${arr.map((x) => `<li>${md(x)}</li>`).join('')}</ul>` : '';
+$('recent').innerHTML = D.recent.map((v, k) => `<details ${k === 0 ? 'open' : ''}><summary><span class="v">${esc(v.v)}</span><span class="grow">${esc(v.title)}</span><span class="date">${esc(v.date)}</span></summary>${sec('NOVO', v.added)}${sec('MUDOU', v.changed)}${sec('CORRIGIDO', v.fixed)}</details>`).join('');
+
+// ---- ideas ----
+$('ideas').innerHTML = D.ideas.map((b) => `<h3>${esc(b.title.replace(/^Ideias para o /, ''))}</h3><ul class="list">${b.list.map((i) => { const [t, d] = splitDate(i.t); return `<li>${md(t)} <span class="date">${d}</span></li>`; }).join('')}</ul>`).join('');
+
+// ---- charts ----
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+function bindTips(root) {
+  root.querySelectorAll('[data-tip]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => showTip(e, el.dataset.tip));
+    el.addEventListener('pointerleave', hideTip);
+  });
+}
+function drawCharts() {
+  const C = getComputedStyle(document.documentElement).getPropertyValue('--c').trim();
+  // cumulative versions, step line
+  { const W = 520, H = 240, L = 34, R = 14, T = 30, B = 34, d = D.cumul, max = d[d.length - 1].c;
+    const ts = d.map((p) => { const [a, b, c] = p.d.split('/').map(Number); return Date.UTC(c, b - 1, a); });
+    const t0 = ts[0], t1 = ts[ts.length - 1];
+    const x = (t) => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), y = (v) => H - B - v / max * (H - T - B);
+    let path = `M${x(ts[0])},${y(0)}`; d.forEach((p, i) => { path += ` V${y(p.c)}` + (i < d.length - 1 ? ` H${x(ts[i + 1])}` : ''); });
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f)).map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+    const xl = [0, Math.floor(d.length / 2), d.length - 1].map((i) => `<text x="${x(ts[i])}" y="${H - 12}" text-anchor="middle">${d[i].d.slice(0, 5)}</text>`).join('');
+    const hits = d.map((p, i) => { const x0 = i ? (x(ts[i - 1]) + x(ts[i])) / 2 : L, x1 = i < d.length - 1 ? (x(ts[i]) + x(ts[i + 1])) / 2 : W - R;
+      return `<rect x="${x0}" y="${T}" width="${Math.max(1, x1 - x0)}" height="${H - T - B}" fill="transparent" data-tip="<b>${p.d}</b><br>${p.n} ${p.n > 1 ? 'versões' : 'versão'} nesse dia<br>${p.c} no total"/>`; }).join('');
+    const last = d[d.length - 1];
+    $('chCumul').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total de versões lançadas por dia">${grid}${xl}
+      <path d="${path} V${y(0)} H${x(ts[0])}Z" fill="${C}" opacity=".08"/>
+      <path d="${path}" fill="none" stroke="${C}" stroke-width="2" style="filter:drop-shadow(0 0 4px ${C})"/>
+      ${d.map((p, i) => `<circle cx="${x(ts[i])}" cy="${y(p.c)}" r="3" fill="${C}" stroke="var(--panel)" stroke-width="2"/>`).join('')}
+      <text class="lbl" x="${x(t1) - 4}" y="${y(last.c) - 10}" text-anchor="end">${last.c} versões</text>${hits}</svg>
+      <div class="sub">Total de versões lançadas, dia a dia. Os dias de 04/11 e 16/11 tiveram várias versões de uma vez.</div>`;
+    bindTips($('chCumul')); }
+  // stacked bars per version
+  { const W = 520, H = 240, L = 28, R = 8, T = 14, B = 46, d = D.perVersion;
+    const max = Math.max(...d.map((v) => v.a + v.c + v.f)), bw = (W - L - R) / d.length;
+    const y = (v) => H - B - v / max * (H - T - B);
+    const grid = [0, Math.round(max / 2), max].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+    const bars = d.map((v, i) => {
+      const x = L + i * bw + 2, w = bw - 4; let base = 0; let out = '';
+      [['a', 1, ''], ['c', 0.45, ''], ['f', 1, 'url(#hatch)']].forEach(([k, op, pat]) => {
+        const n = v[k]; if (!n) return;
+        const y0 = y(base), y1 = y(base + n); base += n;
+        out += `<rect x="${x}" y="${y1 + 1}" width="${w}" height="${Math.max(0, y0 - y1 - 2)}" rx="2" fill="${pat || C}" opacity="${op}"/>`;
+      });
+      const tipTxt = `<b>${esc(v.v)}</b> ${esc(v.t)}<br>${v.a} novo · ${v.c} mudou · ${v.f} corrigido`;
+      return out + `<text x="${x + w / 2}" y="${H - B + 12}" text-anchor="end" transform="rotate(-50 ${x + w / 2} ${H - B + 12})">${esc(v.v)}</text>` +
+        `<rect x="${x - 2}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-tip="${esc(tipTxt)}"/>`;
+    }).join('');
+    $('chBars').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Itens novos, mudados e corrigidos nas últimas versões">
+      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${C}" opacity=".18"/><line x1="0" y1="0" x2="0" y2="6" stroke="${C}" stroke-width="2.5"/></pattern></defs>
+      ${grid}${bars}</svg>
+      <div class="legend"><span><i class="sw" style="background:${C}"></i>novo</span><span><i class="sw" style="background:${C};opacity:.45"></i>mudou</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,${C} 0 2px,transparent 2px 5px);outline:1px solid ${C}"></i>corrigido</span></div>
+      <div class="sub">Últimas ${d.length} versões. Passe o dedo ou o mouse para ver os números.</div>`;
+    bindTips($('chBars')); }
+  // totals as horizontal bars
+  { const t = D.totals, rows = [['Novidades', t.a], ['Mudanças', t.c], ['Correções', t.f]], max = Math.max(t.a, t.c, t.f), sum = t.a + t.c + t.f;
+    $('chTotals').innerHTML = `<div class="kpi"><div class="n">${sum}</div><div class="s" style="margin-bottom:10px">itens no histórico de ${D.nVersions} versões</div></div>` +
+      rows.map(([n, v]) => `<div style="margin:10px 0" data-tip="<b>${n}</b><br>${v} itens (${Math.round(v / sum * 100)}%)"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b>${v}</b></div><div class="meter" style="height:12px"><i style="width:${v / max * 100}%"></i></div></div>`).join('');
+    bindTips($('chTotals')); }
+}
+paint();
+addEventListener('scroll', hideTip, { passive: true });
+
+// ---- quack ----
+let n = store.get('quacks', 0), ac, buf;
+const showN = () => { $('qcount').textContent = n ? n + ' QUA' + (n > 1 ? 'S' : '') : ''; };
+showN();
+async function quack() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (!buf) buf = await ac.decodeAudioData(await (await fetch(QUACK)).arrayBuffer());
+    const s = ac.createBufferSource(); s.buffer = buf; s.playbackRate.value = 0.88 + Math.random() * 0.26; s.connect(ac.destination); s.start();
+  } catch { const a = new Audio(QUACK); a.preservesPitch = false; a.playbackRate = 0.9 + Math.random() * 0.2; a.play(); }
+}
+$('quack').addEventListener('pointerdown', (e) => {
+  quack(); n++; store.set('quacks', n); showN();
+  const b = e.currentTarget; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+  const q = document.createElement('div'); q.className = 'qua'; q.textContent = Math.random() < 0.15 ? 'QUA QUA!' : 'QUA!';
+  q.style.left = (innerWidth - 110 + Math.random() * 40) + 'px'; q.style.top = (innerHeight - 120) + 'px';
+  q.style.setProperty('--dx', (Math.random() * 80 - 60) + 'px'); q.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg');
+  q.style.fontSize = (16 + Math.random() * 12) + 'px';
+  document.body.appendChild(q); setTimeout(() => q.remove(), 950);
+});
+// ---- notes: hold the duck for 1 s ----
+let hold;
+const stopHold = () => clearTimeout(hold);
+$('quack').addEventListener('pointerdown', () => { stopHold(); hold = setTimeout(() => { veil('notesVeil', true); $('notes').focus(); }, 1000); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => $('quack').addEventListener(ev, stopHold));
+$('quack').addEventListener('contextmenu', (e) => e.preventDefault());
+const notes = $('notes'), hint = (t) => { $('nHint').textContent = t; };
+notes.value = store.get('notes', '');
+notes.addEventListener('input', () => { store.set('notes', notes.value); hint('salvo'); });
+$('notesBack').onclick = () => { veil('notesVeil', false); hint(''); };
+$('nCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(notes.value); } catch { notes.select(); document.execCommand('copy'); }
+  hint('copiado! é só colar na conversa com o Claude');
+};
+$('nSend').onclick = () => {
+  if (!notes.value.trim()) { hint('escreva alguma coisa primeiro'); return; }
+  const d = new Date().toLocaleDateString('pt-BR');
+  open('https://github.com/costardiv1/neon-breaker/issues/new?title=' + encodeURIComponent('Sugestões do painel (' + d + ')') + '&body=' + encodeURIComponent(notes.value), '_blank');
+  hint('abriu o GitHub: confirme lá em "Create"');
+};
+let sure = 0;
+$('nClear').onclick = () => {
+  if (Date.now() - sure > 3000) { sure = Date.now(); hint('toque de novo em LIMPAR para apagar tudo'); return; }
+  notes.value = ''; store.set('notes', ''); hint('apagado'); sure = 0;
+};
+</script>
+</body>
+</html>

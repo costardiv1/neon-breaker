@@ -1,0 +1,76 @@
+// Builds painel.html: a one-page dashboard of the game's development, read from
+// BASTIDORES.md, CHECKLIST.md and tools/docs/changelog_data.js. Self-contained
+// (font and quack embedded). Run from the repo root: node tools/painel/build.js
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
+
+// things that live outside the repo files; update at each release
+const STATUS = [
+  { k: 'Site', v: 'Publicado na versão atual', ok: true },
+  { k: 'Play Store (teste fechado Alpha)', v: '1.18.0 (11800) liberada no app', ok: true },
+  { k: 'Testadores', v: '8 participando (04/12/2026); para abrir a loja a todos, o Google pede 12 por 14 dias seguidos', ok: false },
+  { k: 'Placar online', v: 'Espera o Supabase ser ligado', ok: false },
+];
+
+// closed-test testers opted in (Play Console dashboard) and the 12 Google asks for production access
+const TESTERS = { n: 8, goal: 12, when: '04/12/2026' };
+
+const changelog = require(path.join(ROOT, 'tools/docs/changelog_data.js'));
+const themes = [...rd('www/js/themes.js').matchAll(/name: '([^']+)',\s*c: '(#[0-9a-f]{6})'/gi)].map((m) => ({ n: m[1], c: m[2] }));
+
+// ---- BASTIDORES ----
+const bast = rd('BASTIDORES.md');
+const curVer = (bast.match(/Versão atual publicada: \*\*([^*]+)\*\* \(([^)]+)\)/) || []).slice(1);
+const section = (txt, title, level = '## ') => {
+  const i = txt.indexOf('\n' + level + title);
+  if (i < 0) return '';
+  const rest = txt.slice(i + 1 + level.length + title.length);
+  const j = rest.search(new RegExp('\\n#{1,' + (level.length - 1) + '} '));
+  return j < 0 ? rest : rest.slice(0, j);
+};
+const items = (txt) => txt.split('\n').filter((l) => /^- /.test(l)).map((l) => {
+  const m = l.match(/^- \[( |x)\] (.*)$/);
+  return m ? { done: m[1] === 'x', t: m[2] } : { done: false, t: l.slice(2), plain: true };
+});
+const goals = items(section(bast, 'Objetivos'));
+const sugText = section(bast, 'Sugestões');
+const suggestions = items(sugText.split('\n### ')[0]);
+const ideas = sugText.split('\n### ').slice(1).map((b) => ({ title: b.split('\n')[0].trim(), list: items(b) }));
+
+// ---- CHECKLIST ----
+const ck = rd('CHECKLIST.md').split('\n## ').slice(1).map((b) => {
+  const head = b.split('\n')[0];
+  const m = head.match(/^(\S+) \(([^)]+)\)/) || [null, head, ''];
+  return { v: m[1], date: m[2], list: items(b).map((it) => ({ ...it, claude: /testado pelo Claude/.test(it.t), t: it.t.replace(/\s*\*\(testado pelo Claude\)\*/, '') })) };
+});
+const allTests = ck.flatMap((s) => s.list);
+const testsDone = allTests.filter((t) => t.done).length;
+const testsPending = allTests.length - testsDone;
+const pendingRecent = ck.slice(0, 6).filter((s) => s.list.some((t) => !t.done));
+
+// ---- charts data ----
+const parseDate = (d) => { const [dd, mm, yy] = d.split('/').map(Number); return Date.UTC(yy, mm - 1, dd); };
+const versions = [...changelog].reverse();   // oldest first
+const firstDay = parseDate(versions[0].date);
+const today = Date.UTC(2026, 11, 4);
+const devDays = Math.round((Date.now() - firstDay) / 864e5) + 1;
+const byDay = {};
+versions.forEach((v) => { byDay[v.date] = (byDay[v.date] || 0) + 1; });
+let acc = 0;
+const cumul = Object.keys(byDay).sort((a, b) => parseDate(a) - parseDate(b)).map((d) => ({ d, n: byDay[d], c: (acc += byDay[d]) }));
+const perVersion = versions.slice(-24).map((v) => ({ v: v.v, t: v.title, a: v.added.length, c: v.changed.length, f: v.fixed.length }));
+const totals = versions.reduce((s, v) => ({ a: s.a + v.added.length, c: s.c + v.changed.length, f: s.f + v.fixed.length }), { a: 0, c: 0, f: 0 });
+
+const DATA = { STATUS, TESTERS, themes, curVer, goals, suggestions, ideas, ck: ck.slice(0, 12), pendingRecent, testsDone, testsPending, cumul, perVersion, totals, devDays, nVersions: versions.length, built: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), recent: changelog.slice(0, 8) };
+
+const font = fs.readFileSync(path.join(ROOT, 'www/fonts/Orbitron.ttf')).toString('base64');
+const quack = fs.readFileSync(path.join(ROOT, 'www/sfx/quack.wav')).toString('base64');
+const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+const out = tpl
+  .replace('/*FONT*/', font)
+  .replace('/*QUACK*/', quack)
+  .replace('/*DATA*/', JSON.stringify(DATA).replace(/</g, '\\u003c'));
+fs.writeFileSync(path.join(ROOT, 'painel.html'), out);
+console.log('painel.html', (out.length / 1024).toFixed(0) + ' KB', '·', DATA.nVersions, 'versões ·', testsPending, 'testes pendentes ·', suggestions.length, 'sugestões');
