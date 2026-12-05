@@ -167,7 +167,7 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
     <section class="card"><h2>Tudo que já foi feito</h2><div id="chTotals"></div></section>
   </div>
 
-  <footer>Gerado por <code>node tools/painel/build.js</code> a partir do BASTIDORES, do CHECKLIST e do histórico de versões.</footer>
+  <footer>Gerado por <code>node tools/painel/build.js</code> a partir do BASTIDORES, do CHECKLIST e do histórico de versões. · <a href="#" id="logout" style="color:var(--dim)">sair deste aparelho</a></footer>
 </div>
 
 <div class="qcount" id="qcount"></div>
@@ -537,6 +537,7 @@ function checkUnlock() {
 }
 checkUnlock();
 $('quack').addEventListener('pointerdown', () => { if (unlocked()) gain(perClick()); checkUnlock(); });
+$('logout').onclick = (e) => { e.preventDefault(); localStorage.removeItem('painel_key'); location.reload(); };
 </script>
 </body>
 </html>

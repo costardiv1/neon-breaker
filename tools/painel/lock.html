@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Neon Breaker</title>
+<style>
+@font-face { font-family: "Orbitron"; src: url(data:font/ttf;base64,/*FONT*/) format("truetype"); font-weight: 400 900; }
+:root { --c: #00e5ff; --bg: #05060a; --ink: #e6f3ff; --dim: #8a93a6; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 16%, var(--bg)), var(--bg) 60%); color: var(--ink); font: 15px "Segoe UI", Roboto, Arial, sans-serif; padding: 20px; }
+form { width: min(340px, 100%); text-align: center; }
+.lock { width: 64px; height: 64px; margin: 0 auto 18px; border: 2px solid var(--c); border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); }
+.lock svg { width: 28px; height: 28px; }
+h1 { font-family: Orbitron; font-weight: 900; letter-spacing: .12em; font-size: 22px; color: var(--c); text-shadow: 0 0 12px var(--c); margin: 0 0 22px; }
+input[type=password] { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent); background: #0b0e16; color: var(--ink); font-size: 16px; outline: none; text-align: center; letter-spacing: .1em; }
+input[type=password]:focus { border-color: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+button { margin-top: 12px; width: 100%; padding: 12px; font-family: Orbitron; font-weight: 700; letter-spacing: .1em; color: var(--ink); background: color-mix(in srgb, var(--c) 10%, var(--bg)); border: 1.5px solid var(--c); border-radius: 10px; cursor: pointer; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+label { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; color: var(--dim); font-size: 13px; cursor: pointer; }
+.msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: #ff2d4a; }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="on">
+  <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h1>ACESSO RESTRITO</h1>
+  <input type="text" name="username" value="painel" autocomplete="username" hidden>
+  <input type="password" id="pw" autocomplete="current-password" placeholder="senha" autofocus>
+  <button id="go">ENTRAR</button>
+  <label><input type="checkbox" id="rem" checked> lembrar neste aparelho</label>
+  <div class="msg" id="msg"></div>
+</form>
+<script>
+// AES-256-GCM, key from PBKDF2-SHA256; everything below is useless without the password
+const E = /*ENC*/;
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const theme = localStorage.getItem('painel_color');
+const T = /*THEMES*/;
+if (theme && T[+theme]) document.documentElement.style.setProperty('--c', T[+theme]);
+async function derive(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(E.salt), iterations: E.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function open(key) {
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.iv) }, key, b64(E.data));
+  const html = new TextDecoder().decode(plain);
+  document.open(); document.write(html); document.close();
+}
+(async () => {
+  const saved = localStorage.getItem('painel_key');
+  if (!saved) return;
+  try { const k = JSON.parse(saved); if (k.salt !== E.salt) throw 0; await open(await crypto.subtle.importKey('raw', b64(k.raw), 'AES-GCM', false, ['decrypt'])); }
+  catch { localStorage.removeItem('painel_key'); }
+})();
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg'); msg.textContent = ''; msg.style.color = 'var(--dim)'; msg.textContent = 'abrindo...';
+  try {
+    const key = await derive(document.getElementById('pw').value);
+    if (document.getElementById('rem').checked) {
+      const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+      localStorage.setItem('painel_key', JSON.stringify({ salt: E.salt, raw: btoa(String.fromCharCode(...raw)) }));
+    }
+    await open(key);
+  } catch {
+    localStorage.removeItem('painel_key');
+    msg.style.color = ''; msg.textContent = 'senha errada';
+    const f = document.getElementById('f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  }
+});
+</script>
+</body>
+</html>

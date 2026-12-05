@@ -72,5 +72,27 @@ const out = tpl
   .replace('/*FONT*/', font)
   .replace('/*QUACK*/', quack)
   .replace('/*DATA*/', JSON.stringify(DATA).replace(/</g, '\\u003c'));
-fs.writeFileSync(path.join(ROOT, 'painel.html'), out);
-console.log('painel.html', (out.length / 1024).toFixed(0) + ' KB', '·', DATA.nVersions, 'versões ·', testsPending, 'testes pendentes ·', suggestions.length, 'sugestões');
+// the readable copy stays on this PC only (gitignored)
+fs.writeFileSync(path.join(ROOT, 'painel_aberto.html'), out);
+
+// the published copy is encrypted: AES-256-GCM with a key from PBKDF2-SHA256 (600k rounds).
+// The password comes from PAINEL_SENHA or tools/painel/senha.txt (gitignored), never from the code.
+const crypto = require('crypto');
+const pwFile = path.join(__dirname, 'senha.txt');
+const pw = process.env.PAINEL_SENHA || (fs.existsSync(pwFile) ? fs.readFileSync(pwFile, 'utf8').trim() : '');
+if (!pw) {
+  console.log('Sem senha (tools/painel/senha.txt): só o painel_aberto.html foi gerado; o painel.html do site não mudou.');
+} else {
+  const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), it = 600000;
+  const key = crypto.pbkdf2Sync(pw, salt, it, 32, 'sha256');
+  const c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([c.update(out, 'utf8'), c.final(), c.getAuthTag()]);
+  const enc = { salt: salt.toString('base64'), iv: iv.toString('base64'), it, data: data.toString('base64') };
+  const lock = fs.readFileSync(path.join(__dirname, 'lock.html'), 'utf8')
+    .replace('/*FONT*/', font)
+    .replace('/*THEMES*/', JSON.stringify(themes.map((t) => t.c)))
+    .replace('/*ENC*/', JSON.stringify(enc));
+  fs.writeFileSync(path.join(ROOT, 'painel.html'), lock);
+  console.log('painel.html (com senha)', (lock.length / 1024).toFixed(0) + ' KB');
+}
+console.log('painel_aberto.html', (out.length / 1024).toFixed(0) + ' KB', '·', DATA.nVersions, 'versões ·', testsPending, 'testes pendentes ·', suggestions.length, 'sugestões');
