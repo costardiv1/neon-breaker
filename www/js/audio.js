@@ -173,9 +173,13 @@ class Sfx {
   wall() {
     this.voice({ f: 1320, to: 990, dur: 0.07, type: 'square', vol: 0.035, filter: 'bandpass', ff: 1800, q: 6, send: 0.5 });
   }
+  // a soft neon-glass tap: a round sine with a quiet bell partial (2.76x, like struck glass) and a tiny high tick;
+  // the note still climbs with the combo
   brick(combo) {
-    const f = this.note(combo, 440);
-    this.voice({ f, dur: 0.1, type: 'square', vol: 0.07, filter: 'bandpass', ff: f * 2, q: 5, send: 0.5 });
+    const f = this.note(combo, 523);
+    this.voice({ f, dur: 0.26, type: 'sine', vol: 0.085, ff: 5000, attack: 0.004, send: 0.55 });
+    this.voice({ f: f * 2.76, dur: 0.12, type: 'sine', vol: 0.025, ff: 9000, attack: 0.002, send: 0.6 });
+    this.noise({ dur: 0.025, vol: 0.012, filter: 'highpass', ff: 6000, fto: 5000, q: 0.7, send: 0.2 });
   }
   brk(combo) {
     const f = this.note(combo, 220);

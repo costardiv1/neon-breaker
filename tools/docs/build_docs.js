@@ -113,7 +113,7 @@ function cover(title, sub, heroFile) {
     new Paragraph({ spacing: { before: heroFile ? 900 : 200 }, children: [] }),
     new Paragraph({ style: 'Title', children: [run(title)] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [run(sub, { size: 28, color: INK })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 1.18.0  ·  3 de dezembro de 2026', { size: 22, color: GREY })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 1.18.1  ·  4 de dezembro de 2026', { size: 22, color: GREY })] }),
     ...(heroFile ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [img(heroFile, 250)] }), BR()] : []),
   ];
 }
@@ -138,7 +138,7 @@ doc.push(table(['Item', 'Descrição'], [
   ['Estilo visual', 'Fundo preto, uma cor de tema, linhas neon com brilho, rastros e partículas'],
   ['Tecnologia', 'HTML5 Canvas 2D, JavaScript (ES modules), Web Audio API; sem bibliotecas externas'],
   ['Idioma', 'Português (Brasil)'],
-  ['Versão', '1.18.0 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
+  ['Versão', '1.18.1 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
 ], [2600, 7038]));
 doc.push(gap());
 doc.push(H2('1.1 A história'));
@@ -438,7 +438,7 @@ for (const s of ['O NEON FIGHTERS completo, com uma nave para cada breaker.', 'L
 
 const docFile = new Document({
   creator: 'Neon Breaker', title: 'Neon Breaker · Documentação', styles, numbering, features: { updateFields: true },
-  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 1.18.0') }, children: doc }],
+  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 1.18.1') }, children: doc }],
 });
 
 // =====================================================================
@@ -446,7 +446,7 @@ const docFile = new Document({
 // =====================================================================
 const cl = [];
 cl.push(...cover('CHANGELOG', 'Histórico de versões do Neon Breaker', null));
-cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.1 a 0.9 foram alphas; a **1.0** foi o primeiro lançamento oficial e a **1.18.0** é a versão atual. Desde a 1.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 1.11.3 para a 1.12.4).'));
+cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.1 a 0.9 foram alphas; a **1.0** foi o primeiro lançamento oficial e a **1.18.1** é a versão atual. Desde a 1.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 1.11.3 para a 1.12.4).'));
 cl.push(table(['Versão', 'Data', 'Resumo'], VERSIONS.map((x) => [x.v + (x.v.startsWith('0.') ? ' alpha' : ''), x.date, x.title.replace(/^alpha · /, '')]), [1500, 1700, 6438]));
 for (const x of VERSIONS) {
   cl.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run('Versão ' + x.v + (x.v.startsWith('0.') ? ' alpha' : ''))] }));

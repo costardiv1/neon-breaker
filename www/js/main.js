@@ -12,7 +12,7 @@ import { ONLINE, submitRun, fetchTop, getName, setName, NAME_RE } from './online
 import { Fighters } from './fighters.js';
 import { Versus, AI_LEVELS } from './versus.js';
 import { realAds, showReward } from './ads.js';
-import { onBack, minimize, isApp } from './native.js';
+import { onBack, minimize, isApp, checkUpdate } from './native.js';
 
 // ---------- persistence ----------
 const store = {
@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.18.0';
+export const VERSION = '1.18.1';
 
 let H = 1280;
 let safeTop = 0;
@@ -2893,6 +2893,9 @@ onBack(() => {
   const b = pick((x) => x.label === 'CONTINUAR' || x.back) || pick((x) => x.label === 'MAPA') || pick((x) => x.label === 'MENU') || (scene === 'card' ? { fn: closeCard } : null);
   if (b) { sfx.click(); b.fn(); }
 });
+
+// app from the Play Store: a new version opens Google's update screen, a moment after launch (on the menu, never mid-stage)
+setTimeout(checkUpdate, 2500);
 function onFocusChange(on) {
   sfx.setFocus(on);
   if (!on && scene === 'play') setScene('pause');

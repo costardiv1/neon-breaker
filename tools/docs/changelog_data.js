@@ -1,6 +1,17 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.18.1', date: '04/12/2026', title: 'Tela cheia e som de vidro',
+    added: [
+      'No app, quando sai uma versão nova na Play Store, a tela de atualização do Google abre sozinha logo depois de abrir o jogo. Ela baixa e reinicia o jogo, sem precisar ir até a loja.',
+    ],
+    changed: [
+      'O app agora ocupa a tela inteira: os botões de navegação do Android e a barra de cima somem durante o jogo e voltam por um instante com um deslize da borda.',
+      'Som novo do disco batendo no bloco: no lugar do bipe curto e áspero, um toque macio de vidro neon, que continua subindo de nota no combo.',
+    ],
+    fixed: [],
+  },
+  {
     v: '1.18.0', date: '03/12/2026', title: 'O calendário do desafio',
     added: [
       'O DESAFIO DO DIA virou um calendário do mês. Hoje é de graça e vale 20 moedas; um dia passado abre com um anúncio (uma vez, depois fica aberto) e vale 10 moedas. Os dias vencidos ganham um ✓, e as setas mostram os meses anteriores.',

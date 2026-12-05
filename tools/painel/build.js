@@ -9,7 +9,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '
 // things that live outside the repo files; update at each release
 const STATUS = [
   { k: 'Site', v: 'Publicado na versão atual', ok: true },
-  { k: 'Play Store (teste fechado Alpha)', v: '1.18.0 (11800) liberada no app', ok: true },
+  { k: 'Play Store (teste fechado Alpha)', v: '1.18.1 (11801) enviada para análise do Google', ok: false },
   { k: 'Testadores', v: '8 participando (04/12/2026); para abrir a loja a todos, o Google pede 12 por 14 dias seguidos', ok: false },
   { k: 'Placar online', v: 'Espera o Supabase ser ligado', ok: false },
 ];

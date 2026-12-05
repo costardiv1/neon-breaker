@@ -12,3 +12,16 @@ export function onBack(fn) {
 export function minimize() {
   if (App) App.minimizeApp().catch(() => {});
 }
+
+// Google Play in-app update: when a newer version is on the Play Store, Google's own update screen opens
+// over the game, downloads it and restarts the app; no trip to the store. Closing that screen skips it until the next launch.
+let AppUpdate = null;
+try { if (App) AppUpdate = Cap.registerPlugin('AppUpdate'); } catch (e) { /* web */ }
+export async function checkUpdate() {
+  if (!AppUpdate) return;
+  try {
+    const info = await AppUpdate.getAppUpdateInfo();
+    const avail = info.updateAvailability === 2 || info.updateAvailability === 3;   // available, or one already started
+    if (avail && info.immediateUpdateAllowed) await AppUpdate.performImmediateUpdate();
+  } catch (e) { /* not installed from the Play Store (debug build), offline, or the player closed it */ }
+}

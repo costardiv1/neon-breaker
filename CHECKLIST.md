@@ -2,6 +2,14 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.18.1 (04/12/2026)
+
+- [x] O jogo abre e toca o som novo do bloco sem erro no navegador. *(testado pelo Claude)*
+- [ ] No app, o jogo ocupa a tela inteira, sem os botões de navegação; deslizar da borda mostra os botões por um instante, e eles somem de novo.
+- [ ] Depois de um anúncio ou de sair e voltar para o app, a tela continua cheia.
+- [ ] O som novo do disco batendo no bloco é agradável e ainda sobe de nota no combo.
+- [ ] Quando sair a próxima versão na Play Store, a tela de atualização do Google aparece ao abrir o jogo.
+
 ## 1.18.0 (03/12/2026)
 
 - [x] O calendário abre em dezembro de 2026 com hoje destacado e os dias futuros apagados. *(testado pelo Claude)*

@@ -2,6 +2,17 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.18.1] · 04/12/2026 · Tela cheia e som de vidro
+
+### Adicionado
+
+- No app, quando sai uma versão nova na Play Store, a tela de atualização do Google abre sozinha logo depois de abrir o jogo. Ela baixa e reinicia o jogo, sem precisar ir até a loja.
+
+### Alterado
+
+- O app agora ocupa a tela inteira: os botões de navegação do Android e a barra de cima somem durante o jogo e voltam por um instante com um deslize da borda.
+- Som novo do disco batendo no bloco: no lugar do bipe curto e áspero, um toque macio de vidro neon, que continua subindo de nota no combo.
+
 ## [1.18.0] · 03/12/2026 · O calendário do desafio
 
 ### Adicionado
