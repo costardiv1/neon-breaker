@@ -1,6 +1,15 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '1.19.1', date: '05/12/2026', title: 'Efeitos mais altos',
+    added: [],
+    changed: [
+      'Os efeitos sonoros novos estavam baixos demais e sumiam por baixo da música. Agora eles têm mais volume, e a música ficou um pouco mais baixa.',
+      'No 1x1, o som do bloco é o mesmo da campanha: a nota sobe a cada bloco que o disco acerta antes de voltar a uma plataforma.',
+    ],
+    fixed: [],
+  },
+  {
     v: '1.19.0', date: '05/12/2026', title: 'Morte súbita e sons novos',
     added: [
       'MORTE SÚBITA (sugestão do Wesley): toda fase normal tem um relógio no topo. Quando ele zera, aparece o aviso na tela e o disco fica mais rápido a cada bloco quebrado. Chefes, fases bônus e o INFINITO ficam de fora.',

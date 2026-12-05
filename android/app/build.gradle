@@ -12,8 +12,8 @@ android {
         applicationId "io.github.costardiv1.neonbreaker"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11900   // 1.15.0 -> 11500 and 11501, 1.15.1 -> 11502, 1.15.2 -> 11503, 1.16.0 -> 11600, 1.17.0 -> 11700, 1.17.1 -> 11701, 1.18.0 -> 11800, 1.18.1 -> 11801, 1.19.0 -> 11900; must go up with every upload
-        versionName "1.19.0"
+        versionCode 11901   // 1.15.0 -> 11500 and 11501, 1.15.1 -> 11502, 1.15.2 -> 11503, 1.16.0 -> 11600, 1.17.0 -> 11700, 1.17.1 -> 11701, 1.18.0 -> 11800, 1.18.1 -> 11801, 1.19.0 -> 11900, 1.19.1 -> 11901; must go up with every upload
+        versionName "1.19.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // phones only (ARM): leaves out the x86 libraries of emulators and some Chromebooks, keeping the bundle small
         ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }

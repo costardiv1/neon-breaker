@@ -194,7 +194,7 @@ export class Versus {
     // a disc held by the ÍMÃ leaves the way a hit there would send it: the player aims by moving
     const th = b.mag ? outAngle(who === 'me' ? this.plat.shape : this.aiPlat.shape, Math.max(-1, Math.min(1, b.off / p.hw)), p.hw) : k * 0.55;
     b.vx = Math.sin(th) * b.s; b.vy = d * Math.cos(th) * b.s;
-    b.held = null; b.mag = false; b.own = who;
+    b.held = null; b.mag = false; b.own = who; b.combo = 0;
     b.pierce = !!p.pierceNext; p.pierceNext = false; b.thru = null;   // a PERFURAR charge goes with the serve too
     this.curveOf(b, p);
     if (who === 'me') this.aiRead(b);
@@ -391,7 +391,7 @@ export class Versus {
       b.curve = 0;
       if (up !== b.vy < 0) this.slow(b);   // turned back: VELOZ only pushes it toward the other side
       if (!up && b.vy < 0) this.aiRead(b, b.own === 'ai');   // bounced back toward the AI
-      this.hitBrick(q, b.own);
+      this.hitBrick(q, b.own, b);
       break;
     }
     // PERFURAR: the disc goes through, breaking every brick it touches once
@@ -401,7 +401,7 @@ export class Versus {
         if (!this.live(q) || b.thru.has(q)) continue;
         const cx = Math.max(q.x, Math.min(b.x, q.x + q.w)), cy = Math.max(q.y, Math.min(b.y, q.y + q.h));
         if ((b.x - cx) ** 2 + (b.y - cy) ** 2 > R * R) continue;
-        b.thru.add(q); q.hp = 1; this.hitBrick(q, b.own);
+        b.thru.add(q); q.hp = 1; this.hitBrick(q, b.own, b);
       }
     }
     // the shields, then past an end: a life lost
@@ -433,6 +433,7 @@ export class Versus {
   bounce(b, p, who) {
     const k = Math.max(-1, Math.min(1, (b.x - p.x) / p.hw)), si = who === 'me' ? this.plat.shape : this.aiPlat.shape;
     b.s = Math.min(V_MAX, b.s + V_STEP);
+    b.combo = 0;
     if (p.magnet) {   // ÍMÃ: the disc sticks where it touched; letting go (or MAG_HOLD) sends it
       p.magnet = false;
       Object.assign(b, { held: who, mag: true, off: Math.max(-p.hw, Math.min(p.hw, b.x - p.x)), vx: 0, vy: 0, curve: 0, pierce: false, boost: false, own: who,
@@ -463,13 +464,15 @@ export class Versus {
     else this.ai.lazy = (Math.random() - 0.5) * 80;
   }
 
-  hitBrick(q, own) {
+  hitBrick(q, own, b) {
     const tone = tierTone(this.col, q.hp), cx = q.x + q.w / 2, cy = q.y + q.h / 2;
     q.hp--; q.flash = 1;
     const who = this.side(own);
-    if (q.hp > 0) { this.burst(cx, cy, 6, 0.6, [tone]); sfx.brick(1); return; }
+    // the campaign's glass: the note climbs with each brick the disc hits before a platform sends it back
+    const combo = b ? (b.combo = (b.combo || 0) + 1) : 1;
+    if (q.hp > 0) { this.burst(cx, cy, 6, 0.6, [tone]); sfx.brick(combo); return; }
     who.pts += 10;
-    sfx.brk(2);
+    sfx.brk(combo);
     // the campaign's break: the brick comes apart in squares, and sparks
     const n = Math.round(22 * gfx.fx);
     for (let i = 0; i < n; i++) {

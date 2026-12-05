@@ -2,6 +2,13 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
 
+## [1.19.1] · 05/12/2026 · Efeitos mais altos
+
+### Alterado
+
+- Os efeitos sonoros novos estavam baixos demais e sumiam por baixo da música. Agora eles têm mais volume, e a música ficou um pouco mais baixa.
+- No 1x1, o som do bloco é o mesmo da campanha: a nota sobe a cada bloco que o disco acerta antes de voltar a uma plataforma.
+
 ## [1.19.0] · 05/12/2026 · Morte súbita e sons novos
 
 ### Adicionado

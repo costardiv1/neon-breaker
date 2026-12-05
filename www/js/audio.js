@@ -2,6 +2,7 @@
 // Detuned saws, resonant filter sweeps, noise bursts, delay + reverb.
 
 const SCALE = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]; // minor pentatonic
+const FX_GAIN = 2.3, MUSIC_GAIN = 0.36;   // effects louder than the voices' own volumes, music a little lower
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 // each breaker's own voice when the disc hits it (same order as SHAPES in platform.js)
@@ -87,8 +88,13 @@ class Sfx {
     const vOut = c.createGain(); vOut.gain.value = 0.3;
     this.send.connect(verb); verb.connect(vOut); vOut.connect(this.master);
 
+    // the effects have their own bus: the soft 1.19 sounds were too quiet under the music
+    this.fx = c.createGain();
+    this.fx.gain.value = FX_GAIN;
+    this.fx.connect(this.master);
+
     this.musicBus = c.createGain();
-    this.musicBus.gain.value = this.musicOn ? 0.42 : 0;
+    this.musicBus.gain.value = this.musicOn ? MUSIC_GAIN : 0;
     this.musicBus.connect(this.master);
 
     this.noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate);
@@ -124,7 +130,7 @@ class Sfx {
 
   setMusic(on) {
     this.musicOn = on;
-    if (this.musicBus) this.musicBus.gain.setTargetAtTime(on ? (this.music.ducked ? 0.12 : 0.42) : 0, this.ctx.currentTime, 0.15);
+    if (this.musicBus) this.musicBus.gain.setTargetAtTime(on ? (this.music.ducked ? 0.12 : MUSIC_GAIN) : 0, this.ctx.currentTime, 0.15);
   }
 
   voice({ f, to = null, dur = 0.2, type = 'sawtooth', detune = [0], vol = 0.2, filter = 'lowpass', ff = 4000,
@@ -139,7 +145,7 @@ class Sfx {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    flt.connect(g); g.connect(out || this.master);
+    flt.connect(g); g.connect(out || this.fx);
     if (send) { const s = c.createGain(); s.gain.value = send; g.connect(s); s.connect(this.send); }
     for (const dt of detune) {
       const o = c.createOscillator();
@@ -162,7 +168,7 @@ class Sfx {
     const g = c.createGain();
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(flt); flt.connect(g); g.connect(out || this.master);
+    src.connect(flt); flt.connect(g); g.connect(out || this.fx);
     if (send) { const s = c.createGain(); s.gain.value = send; g.connect(s); s.connect(this.send); }
     src.start(t); src.stop(t + dur + 0.05);
   }

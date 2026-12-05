@@ -2,6 +2,13 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 1.19.1 (05/12/2026)
+
+- [x] Os efeitos tocam num canal próprio, mais alto, e a música ficou um pouco mais baixa. *(testado pelo Claude)*
+- [x] No 1x1, a nota do bloco sobe a cada bloco acertado e volta ao começo quando uma plataforma rebate. *(testado pelo Claude)*
+- [ ] No celular, os efeitos dão para ouvir bem com a música, sem ficar altos demais.
+- [ ] O bloco no 1x1 soa igual ao da campanha.
+
 ## 1.19.0 (05/12/2026)
 
 - [x] A MORTE SÚBITA começa quando o relógio zera: aviso na tela, o relógio vira MORTE SÚBITA piscando e o disco acelera. *(testado pelo Claude)*
