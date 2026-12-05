@@ -4,3 +4,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 ~$*
+
+# private: kept only on this PC
+BASTIDORES.md
+painel_aberto.html
+tools/painel/senha.txt
