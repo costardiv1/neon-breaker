@@ -20,22 +20,20 @@ h1 { margin: 6px 0 2px; font-size: clamp(22px, 5vw, 38px); font-weight: 900; col
 .sub { color: var(--dim); font-size: 13px; }
 h2 { font-size: 15px; font-weight: 700; color: var(--c); margin: 0 0 14px; text-transform: uppercase; text-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-.cbtn { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--bg)); cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 55%, transparent); flex: none; transition: transform .15s; }
+.cbtn { position: fixed; top: 16px; right: 16px; z-index: 12; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--bg)); cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 55%, transparent); transition: transform .15s; -webkit-tap-highlight-color: transparent; }
 .cbtn:active { transform: scale(.92); }
 .cbtn svg { width: 26px; height: 26px; }
+.cpop { position: fixed; top: 70px; right: 16px; z-index: 12; display: none; grid-template-columns: repeat(4, 30px); gap: 10px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 16px color-mix(in srgb, var(--c) 30%, transparent); backdrop-filter: blur(4px); }
+.cpop.on { display: grid; animation: pop .14s ease-out; }
+@keyframes pop { from { transform: scale(.85) translateY(-6px); opacity: 0; } }
+.cdot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 18%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--k) 70%, transparent); cursor: pointer; padding: 0; display: grid; place-items: center; transition: transform .12s; }
+.cdot:hover { transform: scale(1.12); }
+.cdot.sel { background: var(--k); box-shadow: 0 0 14px var(--k); }
+header { padding-right: 56px; }
 .veil { position: fixed; inset: 0; background: #000c; z-index: 30; display: none; align-items: center; justify-content: center; padding: 16px; }
 .veil.on { display: flex; }
 .box { background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 14px; padding: 20px; width: min(420px, 100%); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 30%, transparent); }
 .box h2 { text-align: center; font-size: 26px; font-weight: 900; letter-spacing: .3em; margin-bottom: 18px; }
-.colors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.copt { --k: #fff; display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--k) 30%, transparent); background: color-mix(in srgb, var(--k) 4%, transparent); cursor: pointer; color: var(--ink); text-align: left; }
-.copt.sel { border-color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--k) 55%, transparent); }
-.copt .disc { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--k); display: grid; place-items: center; box-shadow: 0 0 6px var(--k); flex: none; }
-.copt .disc::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--k); }
-.copt b { font-family: Orbitron; font-size: 11px; letter-spacing: .06em; display: block; text-shadow: 0 0 6px var(--k); }
-.copt .blk { display: flex; gap: 3px; margin-top: 5px; }
-.copt .blk i { width: 15px; height: 6px; border: 1px solid var(--k); border-radius: 2px; }
-.copt .blk i:nth-child(1) { opacity: .35; } .copt .blk i:nth-child(2) { opacity: .55; } .copt .blk i:nth-child(3) { opacity: .75; }
 .nbtn { font-family: Orbitron; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink); background: color-mix(in srgb, var(--c) 8%, var(--bg)); border: 1.5px solid var(--c); border-radius: 10px; padding: 10px 12px; cursor: pointer; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); }
 .nbtn:active { transform: scale(.96); }
 .nbtn.back { display: block; margin: 18px auto 0; min-width: 120px; }
@@ -86,14 +84,56 @@ label.chk input:checked + span { color: var(--dim); text-decoration: line-throug
 .tip { position: fixed; pointer-events: none; background: #000d; border: 1px solid var(--c); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: var(--ink); z-index: 20; opacity: 0; transition: opacity .1s; max-width: 260px; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 35%, transparent); }
 .tip b { color: var(--c); font-family: Orbitron; font-weight: 700; }
 .idea h3 { font-family: Orbitron; font-size: 12px; color: var(--ink); letter-spacing: .06em; margin: 16px 0 4px; }
-.qbtn { position: fixed; right: 20px; bottom: 20px; width: 84px; height: 84px; border-radius: 50%; font-size: 44px; border: 3px solid var(--c); background: radial-gradient(circle, color-mix(in srgb, var(--c) 25%, var(--panel)), var(--panel)); cursor: pointer; z-index: 10; box-shadow: 0 0 22px var(--c), inset 0 0 14px color-mix(in srgb, var(--c) 40%, transparent); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.qbtn { position: fixed; right: 18px; bottom: 18px; width: 68px; height: 68px; border-radius: 50%; font-size: 34px; padding: 0; border: 3px solid var(--c); background: radial-gradient(circle, color-mix(in srgb, var(--c) 25%, var(--panel)), var(--panel)); cursor: pointer; z-index: 10; box-shadow: 0 0 22px var(--c), inset 0 0 14px color-mix(in srgb, var(--c) 40%, transparent); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .qbtn.hit { animation: bonk .22s; }
 @keyframes bonk { 30% { transform: scale(.85) rotate(-14deg); } 70% { transform: scale(1.12) rotate(8deg); } }
-.qcount { position: fixed; right: 20px; bottom: 108px; width: 84px; text-align: center; font-family: Orbitron; font-size: 12px; color: var(--c); z-index: 10; text-shadow: 0 0 6px var(--c); }
+.qcount { position: fixed; right: 10px; bottom: 92px; width: 84px; text-align: center; font-family: Orbitron; font-size: 12px; color: var(--c); z-index: 10; text-shadow: 0 0 6px var(--c); }
 .qua { position: fixed; font-family: Orbitron; font-weight: 900; color: var(--c); text-shadow: 0 0 10px var(--c); pointer-events: none; z-index: 11; animation: up 0.9s ease-out forwards; }
 @keyframes up { to { transform: translate(var(--dx), -110px) rotate(var(--r)); opacity: 0; } }
 footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ebtn { position: fixed; right: 96px; bottom: 26px; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; padding: 0; border: 2px solid var(--c); background: var(--panel); cursor: pointer; z-index: 10; display: none; box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); animation: wob 2.4s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.ebtn.on { display: block; }
+@keyframes wob { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } 95% { transform: rotate(-6deg); } }
+.qc { position: fixed; inset: 0; z-index: 40; display: none; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 18%, var(--bg)), var(--bg) 60%); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.qc.on { display: block; }
+.qc-in { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+.qc-top { display: flex; justify-content: space-between; align-items: center; }
+.qc-top h2 { margin: 0; font-size: 20px; }
+.qc-x { font-family: Orbitron; background: none; border: 1.5px solid var(--c); color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.qc-bank { text-align: center; margin: 16px 0 4px; }
+.qc-bank .big { font-family: Orbitron; font-weight: 900; font-size: clamp(30px, 8vw, 46px); color: var(--ink); text-shadow: 0 0 14px var(--c); }
+.qc-bank .ps { color: var(--dim); font-size: 13px; }
+.qc-bank .ps b { color: var(--c); }
+.qc-goose { display: block; margin: 14px auto; width: 168px; height: 168px; border-radius: 50%; font-size: 92px; padding: 0; border: 3px solid var(--c); cursor: pointer; background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, var(--panel)), var(--panel) 70%); box-shadow: 0 0 34px var(--c), inset 0 0 24px color-mix(in srgb, var(--c) 40%, transparent); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .06s; }
+.qc-goose:active { transform: scale(.94); }
+.qc-goose.frenzy { animation: rainbow 1s linear infinite; }
+@keyframes rainbow { to { filter: hue-rotate(360deg); } }
+.qc-news { text-align: center; font-size: 13px; color: var(--dim); min-height: 40px; padding: 6px 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 6px 0 14px; transition: opacity .3s; }
+.qc-buff { text-align: center; font-family: Orbitron; font-size: 12px; color: #ffd21f; min-height: 18px; text-shadow: 0 0 8px #ffd21f; }
+.qc h3 { font-family: Orbitron; font-size: 12px; letter-spacing: .08em; color: var(--c); margin: 18px 0 8px; }
+.qc-ups { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; }
+.qc-up { width: 52px; height: 52px; border-radius: 10px; font-size: 24px; padding: 0; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; position: relative; }
+.qc-up.can { border-color: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); }
+.qc-up:not(.can) { opacity: .45; }
+.qc-gen { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; }
+.qc-gen.can { border-color: color-mix(in srgb, var(--c) 70%, transparent); }
+.qc-gen:not(.can) { opacity: .55; }
+.qc-gen.locked { opacity: .3; cursor: default; }
+.qc-gen .ic { font-size: 30px; width: 40px; text-align: center; flex: none; }
+.qc-gen .nm { font-family: Orbitron; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.qc-gen .ds { font-size: 12px; color: var(--dim); }
+.qc-gen .pr { font-size: 12px; color: var(--c); }
+.qc-gen .ct { margin-left: auto; font-family: Orbitron; font-weight: 900; font-size: 22px; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.qc-mig { margin-top: 18px; padding: 12px; border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent); border-radius: 12px; font-size: 13px; color: var(--dim); text-align: center; }
+.qc-mig b { color: var(--ink); }
+.gold { position: fixed; z-index: 45; font-size: 46px; cursor: pointer; filter: drop-shadow(0 0 10px #ffd21f) sepia(1) saturate(6) hue-rotate(5deg); user-select: none; padding: 6px; background: none; border: 0; }
+.unlock { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; text-align: center; background: #000e; font-family: Orbitron; color: var(--c); text-shadow: 0 0 16px var(--c); animation: fadein .4s; padding: 20px; }
+.unlock .a { font-size: clamp(40px, 12vw, 90px); font-weight: 900; }
+.unlock .b { font-size: clamp(14px, 4vw, 22px); color: var(--ink); margin-top: 10px; letter-spacing: .1em; }
+@keyframes fadein { from { opacity: 0; } }
+.uptip { position: fixed; z-index: 60; pointer-events: none; background: #000e; border: 1px solid var(--c); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 240px; display: none; }
+.uptip b { font-family: Orbitron; color: var(--c); }
 </style>
 </head>
 <body>
@@ -103,7 +143,6 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
       <h1>NEON BREAKER</h1>
       <div class="sub orb">PAINEL DO DESENVOLVIMENTO · <span id="built"></span></div>
     </div>
-    <button class="cbtn" id="colorBtn" title="Cor" aria-label="Cor"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2c-5 0-8.8 3.6-8.8 8.3 0 4.6 3.8 8.3 8.3 8.3 1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.8-1.6 1.8-1.6h2.1c2.6 0 4.6-1.6 4.6-4.4 0-3.6-3.9-6.2-8.8-6.2z"/><circle cx="7.6" cy="11" r="1.3" fill="#ff2d4a" stroke="none"/><circle cx="10" cy="7.3" r="1.3" fill="#ffd21f" stroke="none"/><circle cx="14.4" cy="7.1" r="1.3" fill="#2bff88" stroke="none"/><circle cx="17" cy="10.4" r="1.3" fill="#00e5ff" stroke="none"/></svg></button>
   </header>
 
   <div class="grid kpis" id="kpis"></div>
@@ -134,13 +173,26 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
 <div class="qcount" id="qcount"></div>
 <button class="qbtn" id="quack" title="Clique: qua · Segure 1 s: notas">🪿</button>
 <div class="tip" id="tip"></div>
-<div class="veil" id="colorVeil"><div class="box"><h2>COR</h2><div class="colors" id="colors"></div><button class="nbtn back" id="colorBack">↰ VOLTAR</button></div></div>
+<button class="cbtn" id="colorBtn" title="Cor" aria-label="Cor"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2c-5 0-8.8 3.6-8.8 8.3 0 4.6 3.8 8.3 8.3 8.3 1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.8-1.6 1.8-1.6h2.1c2.6 0 4.6-1.6 4.6-4.4 0-3.6-3.9-6.2-8.8-6.2z"/><circle cx="7.6" cy="11" r="1.3" fill="#ff2d4a" stroke="none"/><circle cx="10" cy="7.3" r="1.3" fill="#ffd21f" stroke="none"/><circle cx="14.4" cy="7.1" r="1.3" fill="#2bff88" stroke="none"/><circle cx="17" cy="10.4" r="1.3" fill="#00e5ff" stroke="none"/></svg></button>
+<div class="cpop" id="colors"></div>
 <div class="veil" id="notesVeil"><div class="box"><h2>NOTAS</h2>
   <textarea class="notes" id="notes" placeholder="Anote aqui as sugestões para o jogo. Fica salvo sozinho neste aparelho."></textarea>
   <div class="nrow"><button class="nbtn" id="nCopy">COPIAR</button><button class="nbtn" id="nSend">ENVIAR AO GITHUB</button><button class="nbtn" id="nClear">LIMPAR</button></div>
   <div class="hint" id="nHint"></div>
   <button class="nbtn back" id="notesBack">↰ VOLTAR</button></div></div>
 
+<button class="ebtn" id="egg" title="QUA CLICKER" aria-label="QUA CLICKER">🥚</button>
+<div class="qc" id="qc"><div class="qc-in">
+  <div class="qc-top"><h2>QUA CLICKER</h2><button class="qc-x" id="qcX">✕</button></div>
+  <div class="qc-bank"><div class="big" id="qcBig">0 QUA</div><div class="ps" id="qcPs"></div></div>
+  <div class="qc-buff" id="qcBuff"></div>
+  <button class="qc-goose" id="qcGoose" aria-label="qua">🪿</button>
+  <div class="qc-news" id="qcNews">Toque no pato. Faça qua. Fique rico de qua.</div>
+  <h3>MELHORIAS</h3><div class="qc-ups" id="qcUps"></div>
+  <h3>CRIADOURO</h3><div id="qcGens"></div>
+  <div class="qc-mig" id="qcMig"></div>
+</div></div>
+<div class="uptip" id="upTip"></div>
 <script>
 const D = /*DATA*/;
 const QUACK = 'data:audio/wav;base64,/*QUACK*/';
@@ -154,14 +206,14 @@ const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('p
 let ci = store.get('color', 0) % D.themes.length;
 function paint() {
   document.documentElement.style.setProperty('--c', D.themes[ci].c);
-  $('colors').innerHTML = D.themes.map((t, i) => `<button class="copt ${i === ci ? 'sel' : ''}" data-i="${i}" style="--k:${t.c}"><span class="disc"></span><span><b>${t.n}</b><span class="blk"><i></i><i></i><i></i><i></i></span></span></button>`).join('');
+  $('colors').innerHTML = D.themes.map((t, i) => `<button class="cdot ${i === ci ? 'sel' : ''}" data-i="${i}" style="--k:${t.c}" title="${t.n}" aria-label="${t.n}"></button>`).join('');
   store.set('color', ci);
   drawCharts();
 }
 const veil = (id, on) => $(id).classList.toggle('on', on);
-$('colorBtn').onclick = () => veil('colorVeil', true);
-$('colorBack').onclick = () => veil('colorVeil', false);
-$('colors').onclick = (e) => { const b = e.target.closest('.copt'); if (!b) return; ci = +b.dataset.i; paint(); veil('colorVeil', false); };
+$('colorBtn').onclick = (e) => { e.stopPropagation(); $('colors').classList.toggle('on'); };
+$('colors').onclick = (e) => { e.stopPropagation(); const b = e.target.closest('.cdot'); if (!b) return; ci = +b.dataset.i; paint(); };
+document.addEventListener('click', () => $('colors').classList.remove('on'));
 document.querySelectorAll('.veil').forEach((v) => v.addEventListener('click', (e) => { if (e.target === v) v.classList.remove('on'); }));
 
 // ---- kpis ----
@@ -307,6 +359,184 @@ $('nClear').onclick = () => {
   if (Date.now() - sure > 3000) { sure = Date.now(); hint('toque de novo em LIMPAR para apagar tudo'); return; }
   notes.value = ''; store.set('notes', ''); hint('apagado'); sure = 0;
 };
+
+// ---- QUA CLICKER: a secret, unlocked at the 137th quack ----
+const UNLOCK = 137;
+const GENS = [
+  { id: 'ovo', ic: '🥚', nm: 'OVO CHOCANDO', ds: 'Um dia ele faz qua.', c: 15, p: 0.1 },
+  { id: 'bor', ic: '🛁', nm: 'PATINHO DE BORRACHA', ds: 'Faz qui em vez de qua, mas conta.', c: 100, p: 1 },
+  { id: 'lag', ic: '🌊', nm: 'LAGOA NEON', ds: 'A água brilha. Os patos também.', c: 1100, p: 8 },
+  { id: 'pao', ic: '🍞', nm: 'VOVÓ DO PÃO', ds: 'Todo pato da praça vem correndo.', c: 12000, p: 47 },
+  { id: 'cor', ic: '🎤', nm: 'CORAL DE PATOS', ds: 'Quatro vozes, um qua só.', c: 130000, p: 260 },
+  { id: 'dj', ic: '🎧', nm: 'PATO DJ', ds: 'Qua-qua-qua... DROP.', c: 1.4e6, p: 1400 },
+  { id: 'lan', ic: '🖥️', nm: 'LAN HOUSE DOS PATOS', ds: 'Uma hora de LAN custa um pão.', c: 2e7, p: 7800 },
+  { id: 'tor', ic: '📡', nm: 'TORRE DE QUA', ds: 'Transmite qua para a cidade inteira.', c: 3.3e8, p: 44000 },
+  { id: 'bol', ic: '📈', nm: 'BOLSA DE QUA', ds: 'O mercado financeiro agora só negocia qua.', c: 5.1e9, p: 260000 },
+  { id: 'gal', ic: '🌌', nm: 'CONSTELAÇÃO DO PATO', ds: 'Dá para ver da Terra. Ela faz qua.', c: 7.5e10, p: 1.6e6 },
+];
+const UPS = [
+  { id: 'b1', ic: '💡', nm: 'BICO DE NEON', ds: 'O toque vale o dobro.', c: 100, ok: (s) => s.clicks >= 15, fx: { click: 2 } },
+  { id: 'b2', ic: '🔩', nm: 'BICO DE TITÂNIO', ds: 'O toque vale o dobro.', c: 600, ok: (s) => s.clicks >= 100, fx: { click: 2 } },
+  { id: 'b3', ic: '💎', nm: 'BICO DE DIAMANTE', ds: 'O toque vale o dobro.', c: 12000, ok: (s) => s.clicks >= 400, fx: { click: 2 } },
+  { id: 'b4', ic: '🗣️', nm: 'QUA EM ECO', ds: 'Cada toque também rende 2% do seu qua por segundo.', c: 80000, ok: (s) => s.clicks >= 800, fx: { echo: 0.02 } },
+  { id: 'g1', ic: '🧲', nm: 'ÍMÃ DE PATO DOURADO', ds: 'O pato dourado aparece duas vezes mais.', c: 77777, ok: (s) => s.gold >= 1, fx: { goldRate: 2 } },
+  { id: 'g2', ic: '⏳', nm: 'PATO DOURADO LERDO', ds: 'Os efeitos do pato dourado duram o dobro.', c: 777777, ok: (s) => s.gold >= 3, fx: { goldLen: 2 } },
+  { id: 'oc', ic: '😎', nm: 'ÓCULOS ESCUROS', ds: 'Tudo rende 50% a mais. Tamo bem.', c: 1e6, ok: (s) => s.tot >= 3e5, fx: { all: 1.5 } },
+  { id: 'cr', ic: '👑', nm: 'COROA DE PENAS', ds: 'Tudo rende o dobro.', c: 5e8, ok: (s) => s.tot >= 1e8, fx: { all: 2 } },
+  ...GENS.map((g) => ({ id: 'x' + g.id, ic: g.ic, nm: g.nm + ' TURBO', ds: g.nm + ' rende o triplo.', c: g.c * 12, ok: (s) => (s.own[g.id] || 0) >= 10, fx: { gen: g.id, m: 3 } })),
+];
+const NEWS = [
+  'Patinho de borracha pede aumento.', 'Lagoa neon vira ponto turístico.', 'O SENTINELA foi visto dando pão para os patos.',
+  'Pesquisa: 9 em cada 10 patos preferem qua a quá.', 'Disco bate no bloco e, por um segundo, sai um qua.', 'Preço do pão dispara na bolsa.',
+  'Testadores relatam vício em qua.', 'Cientistas não sabem de onde vem tanto qua.', 'Prefeitura instala faixa exclusiva para patos.',
+  'Pato DJ lança remix de 4 horas de qua.', 'Ovo choca e já sai fazendo qua.', 'Ganso tenta entrar no coral. É barrado.',
+  'Previsão do tempo: chuva de qua à tarde.', 'Startup promete qua na nuvem.', 'A Vovó do Pão não aceita cartão.',
+];
+const fmt = (x) => {
+  if (x < 1000) return x < 10 && x % 1 ? x.toFixed(1).replace('.', ',') : Math.floor(x).toLocaleString('pt-BR');
+  if (x < 1e6) return Math.floor(x).toLocaleString('pt-BR');
+  const u = [['mi', 1e6], ['bi', 1e9], ['tri', 1e12], ['quatri', 1e15], ['quinti', 1e18], ['sexti', 1e21]];
+  let k = u[0]; for (const e of u) if (x >= e[1]) k = e;
+  return (x / k[1]).toFixed(2).replace('.', ',') + ' ' + k[0];
+};
+const S = Object.assign({ q: 0, tot: 0, run: 0, clicks: 0, own: {}, ups: [], gold: 0, penas: 0, t: Date.now() }, store.get('clicker', {}));
+const has = (id) => S.ups.includes(id);
+const fxAll = () => UPS.filter((u) => has(u.id)).map((u) => u.fx);
+let buff = { m: 1, cm: 1, until: 0, txt: '' };
+const live = () => (Date.now() < buff.until ? buff : { m: 1, cm: 1 });
+const mult = () => fxAll().reduce((m, f) => m * (f.all || 1), 1) * (1 + S.penas * 0.02) * live().m;
+const genRate = (g) => g.p * fxAll().reduce((m, f) => m * (f.gen === g.id ? f.m : 1), 1);
+const qps = () => GENS.reduce((s, g) => s + (S.own[g.id] || 0) * genRate(g), 0) * mult();
+const perClick = () => (fxAll().reduce((m, f) => m * (f.click || 1), 1) * (1 + S.penas * 0.02) + qps() * fxAll().reduce((e, f) => e + (f.echo || 0), 0)) * live().cm;
+const cost = (g) => Math.ceil(g.c * Math.pow(1.15, S.own[g.id] || 0));
+const gain = (x) => { S.q += x; S.tot += x; S.run += x; };
+const save = () => { S.t = Date.now(); store.set('clicker', S); };
+const unlocked = () => store.get('clickerOn', false);
+
+// offline: half of the rate, up to 8 hours
+let away = 0;
+if (unlocked()) { const dt = Math.min(8 * 3600, (Date.now() - S.t) / 1000); if (dt > 60) { away = qps() * dt * 0.5; gain(away); save(); } }
+
+$('egg').onclick = () => openQC();
+$('qcX').onclick = () => { $('qc').classList.remove('on'); save(); };
+function openQC() { $('qc').classList.add('on'); drawQC(true); if (away) { news('Enquanto você estava fora: +' + fmt(away) + ' qua.'); away = 0; } }
+function news(t) { const el = $('qcNews'); el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 250); }
+setInterval(() => { if ($('qc').classList.contains('on')) news(Math.random() < 0.25 ? 'Hoje o mundo já ouviu ' + fmt(S.tot) + ' quas.' : NEWS[Math.floor(Math.random() * NEWS.length)]); }, 9000);
+
+function burst(x, y, txt) {
+  const q = document.createElement('div'); q.className = 'qua'; q.textContent = txt;
+  q.style.left = (x - 20 + Math.random() * 40) + 'px'; q.style.top = (y - 30) + 'px'; q.style.zIndex = 48;
+  q.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); q.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg');
+  q.style.fontSize = (15 + Math.random() * 8) + 'px'; document.body.appendChild(q); setTimeout(() => q.remove(), 950);
+}
+let lastSnd = 0;
+$('qcGoose').addEventListener('pointerdown', (e) => {
+  const v = perClick(); gain(v); S.clicks++;
+  if (performance.now() - lastSnd > 70) { quack(); lastSnd = performance.now(); }
+  burst(e.clientX, e.clientY, '+' + fmt(v));
+  drawQC();
+});
+$('qcGoose').addEventListener('contextmenu', (e) => e.preventDefault());
+
+// upgrades: first tap shows what it does, second tap buys
+let armed = null;
+const tipEl = $('upTip');
+$('qcUps').addEventListener('click', (e) => {
+  const b = e.target.closest('.qc-up'); if (!b) return;
+  const u = UPS.find((x) => x.id === b.dataset.id), r = b.getBoundingClientRect();
+  if (armed === u.id && S.q >= u.c) { S.q -= u.c; S.ups.push(u.id); armed = null; tipEl.style.display = 'none'; burst(r.left + 26, r.top, u.ic); save(); drawQC(true); return; }
+  armed = u.id;
+  tipEl.innerHTML = `<b>${u.nm}</b><br>${u.ds}<br>${fmt(u.c)} qua · ${S.q >= u.c ? 'toque de novo para comprar' : 'falta ' + fmt(u.c - S.q)}`;
+  tipEl.style.display = 'block';
+  tipEl.style.left = Math.min(r.left, innerWidth - 250) + 'px'; tipEl.style.top = (r.bottom + 6) + 'px';
+});
+$('qcGens').addEventListener('click', (e) => {
+  const b = e.target.closest('.qc-gen'); if (!b || b.classList.contains('locked')) return;
+  const g = GENS.find((x) => x.id === b.dataset.id), c = cost(g);
+  if (S.q < c) return;
+  S.q -= c; S.own[g.id] = (S.own[g.id] || 0) + 1; save(); drawQC(true);
+  if ((S.own[g.id]) === 1) news('Novo no criadouro: ' + g.nm + '!');
+});
+$('qc').addEventListener('click', (e) => { if (!e.target.closest('.qc-up')) { armed = null; tipEl.style.display = 'none'; } });
+$('qcMig').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = newPenas(); if (p < 1) return;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'TEM CERTEZA? TOQUE DE NOVO'; setTimeout(() => { b.dataset.sure = ''; drawQC(true); }, 3000); return; }
+  S.penas += p; Object.assign(S, { q: 0, run: 0, own: {}, ups: [] }); save(); news('Os patos voltaram do sul com ' + p + (p > 1 ? ' penas novas.' : ' pena nova.')); drawQC(true);
+});
+const newPenas = () => Math.floor(Math.cbrt(S.run / 1e6));
+
+function drawQC(full) {
+  if (!$('qc').classList.contains('on')) return;
+  $('qcBig').textContent = fmt(S.q) + ' QUA';
+  $('qcPs').innerHTML = `por segundo: <b>${fmt(qps())}</b> · por toque: <b>${fmt(perClick())}</b>`;
+  $('qcBuff').textContent = Date.now() < buff.until ? buff.txt + ' · ' + Math.ceil((buff.until - Date.now()) / 1000) + ' s' : '';
+  $('qcGoose').classList.toggle('frenzy', Date.now() < buff.until);
+  const avail = UPS.filter((u) => !has(u.id) && u.ok(S)).sort((a, b) => a.c - b.c);
+  if (full || avail.length !== $('qcUps').children.length) {
+    $('qcUps').innerHTML = avail.length ? avail.map((u) => `<button class="qc-up" data-id="${u.id}" aria-label="${u.nm}">${u.ic}</button>`).join('') : '<span class="sub">Continue fazendo qua para liberar melhorias.</span>';
+    const shown = GENS.findIndex((g) => !(S.own[g.id]) && S.tot < g.c * 0.6);
+    const lim = shown < 0 ? GENS.length : shown + 1;
+    $('qcGens').innerHTML = GENS.slice(0, lim).map((g, i) => {
+      const secret = i === lim - 1 && !(S.own[g.id]) && S.tot < g.c * 0.6 && i > 0;
+      return `<button class="qc-gen ${secret ? 'locked' : ''}" data-id="${g.id}"><span class="ic">${secret ? '❓' : g.ic}</span><span><div class="nm">${secret ? '???' : g.nm}</div><div class="ds">${secret ? 'Junte mais qua para descobrir.' : g.ds + ' +' + fmt(genRate(g) * mult()) + '/s cada'}</div><div class="pr">${fmt(cost(g))} qua</div></span><span class="ct">${S.own[g.id] || ''}</span></button>`;
+    }).join('');
+    const p = newPenas();
+    $('qcMig').innerHTML = `🧭 <b>MIGRAR PARA O SUL</b><br>Recomeça do zero, mas cada pena deixa tudo 2% mais forte para sempre.<br>Penas: <b>${S.penas}</b>${S.penas ? ' (+' + S.penas * 2 + '%)' : ''} · nesta volta você ganharia <b>${p}</b>` +
+      (p >= 1 ? `<br><button class="nbtn" style="margin-top:10px">MIGRAR (+${p} ${p > 1 ? 'PENAS' : 'PENA'})</button>` : `<br><span class="date">a primeira pena vem com 1 mi de qua nesta volta</span>`);
+  }
+  [...$('qcUps').children].forEach((b) => { const u = UPS.find((x) => x.id === b.dataset.id); if (u) b.classList.toggle('can', S.q >= u.c); });
+  [...$('qcGens').children].forEach((b) => { const g = GENS.find((x) => x.id === b.dataset.id); b.classList.toggle('can', S.q >= cost(g)); });
+}
+
+// the golden duck flies across now and then
+let goldNext = Date.now() + 30000;
+function spawnGold() {
+  const g = document.createElement('button'); g.className = 'gold'; g.textContent = '🪿';
+  const y = 120 + Math.random() * (innerHeight - 260), dir = Math.random() < 0.5 ? 1 : -1;
+  let x = dir > 0 ? -60 : innerWidth + 10; const t0 = performance.now();
+  g.style.top = y + 'px'; g.style.transform = dir < 0 ? '' : 'scaleX(-1)';
+  document.body.appendChild(g);
+  const fly = () => {
+    if (!g.isConnected) return;
+    const t = (performance.now() - t0) / 1000; x += dir * 2.2; g.style.left = x + 'px'; g.style.top = (y + Math.sin(t * 3) * 26) + 'px';
+    if (x < -80 || x > innerWidth + 80) g.remove(); else requestAnimationFrame(fly);
+  };
+  requestAnimationFrame(fly);
+  g.addEventListener('pointerdown', (e) => {
+    g.remove(); S.gold++; quack(); setTimeout(quack, 120);
+    const len = 1000 * (fxAll().some((f) => f.goldLen) ? 2 : 1), r = Math.random();
+    if (r < 0.45) { buff = { m: 7, cm: 1, until: Date.now() + 30 * len, txt: 'FRENESI DE QUA ×7' }; }
+    else if (r < 0.8) { const v = Math.max(13, Math.min(S.q * 0.15, qps() * 900)); gain(v); burst(e.clientX, e.clientY, '+' + fmt(v)); news('Pato dourado! +' + fmt(v) + ' qua.'); }
+    else { buff = { m: 1, cm: 77, until: Date.now() + 10 * len, txt: 'BICO DE OURO: TOQUE ×77' }; }
+    save(); drawQC(true);
+  });
+}
+
+let lastT = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = (now - lastT) / 1000; lastT = now;
+  if (!unlocked()) return;
+  gain(qps() * dt);
+  if ($('qc').classList.contains('on')) {
+    drawQC();
+    if (Date.now() > goldNext) { spawnGold(); goldNext = Date.now() + (60000 + Math.random() * 90000) / (fxAll().some((f) => f.goldRate) ? 2 : 1); }
+  }
+}, 100);
+setInterval(() => { if (unlocked()) save(); }, 5000);
+addEventListener('visibilitychange', () => { if (unlocked()) save(); });
+
+function checkUnlock() {
+  if (unlocked()) { $('egg').classList.add('on'); return; }
+  if (n < UNLOCK) return;
+  store.set('clickerOn', true); $('egg').classList.add('on');
+  const u = document.createElement('div'); u.className = 'unlock';
+  u.innerHTML = `<div class="a">${UNLOCK} QUAS</div><div class="b">VOCÊ ACHOU O SEGREDO</div><div class="b" style="color:var(--c)">QUA CLICKER</div>`;
+  document.body.appendChild(u); quack(); setTimeout(quack, 180); setTimeout(quack, 360);
+  setTimeout(() => { u.remove(); S.t = Date.now(); save(); openQC(); }, 2600);
+}
+checkUnlock();
+$('quack').addEventListener('pointerdown', () => { if (unlocked()) gain(perClick()); checkUnlock(); });
 </script>
 </body>
 </html>
