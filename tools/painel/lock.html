@@ -44,10 +44,17 @@ async function derive(pw) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(E.salt), iterations: E.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
 }
+// swap the page only once, and only after this page finished loading: writing while it was
+// still loading (or twice: remembered key + ENTRAR) glued the painel under the lock screen
+const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+let opened = false;
 async function open(key) {
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.iv) }, key, b64(E.data));
+  if (opened) return;
+  opened = true;
   const html = new TextDecoder().decode(plain);
-  document.open(); document.write(html); document.close();
+  await loaded;
+  setTimeout(() => { document.open(); document.write(html); document.close(); }, 0);
 }
 (async () => {
   const saved = localStorage.getItem('painel_key');
