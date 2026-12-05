@@ -14,7 +14,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] Na pausa e no anúncio o jogo fica mudo, e o som volta ao continuar.
 - [ ] O chefe do PESADELO tem a vida inteira na barra única.
 - [ ] BREAKERS: sem a opção tracejada; DETALHES desligado apaga o tracejado do meio e o contorno do emblema.
-- [ ] Atualizador automático: com a 1.18.1 instalada, ao abrir o jogo a tela de atualização do Google aparece e instala a 1.19.0.
+- [x] Atualizador automático: com a 1.18.1 instalada, ao abrir o jogo a tela de atualização do Google aparece e instala a 1.19.0.
 
 ## 1.18.1 (04/12/2026)
 
