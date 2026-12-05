@@ -220,14 +220,24 @@ document.querySelectorAll('.veil').forEach((v) => v.addEventListener('click', (e
 // ---- kpis ----
 $('built').textContent = 'ATUALIZADO EM ' + D.built;
 const testsTotal = D.testsDone + D.testsPending;
+// tests ticked on this device count as done too, in the KPI and in each version's tag
+const checked = store.get('tests', {});
+const tkey = (s, t) => s.v + '|' + t.t;
+const pendOf = (s) => s.list.filter((t) => !t.done && !checked[tkey(s, t)]).length;
+const localDone = () => D.ck.reduce((n, s) => n + s.list.filter((t) => !t.done && checked[tkey(s, t)]).length, 0);
+const tagHtml = (p) => p ? p + ' para testar' : 'tudo testado';
 const kpi = (n, l, s, pct) => `<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div>${pct != null ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ''}<div class="s">${s}</div></div>`;
+function renderKpis() {
+const pending = D.testsPending - localDone(), done = testsTotal - pending;
 $('kpis').innerHTML =
   kpi(D.curVer[0], 'Versão atual', 'publicada em ' + D.curVer[1]) +
   kpi(D.TESTERS.n + ' / ' + D.TESTERS.goal, 'Testadores', 'no teste fechado em ' + D.TESTERS.when, D.TESTERS.n / D.TESTERS.goal * 100) +
   kpi(D.nVersions, 'Versões lançadas', 'desde 04/11/2026') +
   kpi(D.devDays, 'Dias de projeto', 'uma versão a cada ' + (D.devDays / D.nVersions).toFixed(1).replace('.', ',') + ' dia') +
   kpi(D.suggestions.length + ' / 10', 'Sugestões na fila', D.suggestions.length >= 10 ? 'hora de fazer e subir!' : 'com 10, faz tudo e sobe', Math.min(100, D.suggestions.length * 10)) +
-  kpi(D.testsPending, 'Testes pendentes', Math.round(D.testsDone / testsTotal * 100) + '% de ' + testsTotal + ' já testados', D.testsDone / testsTotal * 100);
+  kpi(pending, 'Testes pendentes', Math.round(done / testsTotal * 100) + '% de ' + testsTotal + ' já testados', done / testsTotal * 100);
+}
+renderKpis();
 
 // ---- status & next ----
 $('status').innerHTML = D.STATUS.map((s) => `<li class="${s.ok ? 'ok' : 'wait'}"><b>${esc(s.k)}</b><br><span class="sub">${esc(s.v)}</span></li>`).join('') +
@@ -236,16 +246,20 @@ const sugList = D.suggestions.map((s) => { const [t, d] = splitDate(s.t); return
 $('next').innerHTML = `<div class="sub" style="margin-bottom:6px">Pedidos na fila, ainda não feitos:</div><ul class="list">${sugList || '<li>Nenhum pedido na fila.</li>'}</ul>`;
 
 // ---- tests ----
-const checked = store.get('tests', {});
 $('tests').innerHTML = D.ck.filter((s) => s.list.length).map((s, k) => {
-  const pend = s.list.filter((t) => !t.done).length;
-  return `<details ${k < 2 && pend ? 'open' : ''}><summary><span class="v">${esc(s.v)}</span><span class="grow date">${esc(s.date)}</span><span class="tag ${pend ? 'c' : ''}">${pend ? pend + ' para testar' : 'tudo testado'}</span></summary>` +
+  const pend = pendOf(s);
+  return `<details ${k < 2 && pend ? 'open' : ''}><summary><span class="v">${esc(s.v)}</span><span class="grow date">${esc(s.date)}</span><span class="tag ${pend ? 'c' : ''}" data-v="${esc(s.v)}">${tagHtml(pend)}</span></summary>` +
     s.list.map((t) => {
-      const key = s.v + '|' + t.t;
+      const key = tkey(s, t);
       return `<label class="chk"><input type="checkbox" data-k="${esc(key)}" ${t.done || checked[key] ? 'checked' : ''} ${t.done ? 'disabled' : ''}><span>${md(t.t)}${t.claude ? '<span class="tag">testado pelo Claude</span>' : ''}</span></label>`;
     }).join('') + '</details>';
 }).join('');
-$('tests').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) checked[k] = 1; else delete checked[k]; store.set('tests', checked); });
+$('tests').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) checked[k] = 1; else delete checked[k]; store.set('tests', checked);
+  const s = D.ck.find((x) => x.v === k.split('|')[0]);
+  const tag = s && [...$('tests').querySelectorAll('.tag[data-v]')].find((el) => el.dataset.v === s.v);
+  if (tag) { const p = pendOf(s); tag.textContent = tagHtml(p); tag.classList.toggle('c', p > 0); }
+  renderKpis();
+});
 
 // ---- recent versions ----
 const sec = (title, arr) => arr.length ? `<div class="sub" style="margin-top:6px">${title}</div><ul class="list">${arr.map((x) => `<li>${md(x)}</li>`).join('')}</ul>` : '';
