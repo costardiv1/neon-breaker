@@ -1,4 +1,4 @@
-// Synthesized "grid" sound design + a small step sequencer for the music.
+// Synthesized "grid" sound design; the music is recorded tracks streamed from www/music.
 // Detuned saws, resonant filter sweeps, noise bursts, delay + reverb.
 
 const SCALE = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]; // minor pentatonic
@@ -88,7 +88,7 @@ class Sfx {
     const vOut = c.createGain(); vOut.gain.value = 0.3;
     this.send.connect(verb); verb.connect(vOut); vOut.connect(this.master);
 
-    // the effects have their own bus: the soft 1.19 sounds were too quiet under the music
+    // the effects have their own bus: the soft 0.19 sounds were too quiet under the music
     this.fx = c.createGain();
     this.fx.gain.value = FX_GAIN;
     this.fx.connect(this.master);
@@ -191,7 +191,7 @@ class Sfx {
   // ---------- effects ----------
   note(i, base = 220) { return base * Math.pow(2, SCALE[Math.min(i, SCALE.length - 1)] / 12); }
 
-  // ---- the building blocks of the 1.19 sound pass: everything is "neon glass" ----
+  // ---- the building blocks of the 0.19 sound pass: everything is "neon glass" ----
   // round sines and triangles, quiet bell partials, low-passed air; no square
   // waves, no screaming resonant sweeps, and nothing piercing above ~2 kHz
   bell(f, { dur = 0.3, vol = 0.07, delay = 0, send = 0.5, ratio = 2.76, shine = 0.3 } = {}) {
@@ -420,274 +420,119 @@ class Sfx {
 }
 
 // ---------- music ----------
-const I = {
-  kick(s, t, v = 0.5) { s.voice({ f: 150, to: 42, dur: 0.28, type: 'sine', vol: v, ff: 1200, send: 0, attack: 0.002, at: t, out: s.musicBus }); },
-  hat(s, t, open = false, v = 0.05) { s.noise({ dur: open ? 0.12 : 0.035, vol: v, filter: 'highpass', ff: 7000, fto: 9000, q: 0.7, send: 0.1, at: t, out: s.musicBus }); },
-  snare(s, t) {
-    s.noise({ dur: 0.16, vol: 0.12, filter: 'bandpass', ff: 2000, fto: 900, q: 1, send: 0.3, at: t, out: s.musicBus });
-    s.voice({ f: 200, to: 140, dur: 0.1, type: 'triangle', vol: 0.08, send: 0, at: t, out: s.musicBus });
-  },
-  bass(s, t, m, dur, v = 0.14, ff = 900) { s.voice({ f: mtof(m), dur, detune: [-7, 7], vol: v, ff, fto: ff * 0.25, q: 5, send: 0.05, at: t, out: s.musicBus }); },
-  arp(s, t, m, v = 0.045, type = 'square', ff = 3200) { s.voice({ f: mtof(m), dur: 0.16, type, vol: v, ff, fto: 600, q: 4, send: 0.55, at: t, out: s.musicBus }); },
-  pad(s, t, ms, dur, v = 0.022) {
-    for (const m of ms) s.voice({ f: mtof(m), dur, type: 'sawtooth', detune: [-9, 9], vol: v, ff: 900, fto: 500, q: 1, send: 0.7, attack: 0.6, at: t, out: s.musicBus });
-  },
-  lead(s, t, m, dur) { s.voice({ f: mtof(m), dur, detune: [-12, 12], vol: 0.05, ff: 4200, fto: 1200, q: 7, send: 0.6, at: t, out: s.musicBus }); },
-};
-
-const PROG1 = [[45, [0, 3, 7]], [41, [0, 4, 7]], [48, [0, 4, 7]], [43, [0, 4, 7]]]; // Am F C G
-const PROG2 = [[38, [0, 3, 7]], [34, [0, 4, 7]], [31, [0, 3, 7]], [33, [0, 4, 7]]]; // Dm Bb Gm A
-
-// World 1 "GRADE": driving octave bass + 16th arpeggio.
-function gridTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG1[bar];
-  if (i % 4 === 0) I.kick(s, t);
-  if (i % 4 === 2) I.hat(s, t, true);
-  else if (boss || fury) I.hat(s, t, false, 0.03);
-  if (boss && (i === 4 || i === 12)) I.snare(s, t);
-  if (i % 2 === 0) I.bass(s, t, root + (i % 4 === 2 ? 12 : 0), d * 1.7);
-  const seq = [0, 1, 2, 1];
-  I.arp(s, t, root + 24 + iv[seq[i % 4]] + (i >= 8 ? 12 : 0), boss ? 0.05 : 0.04, boss ? 'sawtooth' : 'square');
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16);
-  if (fury && i % 4 === 0) I.lead(s, t, root + 36 + iv[Math.floor(step / 4) % 3], d * 3);
-}
-
-// World 2 "NÚCLEO": slow heartbeat, long bass, delayed arpeggio.
-function coreTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG2[bar];
-  if (i === 0 || i === 3) I.kick(s, t, i === 0 ? 0.55 : 0.35);
-  if (i === 8 || i === 11) I.kick(s, t, i === 8 ? 0.4 : 0.25);
-  if (boss && (i === 4 || i === 12)) I.snare(s, t);
-  if (i % 4 === 2) I.hat(s, t, false, 0.035);
-  if (i === 0 || i === 8) I.bass(s, t, root, d * 7.5, 0.17, 500);
-  if (boss || i % 2 === 0) I.arp(s, t, root + 24 + iv[(i >> 1) % 3] + 12 * (bar % 2), 0.04, boss ? 'sawtooth' : 'triangle', 2400);
-  if (i === 0) I.pad(s, t, [root + 12 + iv[0], root + 12 + iv[1], root + 12 + iv[2], root + 24], d * 16, 0.02);
-  if (fury && i % 8 === 0) I.lead(s, t, root + 31 + iv[Math.floor(step / 8) % 3], d * 6);
-}
-
-// World 3 "AURUM": frantic four-on-the-floor, rolling 16th acid bass,
-// offbeat open hats and a relentless high arpeggio. Boss adds claps + lead.
-const PROG3 = [[40, [0, 3, 7]], [36, [0, 4, 7]], [38, [0, 4, 7]], [35, [0, 4, 7]]]; // Em C D B
-function corpTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG3[bar];
-  if (i % 4 === 0) I.kick(s, t, 0.55);
-  if (i % 4 === 2) I.hat(s, t, true, 0.06);
-  else I.hat(s, t, false, 0.03);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (boss && (i === 14 || i === 15)) I.snare(s, t);
-  const acid = 700 + 1400 * (0.5 + 0.5 * Math.sin(step * 0.35));
-  I.bass(s, t, root + (i % 8 === 6 ? 12 : 0) + (i === 15 ? 7 : 0), d * 0.9, 0.13, acid);
-  const seq = [0, 2, 1, 2, 0, 1, 2, 1];
-  I.arp(s, t, root + 36 + iv[seq[i % 8]] + (i % 4 === 3 ? 12 : 0), 0.035, 'sawtooth', 4200);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 24 + x), d * 16, 0.016);
-  if ((boss || fury) && i % 2 === 0) I.lead(s, t, root + 48 + iv[(step >> 1) % 3], d * 1.6);
-}
-
-// District 4 "MADRUGADA": a broken breakbeat, a ticking clock on the hats,
-// a deep sub bass and a sparse, echoing pluck. Boss adds the alarm.
-const PROG4 = [[44, [0, 3, 7]], [40, [0, 4, 7]], [47, [0, 3, 7]], [42, [0, 4, 7]]]; // G#m E D#m F#
-function nightTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG4[bar];
-  if (i === 0 || i === 10 || (i === 7 && bar % 2)) I.kick(s, t, 0.55);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (boss && i === 15) I.snare(s, t);
-  I.hat(s, t, false, i % 4 === 0 ? 0.045 : 0.02);          // the clock
-  if (i === 0 || i === 6 || i === 10) I.bass(s, t, root, d * 5, 0.16, 420);
-  if (i % 3 === 0) I.arp(s, t, root + 24 + iv[(step / 3 | 0) % 3] + (i > 8 ? 12 : 0), 0.04, 'triangle', 2600);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.02);
-  if ((boss || fury) && i % 4 === 2) I.arp(s, t, root + 48 + (i % 8 === 2 ? 0 : 7), 0.035, 'square', 5000); // alarm
-  if (fury && i % 8 === 0) I.lead(s, t, root + 36 + iv[(step >> 3) % 3], d * 5);
-}
-
-// District 5 "CÓDIGO-FONTE": straight 4/4, a square-wave bass in 8ths and a
-// glitchy arpeggio that jumps octaves like data. Boss adds snare rolls.
-const PROG5 = [[41, [0, 3, 7]], [44, [0, 4, 7]], [39, [0, 4, 7]], [46, [0, 3, 7]]]; // Fm G# D# A#m
-function codeTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG5[bar];
-  if (i % 4 === 0) I.kick(s, t, 0.55);
-  if (i % 4 === 2) I.hat(s, t, true, 0.05); else I.hat(s, t, false, 0.025);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (boss && bar === 3 && i >= 12) I.snare(s, t);
-  if (i % 2 === 0) s.voice({ f: mtof(root + (i % 8 === 4 ? 12 : 0)), dur: d * 1.6, type: 'square', vol: 0.06, ff: 1100, fto: 300, q: 3, send: 0.05, at: t, out: s.musicBus });
-  const jump = ((step * 7) % 5 === 0) ? 24 : 12;
-  I.arp(s, t, root + 24 + iv[(step * 5) % 3] + jump, 0.035, 'square', 3800);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.018);
-  if ((boss || fury) && i % 2 === 1) I.lead(s, t, root + 48 + iv[(step >> 1) % 3], d * 1.2);
-}
-
-// District 6 "VIRAL": a bouncy offbeat bass and a short hook that keeps repeating,
-// an octave up every other bar, like something being shared around.
-const PROG6 = [[43, [0, 3, 7]], [46, [0, 4, 7]], [41, [0, 4, 7]], [48, [0, 3, 7]]]; // Gm A# F Cm
-function viralTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG6[bar];
-  if (i % 4 === 0) I.kick(s, t, 0.55);
-  if (i % 4 === 2) { I.hat(s, t, true, 0.05); I.bass(s, t, root + 12, d * 1.4, 0.13, 1100); }
-  else if (i % 2 === 1) I.hat(s, t, false, 0.025);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (boss && (i === 7 || i === 15)) I.snare(s, t);
-  if (i === 0 || i === 8) I.bass(s, t, root, d * 1.8, 0.15, 700);
-  const hook = [0, 2, 1, 2, 0, 2, 1, 0];
-  if (boss || i % 2 === 0) I.arp(s, t, root + 24 + iv[hook[(i >> 1) % 8]] + (bar % 2 ? 12 : 0), 0.04, 'square', 3400);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.018);
-  if ((boss || fury) && i % 4 === 3) I.lead(s, t, root + 48 + iv[(step >> 2) % 3], d * 1.5);
-}
-
-// District 7 "CENSURA": cold and mechanical. Outside boss fights the end of
-// every fourth bar is cut to silence, as if the track itself were censored.
-const PROG7 = [[37, [0, 3, 7]], [37, [0, 3, 7]], [40, [0, 4, 7]], [35, [0, 4, 7]]]; // C#m C#m E B
-function censorTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG7[bar];
-  if (!boss && bar === 3 && i >= 12) return;
-  if (i === 0 || i === 6 || i === 8) I.kick(s, t, 0.55);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (i % 2 === 0) I.hat(s, t, false, i % 4 === 2 ? 0.05 : 0.025);
-  if (boss && i % 4 === 3) I.hat(s, t, true, 0.04);
-  if (i === 0 || i === 3 || i === 8 || i === 11) I.bass(s, t, root, d * 2.4, 0.16, 520);
-  if (i % 4 === 2) I.arp(s, t, root + 24 + iv[(step >> 2) % 3], 0.04, 'sawtooth', 2000);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.02);
-  if ((boss || fury) && i % 8 === 4) I.lead(s, t, root + 36 + iv[(step >> 3) % 3], d * 3);
-  if (fury && i % 2 === 1) I.arp(s, t, root + 48, 0.03, 'square', 5200);
-}
-
-// District 8 "RESISTÊNCIA": a marching snare, a major-key anthem and a bass that
-// walks up like a crowd gathering. Boss doubles the drums.
-const PROG8 = [[38, [0, 4, 7]], [43, [0, 4, 7]], [45, [0, 3, 7]], [42, [0, 4, 7]]]; // D G Am F#
-function resistTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG8[bar];
-  if (i % 4 === 0) I.kick(s, t, 0.55);
-  if (i === 4 || i === 12 || (i === 14 && bar % 2)) I.snare(s, t);
-  if ((boss || fury) && (i === 2 || i === 10 || i === 15)) I.snare(s, t);
-  if (i % 2 === 1) I.hat(s, t, false, 0.03);
-  if (i % 4 === 0) I.bass(s, t, root + [0, 4, 7, 12][(i >> 2) % 4], d * 3.5, 0.15, 800);
-  const anthem = [0, 1, 2, 1, 2, 2, 1, 0];
-  if (i % 2 === 0) I.arp(s, t, root + 24 + iv[anthem[(i >> 1) % 8]] + (bar === 3 ? 12 : 0), 0.04, 'triangle', 3000);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.02);
-  if ((boss || fury) && i % 4 === 0) I.lead(s, t, root + 36 + iv[(step >> 2) % 3], d * 3.5);
-}
-
-// District 9 "TORRE AURUM": glassy and expensive. A slow, heavy groove, bell-like
-// arpeggios high up and an alarm that sweeps in during the boss.
-const PROG9 = [[40, [0, 3, 7]], [43, [0, 4, 7]], [36, [0, 4, 7]], [38, [0, 4, 7]]]; // Em G C D
-function towerTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG9[bar];
-  if (i === 0 || i === 7 || i === 10) I.kick(s, t, 0.55);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (i % 4 === 2) I.hat(s, t, true, 0.04); else if (boss) I.hat(s, t, false, 0.025);
-  if (i === 0 || i === 10) I.bass(s, t, root, d * 6, 0.17, 450);
-  if (i % 2 === 0) s.voice({ f: mtof(root + 36 + iv[(step >> 1) % 3] + (i % 8 === 4 ? 12 : 0)), dur: 0.4, type: 'sine', vol: 0.05, ff: 6000, fto: 2000, q: 1, send: 0.7, at: t, out: s.musicBus });
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x).concat([root + 24]), d * 16, 0.018);
-  if ((boss || fury) && i % 8 === 0) s.voice({ f: mtof(root + 48), to: mtof(root + 55), dur: d * 4, type: 'square', vol: 0.025, ff: 3000, q: 2, send: 0.5, at: t, out: s.musicBus });
-  if (fury && i % 2 === 1) I.arp(s, t, root + 48 + iv[(step >> 1) % 3], 0.03, 'sawtooth', 4800);
-}
-
-// Chapter 10 "O SISTEMA": cheerful hold music in a major key that keeps
-// glitching, like a system updating itself: in the last bar the second half
-// stutters on two steps and drops an octave.
-const PROG10 = [[41, [0, 4, 7]], [38, [0, 3, 7]], [46, [0, 4, 7]], [48, [0, 4, 7]]]; // F Dm A# C
-function systemTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i0 = step % 16;
-  const glitch = bar === 3 && i0 >= 8, i = glitch ? 8 + (i0 % 2) : i0;
-  const [root, iv] = PROG10[bar];
-  if (i0 % 4 === 0) I.kick(s, t, 0.55);
-  if (i0 === 4 || i0 === 12) I.snare(s, t);
-  if (boss && (i0 === 14 || i0 === 15)) I.snare(s, t);
-  if (i0 % 2 === 1) I.hat(s, t, false, 0.03);
-  if (i % 4 === 0 || i === 6) I.bass(s, t, root - (glitch ? 12 : 0), d * 1.6, 0.15, 900);
-  const tune = [0, 1, 2, 1, 0, 2, 1, 2];
-  if (i % 2 === 0 || glitch) I.arp(s, t, root + 24 + iv[tune[(i >> 1) % 8]] - (glitch ? 12 : 0), 0.04, 'triangle', 3600);
-  if (i0 === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.02);
-  if ((boss || fury) && i0 % 4 === 2) I.lead(s, t, root + 36 + iv[(step >> 2) % 3], d * 1.5);
-  if (fury && i0 % 2 === 0) I.arp(s, t, root + 48 + iv[(step >> 1) % 3], 0.03, 'square', 5200);
-}
-
-// NEON FIGHTERS (the demo after the ending): a fast synthwave chase in A minor,
-// an octave bass on every step and a lead when the mother ship comes.
-const PROGF = [[45, [0, 3, 7]], [41, [0, 4, 7]], [43, [0, 4, 7]], [40, [0, 4, 7]]]; // Am F G E
-function fighterTrack(s, step, t, d, fury, boss) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROGF[bar];
-  if (i % 4 === 0) I.kick(s, t, 0.6);
-  if (i === 4 || i === 12) I.snare(s, t);
-  if (boss && (i === 10 || i === 15)) I.snare(s, t);
-  I.hat(s, t, i % 4 === 2, i % 4 === 2 ? 0.05 : 0.02);
-  I.bass(s, t, root + (i % 2 ? 12 : 0), d * 0.9, 0.12, 1300);
-  if (i % 2 === 0) I.arp(s, t, root + 24 + iv[(step >> 1) % 3] + (i % 8 === 6 ? 12 : 0), 0.035, 'sawtooth', 3000);
-  if (i === 0) I.pad(s, t, iv.map((x) => root + 12 + x), d * 16, 0.02);
-  if (boss && i % 4 === 0) I.lead(s, t, root + 36 + iv[(step >> 2) % 3], d * 3.5);
-}
-
-function mapTrack(s, step, t, d) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16;
-  const [root, iv] = PROG1[bar];
-  if (i === 0) {
-    I.pad(s, t, iv.map((x) => root + 12 + x).concat([root + 24]), d * 16, 0.02);
-    I.bass(s, t, root, d * 12, 0.08, 400);
-  }
-  if (i % 4 === 0 && Math.random() < 0.7) I.arp(s, t, root + 36 + iv[Math.floor(Math.random() * 3)], 0.03, 'triangle', 2200);
-}
-
+// Since 0.20 the music is recorded 8-bit tracks (www/music, mono mp3) instead
+// of the old step sequencer. Each one streams from an <audio> element into the
+// music bus, so nothing is decoded up front. Two players take turns: near the
+// end of a track the other one starts it again from the top and they crossfade,
+// so a long stage never runs out of music. bpm (measured, exact) and off (time
+// of the first beat, seconds) drive the border pulse.
+const FILE_GAIN = 0.55;   // the recordings are much louder than the old synth music was
+const XFADE = 1.5;        // seconds of crossfade when a track loops
+const FURY_RATE = 1.08;   // a boss in fury plays its track a little faster
 const TRACKS = {
-  // Tempo curve for the 10 districts: it rises fast at first and then levels
-  // off, so the last one stays playable. District n: 118 132 150 152 154 156
-  // 158 160 162 165; bosses +8 (fury plays 10% faster). From district 4 on the
-  // intensity grows through the arrangement (layers, fills), not the tempo.
-  map:   { bpm: 84,  fn: (s, st, t, d) => mapTrack(s, st, t, d) },
-  w1:    { bpm: 118, fn: (s, st, t, d, f) => gridTrack(s, st, t, d, f, false) },
-  boss1: { bpm: 126, fn: (s, st, t, d, f) => gridTrack(s, st, t, d, f, true) },
-  w2:    { bpm: 132, fn: (s, st, t, d, f) => coreTrack(s, st, t, d, f, false) },
-  boss2: { bpm: 140, fn: (s, st, t, d, f) => coreTrack(s, st, t, d, f, true) },
-  w3:    { bpm: 150, fn: (s, st, t, d, f) => corpTrack(s, st, t, d, f, false) },
-  boss3: { bpm: 158, fn: (s, st, t, d, f) => corpTrack(s, st, t, d, f, true) },
-  w4:    { bpm: 152, fn: (s, st, t, d, f) => nightTrack(s, st, t, d, f, false) },
-  boss4: { bpm: 160, fn: (s, st, t, d, f) => nightTrack(s, st, t, d, f, true) },
-  w5:    { bpm: 154, fn: (s, st, t, d, f) => codeTrack(s, st, t, d, f, false) },
-  boss5: { bpm: 162, fn: (s, st, t, d, f) => codeTrack(s, st, t, d, f, true) },
-  w6:    { bpm: 156, fn: (s, st, t, d, f) => viralTrack(s, st, t, d, f, false) },
-  boss6: { bpm: 164, fn: (s, st, t, d, f) => viralTrack(s, st, t, d, f, true) },
-  w7:    { bpm: 158, fn: (s, st, t, d, f) => censorTrack(s, st, t, d, f, false) },
-  boss7: { bpm: 166, fn: (s, st, t, d, f) => censorTrack(s, st, t, d, f, true) },
-  w8:    { bpm: 128, fn: (s, st, t, d, f) => resistTrack(s, st, t, d, f, false) },
-  boss8: { bpm: 136, fn: (s, st, t, d, f) => resistTrack(s, st, t, d, f, true) },
-  w9:    { bpm: 112, fn: (s, st, t, d, f) => towerTrack(s, st, t, d, f, false) },
-  boss9: { bpm: 120, fn: (s, st, t, d, f) => towerTrack(s, st, t, d, f, true) },
-  w10:   { bpm: 165, fn: (s, st, t, d, f) => systemTrack(s, st, t, d, f, false) },
-  boss10: { bpm: 173, fn: (s, st, t, d, f) => systemTrack(s, st, t, d, f, true) },
-  fighters: { bpm: 150, fn: (s, st, t, d, f) => fighterTrack(s, st, t, d, f, false) },
-  fighterBoss: { bpm: 156, fn: (s, st, t, d, f) => fighterTrack(s, st, t, d, f, true) },
+  // slow to fast: chapter n plays below its boss, NEON FIGHTERS is the fastest
+  map:    { bpm: 121.271, off: 0.006 },   // Neon One
+  w1:     { bpm: 86.0,  off: 0.168 },   // July!
+  w2:     { bpm: 90.0,  off: 0.139 },   // Fully Charged
+  w3:     { bpm: 92.0,  off: 0.174 },   // Two and a Half Days
+  w4:     { bpm: 96.0,  off: 0.267 },   // Throwback
+  w5:     { bpm: 100.0,  off: 0.459 },   // ChromaBob
+  w6:     { bpm: 101.626, off: 0.372 },   // Fun Rate
+  w7:     { bpm: 104.0, off: 0.006 },   // Macho Variant
+  w8:     { bpm: 105.537, off: 0.342 },   // Tabletop
+  w9:     { bpm: 108.0, off: 0.023 },   // You Bleed
+  w10:    { bpm: 122.0, off: 0.151 },   // Operation Meh
+  boss1:  { bpm: 106.797, off: 0.139 },   // Powermonger
+  boss2:  { bpm: 111.021, off: 0.43 },   // After Doom
+  boss3:  { bpm: 113.335, off: 0.517 },   // Hidden Path
+  boss4:  { bpm: 125.0, off: 0.354 },   // The Sequence
+  boss5:  { bpm: 130.0, off: 0.174 },   // Kick Flip
+  boss6:  { bpm: 131.387, off: 0.325 },   // Darkspawn
+  boss7:  { bpm: 135.0, off: 0.232 },   // Titanium
+  boss8:  { bpm: 136.0, off: 0.232 },   // Disco X
+  boss9:  { bpm: 140.0, off: 0.232 },   // Airlock
+  boss10: { bpm: 154.048, off: 0.226 },   // What is Blue
+  fighters:    { bpm: 184.0, off: 0.065 },   // Rock, Horse and Gunpowder (the fastest of the library, the whole demo)
 };
 
 class Music {
   constructor(s) {
     this.s = s;
     this.track = null;
-    this.step = 0;
-    this.next = 0;
     this.fury = false;
-    this.beats = [];
-    this.beatLen = 0.5;
     this.ducked = false;
+    this.decks = null;
+    this.cur = null;
     this.timer = null;
+  }
+
+  // two <audio> players wired into the music bus, made once the audio is unlocked
+  deck() {
+    if (this.decks) return this.decks;
+    const c = this.s.ctx;
+    if (!c || !this.s.musicBus) return null;
+    this.decks = [0, 1].map(() => {
+      const el = new Audio();
+      el.preload = 'auto';
+      const g = c.createGain();
+      g.gain.value = 0;
+      c.createMediaElementSource(el).connect(g);
+      g.connect(this.s.musicBus);
+      return { el, g, name: null, stopAt: 0 };
+    });
+    return this.decks;
   }
 
   play(name) {
     if (this.track === name) return;
     this.track = name;
-    this.step = 0;
-    this.next = 0;
     this.fury = false;
-    if (!this.timer) this.timer = setInterval(() => this.tick(), 30);
+    if (!this.timer) this.timer = setInterval(() => this.tick(), 100);
+    if (this.deck()) this.switchTo(name);
   }
 
-  setFury(f) { this.fury = f; }
+  // a new screen cuts the old track dead and starts the next right away (a fade
+  // between screens sounded like the audio glitching); only the loop crossfades
+  switchTo(name) {
+    const old = this.cur;
+    if (old) this.cut(old);
+    this.cur = null;
+    if (name && TRACKS[name]) this.start(this.decks.find((d) => d !== old), name, 0.03);
+  }
+
+  cut(d) {
+    const now = this.s.ctx.currentTime;
+    d.g.gain.cancelScheduledValues(now);
+    d.g.gain.setValueAtTime(0, now);
+    d.stopAt = 0;
+    d.el.pause();
+  }
+
+  start(d, name, fade = XFADE) {
+    const now = this.s.ctx.currentTime;
+    if (d.name !== name) { d.el.src = new URL('../music/' + name + '.mp3', import.meta.url).href; d.name = name; }
+    try { d.el.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
+    d.el.playbackRate = this.fury ? FURY_RATE : 1;
+    d.stopAt = 0;
+    d.g.gain.cancelScheduledValues(now);
+    d.g.gain.setValueAtTime(fade < XFADE ? 0 : d.g.gain.value, now);
+    d.g.gain.linearRampToValueAtTime(FILE_GAIN, now + fade);
+    this.cur = d;
+    if (this.live()) d.el.play().catch(() => {});
+  }
+
+  fadeOut(d) {
+    const now = this.s.ctx.currentTime;
+    d.g.gain.cancelScheduledValues(now);
+    d.g.gain.setValueAtTime(d.g.gain.value, now);
+    d.g.gain.linearRampToValueAtTime(0, now + XFADE);
+    d.stopAt = performance.now() + XFADE * 1000 + 150;
+  }
+
+  setFury(f) {
+    this.fury = f;
+    if (this.cur) this.cur.el.playbackRate = f ? FURY_RATE : 1;
+  }
 
   duck(on) {
     if (this.ducked === on) return;
@@ -695,33 +540,38 @@ class Music {
     if (this.s.ctx) this.s.setMusic(this.s.musicOn);
   }
 
+  // music off, page hidden, paused or an ad on screen: the players stop where they are
+  live() {
+    const s = this.s;
+    return !!s.ctx && s.ctx.state === 'running' && s.musicOn && !document.hidden && !s.hush;
+  }
+
   tick() {
-    const c = this.s.ctx;
-    if (!c || !this.track || !this.s.musicOn || c.state !== 'running' || document.hidden) return;
-    const T = TRACKS[this.track];
-    const d = 60 / (T.bpm * (this.fury ? 1.1 : 1)) / 4;
-    if (this.next < c.currentTime) this.next = c.currentTime + 0.05;
-    while (this.next < c.currentTime + 0.2) {
-      if (this.step % 4 === 0) {
-        this.beats.push(this.next);
-        if (this.beats.length > 8) this.beats.shift();
-        this.beatLen = d * 4;
-      }
-      T.fn(this.s, this.step, this.next, d, this.fury);
-      this.next += d;
-      this.step++;
+    if (!this.decks) { if (this.track && this.deck()) this.switchTo(this.track); return; }
+    const live = this.live(), now = performance.now();
+    for (const d of this.decks) {
+      if (d.stopAt && now > d.stopAt) d.stopAt = 0;
+      const want = live && !!d.name && (d === this.cur || d.stopAt > 0);
+      if (want && d.el.paused) d.el.play().catch(() => {});
+      else if (!want && !d.el.paused) d.el.pause();
+    }
+    // loop: start the same track on the other player and crossfade into it
+    const d = this.cur;
+    if (live && d && d.el.duration && d.el.currentTime > d.el.duration - XFADE - 0.15) {
+      this.fadeOut(d);
+      this.cur = null;
+      this.start(this.decks.find((x) => x !== d), d.name);
     }
   }
 
   // 0 right on a beat, rising to 1 just before the next one.
   beatPhase() {
-    const c = this.s.ctx;
-    if (!c || !this.beats.length) return 1;
-    const now = c.currentTime;
-    let last = null;
-    for (const b of this.beats) if (b <= now) last = b;
-    if (last === null) return 1;
-    return Math.min(1, (now - last) / this.beatLen);
+    const d = this.cur;
+    if (!d || !d.name || d.el.paused) return 1;
+    // what the speaker plays now is a little behind the player's clock
+    const lag = this.s.ctx.outputLatency || this.s.ctx.baseLatency || 0;
+    const T = TRACKS[d.name], b = (d.el.currentTime - lag - T.off) * T.bpm / 60;
+    return b < 0 ? 1 : b - Math.floor(b);
   }
 }
 

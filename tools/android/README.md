@@ -16,7 +16,7 @@ O nome do pacote é `io.github.costardiv1.neonbreaker` e não pode mudar depois 
 
 ## A cada versão
 
-1. Em `android/app/build.gradle`, subir `versionCode` (1.14.0 → 11400, 1.14.1 → 11401…) e `versionName`.
+1. Em `android/app/build.gradle`, subir `versionCode` (0.14.0 → 11400, 0.14.1 → 11401…) e `versionName`.
 2. Copiar o jogo para o app e gerar o pacote:
 
    ```

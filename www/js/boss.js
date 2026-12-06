@@ -79,7 +79,7 @@ class Boss {
       this.g.shake = Math.max(this.g.shake, 0.45);
       this.g.score += 250;
       this.g.gainEnergy(0.2);
-      this.g.emit('chip', 5);
+      this.g.emit('chip', 3);
       this.g.ring(this.cx, this.cy, 120);
       this.g.burst(this.cx, this.cy, 14, 1.2);
     }
@@ -99,7 +99,7 @@ class Boss {
   }
 
   die() {
-    this.g.emit('chip', 60);
+    this.g.emit('chip', 45);
     this.dead = true;
     this.deathT = 2.6;
     this.g.onBossDeath(this);
@@ -1797,7 +1797,7 @@ class Shareholder extends Boss {
     const E = this.eyes, g = this.g, p = g.paddle;
     E.t += dt;
     if (E.t >= E.aim && !E.fired) { E.fired = true; sfx.laser(); sfx.blast(); g.shake = Math.max(g.shake, 0.35); }
-    if (E.fired && !E.hit && Math.abs(p.x - E.tx) < p.hw + 12) { E.hit = true; g.hurtPaddle(E.tx, p.y); }
+    if (E.fired && !E.hit && Math.abs(p.x - E.tx) < p.hw + 12) { E.hit = true; g.hurtPaddle(E.tx, p.y); p.stun = 0.5; g.float('TRAVADO', p.x, p.y - 100, 18); }   // the laser locks the breaker for 0.5 s
     if (E.t >= E.aim + E.fire) { this.eyes = null; if (E.left > 1) this.aimEyes(E.left - 1); }
   }
   renderEyes(c, col) {
@@ -2101,7 +2101,7 @@ Shareholder.prototype.renderCrash = function (c, col) {
   c.restore();
   if (Math.sin(t * 12) > -0.3) neonTitle(c, '-99,9%', W / 2, ty + 100, 64, col, col, 8);
   if (shrink >= 1) {
-    const run = k - 2, dir = this.cx > W / 2 ? -1 : 1, x = this.cx + dir * (run * run * 60 + run * 120), y = this.deskY - 20, step = Math.sin(t * 26);
+    const run = k - 2, dir = this.cx > W / 2 ? -1 : 1, x = this.cx + dir * (run * run * 22 + run * 55), y = this.deskY - 20, step = Math.sin(t * 26);
     if (x > -40 && x < W + 40) {
       // a mini ACIONISTA: his own head (hair, dollar eyes, in shock), suit, tie and briefcase
       c.save(); c.translate(x, y + Math.abs(step) * -3); c.scale(dir, 1);

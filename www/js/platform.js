@@ -310,8 +310,7 @@ function shapeDetail(c, si, x, y, hw, t, g2, g3, ga, gb) {
     polyPath(c, pts); neon(c, g3, ga, gb, w, glow); c.restore();
   };
   switch (sh.name) {
-    case 'ARCO': { // a second, faster dashed arc deeper below and a row of lights
-      dashed(shapePoints(si, x, y, hw, 16, 0.36, 26), 3, 6, -50, 1.3, 0.35);
+    case 'ARCO': { // a row of lights (the second dashed arc left in 0.20)
       c.fillStyle = '#ffffff';
       for (let q = -2; q <= 2; q++) {
         const u = q * hw * 0.22;
@@ -328,9 +327,7 @@ function shapeDetail(c, si, x, y, hw, t, g2, g3, ga, gb) {
       for (const s of [-1, 1]) dashed([[x + s * (hw - 6), y - 4], [x + s * (hw + 10), y + 6]], 3, 3, 30, 1.4, 0.5);
       break;
     }
-    case 'PONTA': { // a dashed chevron echo above the tip and a spike node
-      const ech = shapePoints(si, x, y, hw, 12, 0.55, -10);
-      dashed(ech, 5, 6, 40, 1.4, 0.4);
+    case 'PONTA': { // a spike node (the dashed chevron echo left in 0.20)
       c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x + 4, y - 2); c.lineTo(x, y + 5); c.lineTo(x - 4, y - 2); c.closePath();
       neon(c, g2, gb, ga, 1.8, 0.7);
       break;
@@ -353,15 +350,8 @@ function shapeDetail(c, si, x, y, hw, t, g2, g3, ga, gb) {
       }
       break;
     }
-    case 'ONDA': { // a dashed wave out of phase, under the main one
-      const pts = [];
-      for (let q = 0; q <= 24; q++) {
-        const u = -hw * 0.8 + (q / 24) * hw * 1.6;
-        pts.push([x + u, y + 14 - 5 * (1 - Math.cos((2 * Math.PI * u) / hw)) + 5]);
-      }
-      dashed(pts, 4, 5, 40, 1.4, 0.4);
+    case 'ONDA':   // nothing extra (the second dashed wave left in 0.20)
       break;
-    }
     case 'FUNIL': { // dashed guides pointing to the center and a drain node
       for (const s of [-1, 1]) dashed([[x + s * hw * 0.9, yAt(s * hw * 0.9) - 8], [x + s * 14, y - 6]], 4, 5, 34, 1.4, 0.45);
       c.beginPath(); c.moveTo(x - 6, y + 4); c.lineTo(x, y + 10); c.lineTo(x + 6, y + 4);
@@ -380,8 +370,7 @@ function shapeDetail(c, si, x, y, hw, t, g2, g3, ga, gb) {
       c.globalAlpha = 1;
       break;
     }
-    case 'ESCUDO': { // plates under the edge and rivets
-      dashed(shapePoints(si, x, y, hw, 16, 0.92, 6), 12, 5, 0, 1.6, 0.4);
+    case 'ESCUDO': { // rivets (the dashed plates under the edge left in 0.20)
       c.fillStyle = '#ffffff';
       for (const k of [-0.8, -0.4, 0, 0.4, 0.8]) { const u = k * hw; c.beginPath(); c.arc(x + u, yAt(u) + 12, 1.7, 0, TAU); c.fill(); }
       break;

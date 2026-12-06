@@ -392,7 +392,6 @@ export class Fighters {
   startBoss() {
     this.boss = { x: W / 2, y: this.top - 160, hp: BOSS_HP, t: 0, flash: 0, cd: 2.5, ring: 3.5, hatch: 5, rot: 0 };
     this.banner = { text: 'A COLMEIA', sub: 'NAVE-MÃE', t: 2.6, max: 2.6 };
-    music.play('fighterBoss');
     sfx.fury();
   }
 
@@ -448,7 +447,7 @@ export class Fighters {
   float(text, x, y) { this.floats.push({ text, x, y, t: 1.2 }); }
 
   // ---------- render ----------
-  render(c, now) {
+  render(c, now, paused = false) {   // paused: no intro title under the pause buttons
     const col = this.col, s = this.ship, H = this.H;
     c.save();
     if (this.shake > 0) c.translate((Math.random() * 2 - 1) * 10 * this.shake, (Math.random() * 2 - 1) * 10 * this.shake);
@@ -496,7 +495,7 @@ export class Fighters {
     }
     c.globalAlpha = 1;
     c.restore();
-    this.renderHud(c);
+    this.renderHud(c, paused);
   }
 
   drawFoe(c, e) {
@@ -565,7 +564,7 @@ export class Fighters {
     c.fillStyle = col; c.fillRect(x + 2, y + 16, (bw - 4) * Math.max(0, B.hp / BOSS_HP), 5);
   }
 
-  renderHud(c) {
+  renderHud(c, paused = false) {
     const col = this.col, H = this.H, hy = this.top - 62;
     glowText(c, String(this.score), W / 2, hy, 36, '#ffffff', col, 'center', 700, 3);
     glowText(c, 'NEON FIGHTERS  ·  FASE 1', W / 2, hy + 36, 13, rgba(col, 0.85), col, 'center', 500, 4);
@@ -589,7 +588,7 @@ export class Fighters {
       drawAbilityIcon(c, 'shock', cx, cy, 15, full ? '#ffffff' : rgba(col, 0.9));
       if (full) glowText(c, 'TOQUE', cx, cy - R - 14, 11, '#ffffff', col, 'center', 700, 2);
     }
-    if (this.t < 0) {   // the title before the first horda
+    if (this.t < 0 && !paused) {   // the title before the first horda
       c.globalAlpha = Math.min(1, (this.t + INTRO_T) / 0.5, -this.t / 0.4);
       let left = (this.t + INTRO_T) * 30;   // the intro is typed like the diary
       c.font = '22px Consolas, "Courier New", monospace'; c.textAlign = 'left';

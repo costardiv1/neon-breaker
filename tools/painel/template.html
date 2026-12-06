@@ -44,6 +44,18 @@ textarea.notes:focus { border-color: var(--c); box-shadow: 0 0 10px color-mix(in
 .hint { color: var(--dim); font-size: 12px; text-align: center; margin-top: 8px; min-height: 18px; }
 .grid { display: grid; gap: 14px; }
 .kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 14px; }
+.tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+.tabs button { font-family: Orbitron; font-weight: 700; letter-spacing: .08em; font-size: 12px; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--dim); cursor: pointer; }
+.tabs button.on { color: var(--ink); border-color: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent); }
+.chap { border-top: 1px solid var(--line); padding: 10px 0; }
+.chap:first-child { border-top: 0; padding-top: 0; }
+.chap b.n { font-family: Orbitron; color: var(--c); margin-right: 6px; }
+.chap .row { font-size: 13px; margin-top: 4px; }
+.chap .row span.k { color: var(--dim); display: inline-block; min-width: 74px; }
+.cap { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.cap:first-of-type { border-top: 0; }
+.cap .t { color: var(--dim); grid-column: 1 / -1; }
+.good { color: #2bff88; } .bad { color: #ff2d4a; }
 .two { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); margin-bottom: 14px; }
 .card { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; position: relative; }
 .card.glow { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 18%, transparent); }
@@ -146,6 +158,23 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
     </div>
   </header>
 
+  <nav class="tabs"><button data-tab="main" class="on">DESENVOLVIMENTO</button><button data-tab="game">O JOGO</button></nav>
+
+  <div id="tab-game" hidden>
+    <div class="grid two">
+      <section class="card glow"><h2>Capítulos</h2><div id="gChapters"></div></section>
+      <div>
+        <section class="card" style="margin-bottom:14px"><h2>Cápsulas da campanha</h2><div class="sub" style="margin:-6px 0 8px">Cada capítulo traz as suas e mantém as dos anteriores. No INFINITO caem todas.</div><div id="gPowers"></div></section>
+        <section class="card"><h2>Cápsulas do 1x1</h2><div id="gVs"></div></section>
+      </div>
+    </div>
+    <div class="grid two">
+      <section class="card"><h2>Perks ativos</h2><div class="sub" style="margin:-6px 0 8px">Carregam quebrando blocos; toque duplo ou o botão para usar.</div><div id="gActive"></div></section>
+      <section class="card"><h2>Perks passivos</h2><div id="gPassive"></div></section>
+    </div>
+  </div>
+
+  <div id="tab-main">
   <div class="grid kpis" id="kpis"></div>
 
   <div class="grid two">
@@ -166,6 +195,8 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
   <div class="grid two">
     <section class="card idea"><h2>Ideias para o futuro</h2><div id="ideas"></div></section>
     <section class="card"><h2>Tudo que já foi feito</h2><div id="chTotals"></div></section>
+  </div>
+
   </div>
 
   <footer>Gerado por <code>node tools/painel/build.js</code> a partir do BASTIDORES, do CHECKLIST e do histórico de versões. · <a href="#" id="logout" style="color:var(--dim)">sair deste aparelho</a></footer>
@@ -230,11 +261,11 @@ const kpi = (n, l, s, pct) => `<div class="card kpi"><div class="l">${l}</div><d
 function renderKpis() {
 const pending = D.testsPending - localDone(), done = testsTotal - pending;
 $('kpis').innerHTML =
-  kpi(D.curVer[0], 'Versão atual', 'publicada em ' + D.curVer[1]) +
+  kpi(D.curVer[0], 'Versão atual', 'publicada em ' + D.curVer[1] + (D.testVer && D.testVer !== D.curVer[0] ? `<br>em teste: <b>${D.testVer}</b>` : '')) +
   kpi(D.TESTERS.n + ' / ' + D.TESTERS.goal, 'Testadores', 'no teste fechado em ' + D.TESTERS.when, D.TESTERS.n / D.TESTERS.goal * 100) +
   kpi(D.nVersions, 'Versões lançadas', 'desde 04/11/2026') +
   kpi(D.devDays, 'Dias de projeto', 'uma versão a cada ' + (D.devDays / D.nVersions).toFixed(1).replace('.', ',') + ' dia') +
-  kpi(D.suggestions.length + ' / 10', 'Sugestões na fila', D.suggestions.length >= 10 ? 'hora de fazer e subir!' : 'com 10, faz tudo e sobe', Math.min(100, D.suggestions.length * 10)) +
+  kpi(D.suggestions.length, 'Sugestões na fila', D.suggestions.length ? 'pedidos esperando para ser feitos' : 'nenhum pedido esperando') +
   kpi(pending, 'Testes pendentes', Math.round(done / testsTotal * 100) + '% de ' + testsTotal + ' já testados', done / testsTotal * 100);
 }
 renderKpis();
@@ -567,6 +598,36 @@ function checkUnlock() {
 checkUnlock();
 $('quack').addEventListener('pointerdown', () => { if (unlocked()) gain(perClick()); checkUnlock(); });
 $('logout').onclick = (e) => { e.preventDefault(); localStorage.removeItem('painel_key'); location.reload(); };
+</script>
+<script>
+// aba O JOGO: chapters, bosses, songs, capsules and perks, read from the game's code at build time
+(() => {
+  const G = D.GAME, $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const song = (s) => (s ? esc(s.name) + ' <span class="sub">' + s.bpm + ' bpm</span>' : '');
+  $('gChapters').innerHTML = `<div class="chap"><div class="row"><span class="k">Menu</span>${song(G.menuSong)}</div><div class="row"><span class="k">FIGHTERS</span>${song(G.fighters[0])} (a demo inteira)</div></div>` +
+    G.chapters.map((c) => `<div class="chap"><b class="n">${c.n}</b><b>${esc(c.name)}</b>${c.mech ? '<span class="tag">' + esc(c.mech.name) + '</span>' : ''}
+      ${c.mech ? '<div class="row"><span class="k">Mecânica</span>' + esc(c.mech.text) + '</div>' : ''}
+      <div class="row"><span class="k">Fases</span>${c.stages.map(esc).join(', ')}${c.bonus.length ? ' · bônus: ' + c.bonus.map(esc).join(', ') : ''}</div>
+      <div class="row"><span class="k">Chefe</span><b>${esc(c.boss.name)}</b>: ${esc(c.boss.text)}</div>
+      <div class="row"><span class="k">Cápsulas</span>${c.caps.length ? c.caps.map(esc).join(', ') : '<span class="sub">nenhuma nova</span>'}</div>
+      <div class="row"><span class="k">Música</span>${song(c.song)} · chefe: ${song(c.bossSong)}</div></div>`).join('');
+  $('gPowers').innerHTML = G.powers.slice().sort((a, b) => a.d - b.d || b.good - a.good).map((p) =>
+    `<div class="cap"><b class="${p.good ? 'good' : 'bad'}">${p.good ? '▲' : '▼'} ${esc(p.label)}</b><span class="sub">capítulo ${p.d}</span><span class="t">${esc(p.tip)}</span></div>`).join('');
+  $('gVs').innerHTML = G.vsCaps.map((v) => `<div class="cap"><b>${esc(v.name)}</b><span></span><span class="t">${esc(v.me)}</span></div>`).join('');
+  const perk = (p) => `<div class="cap"><b>${esc(p.name)}</b><span class="sub">${p.lv.map(esc).join(' → ')}</span><span class="t">${esc(p.desc)}</span></div>`;
+  $('gActive').innerHTML = G.active.map(perk).join('');
+  $('gPassive').innerHTML = G.passive.map(perk).join('');
+  const show = (t) => {
+    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    $('tab-main').hidden = t !== 'main'; $('tab-game').hidden = t !== 'game';
+    try { localStorage.setItem('painel_tab', t); } catch (e) { /* no storage: the tab just isn't remembered */ }
+  };
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+  let last = 'main';
+  try { last = localStorage.getItem('painel_tab'); } catch (e) { /* no storage */ }
+  show(last === 'game' ? 'game' : 'main');
+})();
 </script>
 </body>
 </html>

@@ -1,7 +1,33 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
-    v: '1.19.1', date: '05/12/2026', title: 'Efeitos mais altos',
+    v: '0.20.0', date: '05/12/2026', title: 'Trilha sonora nova',
+    added: [
+      'Trilha sonora nova: 22 músicas 8-bit no lugar das feitas por código. O menu tem a sua, cada capítulo e cada chefão têm a deles, e elas ficam mais rápidas conforme o jogo avança. A demo do NEON FIGHTERS inteira toca a mais rápida de todas.',
+      'O brilho da borda pulsa junto com as batidas da música, em todos os capítulos.',
+      'Botão para ligar e desligar a música no menu inicial, ao lado do botão de cor.',
+      'Fim da história: 3 s depois do "qua.", um ganso branco entra pulando, chega no breaker e, num clarão, os dois viram a nave do NEON FIGHTERS com as suas cores. Ao tocar em CONTINUAR, a nave dá uma abaixadinha e sai voando até sumir da tela, e aí começa a demo.',
+      'O ACIONISTA: o laser dos olhos agora trava o breaker por meio segundo (com faíscas e o aviso TRAVADO).',
+      'No PC, ESC (ou P) pausa e despausa a demo do NEON FIGHTERS e o 1x1.',
+    ],
+    changed: [
+      'As músicas tocam em loop, param na pausa e nos anúncios, e ao trocar de tela a próxima começa na hora.',
+      'Chips: 1 a cada 2 blocos (era 1 por bloco), 3 por acerto no chefão (era 5) e 45 por chefão derrotado (era 60); a fase continua dando 10. Os perks ficaram 35% mais caros.',
+      'MORTE SÚBITA: começa mais cedo, o disco vai acelerando com o tempo e cada acerto explode os blocos vizinhos.',
+      'Cápsulas: cada cápsula boa seguida aumenta um pouco a chance da próxima ser ruim, e uma ruim zera essa conta.',
+      'PESADELO: 1 ? a menos em cada fase. No INFINITO, mais fileiras trazem ?, e no 1x1 cada leva tem 5 ?.',
+      'Capítulo 1 mais leve: a 1-1 QUINTAL ganhou uma fileira, as fileiras de baixo da 1-1, 1-3 e 1-4 têm 1 de vida, e a 1-3 LAJE não tem mais blocos de 3 vidas. Na 2-1 HORA AVULSA, as fileiras da frente só têm blocos fortes nas pontas.',
+      'Breakers: o segundo tracejado saiu; fica só o tracejado do meio.',
+      'O ACIONISTA foge mais devagar no fim da luta, e dá para ver ele correndo com a maleta.',
+      'CRÉDITOS: as músicas agora são faixas chiptune de uma playlist 8-bit de terceiros.',
+      'A numeração das versões mudou: como o jogo ainda não foi lançado oficialmente, tudo virou 0.x.x (a 1.19.1 virou 0.19.1).',
+    ],
+    fixed: [
+      'Na pausa do 1x1 e do NEON FIGHTERS durante a abertura, o título não aparece mais por trás dos botões.',
+    ],
+  },
+  {
+    v: '0.19.1', date: '05/12/2026', title: 'Efeitos mais altos',
     added: [],
     changed: [
       'Os efeitos sonoros novos estavam baixos demais e sumiam por baixo da música. Agora eles têm mais volume, e a música ficou um pouco mais baixa.',
@@ -10,7 +36,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.19.0', date: '05/12/2026', title: 'Morte súbita e sons novos',
+    v: '0.19.0', date: '05/12/2026', title: 'Morte súbita e sons novos',
     added: [
       'MORTE SÚBITA (sugestão do Wesley): toda fase normal tem um relógio no topo. Quando ele zera, aparece o aviso na tela e o disco fica mais rápido a cada bloco quebrado. Chefes, fases bônus e o INFINITO ficam de fora.',
       'Quatro cápsulas novas no 1x1 (sugestão do Wesley): CONGELA trava o breaker do outro por 1,2 s, piscando antes; CURVA faz o seu próximo disco sair em curva; APAGÃO escurece o lado do outro por 3 s, só o rastro do disco aparece; ÍMÃ segura o próximo disco no seu breaker por até 2 s para você mirar.',
@@ -28,7 +54,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.18.1', date: '04/12/2026', title: 'Tela cheia e som de vidro',
+    v: '0.18.1', date: '04/12/2026', title: 'Tela cheia e som de vidro',
     added: [
       'No app, quando sai uma versão nova na Play Store, a tela de atualização do Google abre sozinha logo depois de abrir o jogo. Ela baixa e reinicia o jogo, sem precisar ir até a loja.',
     ],
@@ -39,7 +65,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.18.0', date: '03/12/2026', title: 'O calendário do desafio',
+    v: '0.18.0', date: '03/12/2026', title: 'O calendário do desafio',
     added: [
       'O DESAFIO DO DIA virou um calendário do mês. Hoje é de graça e vale 20 moedas; um dia passado abre com um anúncio (uma vez, depois fica aberto) e vale 10 moedas. Os dias vencidos ganham um ✓, e as setas mostram os meses anteriores.',
     ],
@@ -51,7 +77,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.17.1', date: '03/12/2026', title: 'A laje',
+    v: '0.17.1', date: '03/12/2026', title: 'A laje',
     added: [],
     changed: [
       'A fase 1-3 (LAJE) foi redesenhada: caixa d\'água em cima, a laje inteira, colunas embaixo e outra laje. Antes ela era um zigue-zague quase igual ao da 1-2.',
@@ -59,7 +85,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.17.0', date: '03/12/2026', title: 'Blocos com função',
+    v: '0.17.0', date: '03/12/2026', title: 'Blocos com função',
     added: [
       'Cada formato de bloco tem uma função: o TRIÂNGULO desvia o disco para o lado (2 batidas, 1 no capítulo 1), o HEXÁGONO é o bloco que explode, com o desenho de uma bomba, e o LOSANGO é o vírus, que espalha losangos em volta.',
       'Triângulos nas fases: 2 na 2-4 (CORUJÃO) e pelo menos um par em cada fase do capítulo 3 em diante. Na META DO TRIMESTRE eles formam a linha do gráfico subindo.',
@@ -84,7 +110,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.16.0', date: '01/12/2026', title: 'Estrelas, segredos e pesadelos',
+    v: '0.16.0', date: '01/12/2026', title: 'Estrelas, segredos e pesadelos',
     added: [
       'Estrelas: cada fase e cada chefão dá até 3, uma por passar, uma por passar sem perder vida e uma por passar dentro do tempo. A tela LIMPO mostra o que cada uma pede, o mapa mostra as estrelas de cada fase e o total (até 150). As fases já vencidas começam com 1 estrela.',
       '10 fases secretas, uma por capítulo, com a mecânica do capítulo levada ao extremo. Abrem com 12 das 15 estrelas do capítulo, no portão ao lado do VOLTAR do mapa. A primeira vitória vale 30 moedas.',
@@ -103,7 +129,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.15.2', date: '01/12/2026', title: 'O CENSOR e as moedas',
+    v: '0.15.2', date: '01/12/2026', title: 'O CENSOR e as moedas',
     added: [],
     changed: [
       'O CENSOR ficou mais justo: a lente é maior, ele anda mais devagar enquanto ela está aberta e fica aberto mais tempo (4,2 s em vez de 3,6 s; 2,9 s em vez de 2,6 s na fúria).',
@@ -114,7 +140,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.15.1', date: '30/11/2026', title: 'Blocos no lugar',
+    v: '0.15.1', date: '30/11/2026', title: 'Blocos no lugar',
     added: [],
     changed: [],
     fixed: [
@@ -124,7 +150,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.15.0', date: '30/11/2026', title: 'O app Android',
+    v: '0.15.0', date: '30/11/2026', title: 'O app Android',
     added: [
       'Versão Android do jogo para a Google Play, com o ícone do pato e tela de abertura em preto.',
       'No app, MOEDAS ×2 e +3 CORAÇÕES mostram um anúncio premiado de verdade (AdMob). Se não houver anúncio, aparece o de teste do jogo e o prêmio vem do mesmo jeito. No site nada muda.',
@@ -138,7 +164,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.14.0', date: '30/11/2026', title: 'Neon Breaker em 8 idiomas',
+    v: '0.14.0', date: '30/11/2026', title: 'Neon Breaker em 8 idiomas',
     added: [
       'O jogo inteiro em inglês, espanhol, francês, alemão, italiano, japonês e chinês, além do português: menus, fases, chefões, cápsulas, perks, o diário, os anúncios, o 1x1, o NEON FIGHTERS e os créditos.',
       'OPÇÕES › IDIOMA, com as setas para trocar na hora. Na primeira vez o jogo abre no idioma do celular (em inglês se ele não estiver na lista).',
@@ -151,7 +177,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.13.2', date: '30/11/2026', title: 'Corações de volta e rastro uniforme',
+    v: '0.13.2', date: '30/11/2026', title: 'Corações de volta e rastro uniforme',
     added: [
       'FIM DE JOGO na campanha: o botão +3 CORAÇÕES mostra um anúncio e, no fim, a fase continua de onde parou, com 3 corações. Vale uma vez por tentativa (não aparece no INFINITO nem nos bônus).',
     ],
@@ -164,7 +190,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.13.1', date: '27/11/2026', title: 'Blocos maiores e fases mais cheias',
+    v: '0.13.1', date: '27/11/2026', title: 'Blocos maiores e fases mais cheias',
     added: [
       'Três emblemas novos no BREAKERS, animados: GATINHO (220 moedas), PATINHO (250) e PEIXINHO (220).',
       'Nova logo: um patinho neon, no ícone do app e na tela inicial, embaixo do nome do jogo.',
@@ -193,7 +219,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.13.0', date: '26/11/2026', title: 'Blocos com ?: as cápsulas saem só deles',
+    v: '0.13.0', date: '26/11/2026', title: 'Blocos com ?: as cápsulas saem só deles',
     added: [
       'Blocos com ?: agora as cápsulas só caem deles. Cada fase tem de 4 a 7 (um a cada 6 blocos), espalhados da fileira da frente até a do fundo, e em lugares diferentes cada vez que a fase começa. Um ? solta um power-up, ou um debuff 1 vez em cada 4 (menos com o perk SORTE). Nas lutas com chefão há sempre dois ? na faixa de blocos (três na fúria): quebrado, outro aparece em outro bloco depois de 5 s, e um ? que ninguém pega pula para outro bloco a cada 12 s. No INFINITO, cada fileira nova tem 35% de chance de trazer um ?.',
       '1x1 com blocos de ?: cada leva tem 4 (um na fileira de cada jogador e dois nas do meio), e só eles soltam cápsulas, que vão na direção de quem quebrou. Um ? quebrado volta em outro bloco 4 s depois.',
@@ -221,12 +247,12 @@ module.exports = [
     ],
   },
   {
-    v: '1.12.4', date: '23/11/2026', title: 'OPÇÕES em lista e cápsulas com ícone no 1x1',
+    v: '0.12.4', date: '23/11/2026', title: 'OPÇÕES em lista e cápsulas com ícone no 1x1',
     added: [
       'OPÇÕES › TUTORIAL agora diz VER e mostra só os cartões do tutorial, no meio da tela, sem entrar no jogo: as setas ‹ › passam os 7 cartões e o VOLTAR volta para as OPÇÕES.',
     ],
     changed: [
-      'A numeração das versões foi corrigida daqui para frente: o segundo número muda quando entra algo grande e novo (modo, chefão, capítulo) e o terceiro nos ajustes. Recontando desde a 1.9, a 1.11.3 seria a 1.12.3, por isso esta versão é a 1.12.4.',
+      'A numeração das versões foi corrigida daqui para frente: o segundo número muda quando entra algo grande e novo (modo, chefão, capítulo) e o terceiro nos ajustes. Recontando desde a 0.9, a 0.11.3 seria a 0.12.3, por isso esta versão é a 0.12.4.',
       'OPÇÕES em lista, uma linha embaixo da outra, com o ícone à esquerda do nome: EFEITOS, MÚSICA e VIBRAÇÃO têm um switch à direita; SENSIBILIDADE, QUALIDADE e NEON mostram o valor entre as setas ‹ ›; TUTORIAL e CRÉDITOS têm uma seta ›. SENSIBILIDADE, QUALIDADE, NEON e o modo dev ganharam ícones.',
       'O botão OPÇÕES do menu inicial voltou para a cor do tema, um pouco esmaecida.',
       '1x1: as cápsulas mostram um ícone no lugar do nome, como as da campanha (MAIOR, MENOR, VELOZ, ESCUDO, +1 DISCO e INVERTE).',
@@ -236,7 +262,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.11.3', date: '23/11/2026', title: 'Todos os menus no estilo do menu inicial',
+    v: '0.11.3', date: '23/11/2026', title: 'Todos os menus no estilo do menu inicial',
     added: [],
     changed: [
       'Todos os menus seguem o estilo do menu inicial: retângulos com o ícone em cima e o nome embaixo. As pausas (fases, 1x1 e FIGHTERS), o fim de jogo, o capítulo concluído, a recompensa e as telas finais do 1x1 e do FIGHTERS viraram uma lista, um botão embaixo do outro, com o primeiro um pouco maior.',
@@ -247,7 +273,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.11.2', date: '23/11/2026', title: 'Bipe da contagem no 1x1 e ícone do MINI DISCO',
+    v: '0.11.2', date: '23/11/2026', title: 'Bipe da contagem no 1x1 e ícone do MINI DISCO',
     added: [],
     changed: [
       '1x1: a contagem NOVA LEVA EM 3, 2, 1 ganhou um bipe próprio, bem mais audível que o clique dos botões: um bipe em cada número (inclusive no 3), mais agudo no 1, e o pulso quando os blocos voltam.',
@@ -259,7 +285,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.11.1', date: '21/11/2026', title: 'O disco da campanha no 1x1 e o INFINITO depois da 2-1',
+    v: '0.11.1', date: '21/11/2026', title: 'O disco da campanha no 1x1 e o INFINITO depois da 2-1',
     added: [],
     changed: [
       '1x1 com o disco e o rastro do resto do jogo: os discos usam o desenho e o rastro escolhidos no BREAKERS, com os mesmos efeitos de batida da campanha (a luz na plataforma, as faíscas, os blocos se desfazendo em quadradinhos e os anéis). Cada disco continua na cor de quem tocou nele por último.',
@@ -268,7 +294,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.11.0', date: '21/11/2026', title: '1x1 com 2 jogadores no mesmo celular',
+    v: '0.11.0', date: '21/11/2026', title: '1x1 com 2 jogadores no mesmo celular',
     added: [
       '1x1 com 2 jogadores: ao tocar no 1x1 no mapa, o jogador escolhe CONTRA A IA ou 2 JOGADORES. Com 2 jogadores, o celular fica deitado entre os dois e cada um arrasta na sua metade da tela; os dois podem mexer ao mesmo tempo, e cada um solta o dedo para lançar o seu disco. Os textos de quem está em cima (cápsulas, -1 VIDA, SOLTE PARA LANÇAR e quem venceu) aparecem virados para ele. No HUD os lados viram J1 (embaixo) e J2 (em cima). As partidas de 2 jogadores não contam nas vitórias e derrotas contra a IA.',
     ],
@@ -276,7 +302,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.10.1', date: '21/11/2026', title: '1x1 com o visual da campanha',
+    v: '0.10.1', date: '21/11/2026', title: '1x1 com o visual da campanha',
     added: [
       'Contagem regressiva antes da NOVA LEVA no 1x1: quando a faixa é limpa, aparece NOVA LEVA EM 3, 2, 1 no meio do campo, e depois os blocos acendem um de cada vez, em ordem aleatória. Os discos só batem nos blocos que já apareceram.',
     ],
@@ -288,7 +314,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.10.0', date: '21/11/2026', title: '1x1 com dois discos e cápsulas',
+    v: '0.10.0', date: '21/11/2026', title: '1x1 com dois discos e cápsulas',
     added: [
       '1x1 com dois discos: cada lado saca o seu, então sempre tem um vindo na sua direção. Deixar qualquer um passar tira uma vida, e o disco perdido volta para quem o deixou passar. São 7 vidas para cada um.',
       'Cápsulas no 1x1: às vezes um bloco quebrado solta uma cápsula, que vai na direção de quem quebrou o bloco. Quem pega fica com o efeito: MAIOR (plataforma maior), MENOR (a do outro encolhe), VELOZ (os discos que você rebate saem mais rápidos), ESCUDO (uma barreira que devolve um disco uma vez), +1 DISCO (sai mais um disco da sua plataforma) e INVERTE (o controle do outro fica invertido por 4 s). A IA também vai atrás das cápsulas dela. Os efeitos ativos aparecem perto de cada plataforma, com o tempo que falta.',
@@ -299,7 +325,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9.9', date: '21/11/2026', title: 'Uma IA mais humana no 1x1',
+    v: '0.9.9', date: '21/11/2026', title: 'Uma IA mais humana no 1x1',
     added: [],
     changed: [
       'A IA do 1x1 joga como uma pessoa: demora um pouco para reagir depois da sua rebatida (às vezes demora mais), acelera e freia em vez de deslizar reto, passa um pouco do ponto e corrige, e só acerta a leitura conforme o disco chega perto. De vez em quando ela vai para o lado errado quando o disco vai bater na parede, e erra mais com o disco rápido e em ângulo fechado. Com o disco longe, ela volta para o meio sem pressa. Ficou mais fácil de ganhar: nos testes, um jogador médio passou a vencer cerca de 6 em cada 10 partidas (antes eram 3 ou 4).',
@@ -307,7 +333,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9.8', date: '21/11/2026', title: 'Os modos no mapa, blocos que apagam a cada batida',
+    v: '0.9.8', date: '21/11/2026', title: 'Os modos no mapa, blocos que apagam a cada batida',
     added: [
       'Os blocos perdem o brilho a cada batida, como no 1x1: o brilho cai conforme a vida que o bloco tinha no começo, e os detalhes por dentro continuam mostrando quantas batidas faltam.',
     ],
@@ -319,7 +345,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9.7', date: '19/11/2026', title: 'Modo 1x1 contra a IA e os mega lasers do ACIONISTA',
+    v: '0.9.7', date: '19/11/2026', title: 'Modo 1x1 contra a IA e os mega lasers do ACIONISTA',
     added: [
       'Modo 1x1 no menu inicial: frente a frente contra a IA. A sua plataforma fica embaixo, a da IA em cima e uma faixa de blocos no meio. Quem deixa o disco passar perde uma vida (3 para cada um). O disco fica na cor de quem tocou nele por último, os blocos dão pontos para essa pessoa e a faixa volta quando é limpa. Vitórias e derrotas ficam salvas.',
       'Tutoriais com setas: os cartões do tutorial e do tutorial dos perks têm botões redondos ‹ e › para voltar e passar as dicas, com PULAR no meio.',
@@ -336,7 +362,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.9.6', date: '16/11/2026', title: 'Menus com ícones, créditos com os chefões e INFINITO mais justo',
+    v: '0.9.6', date: '16/11/2026', title: 'Menus com ícones, créditos com os chefões e INFINITO mais justo',
     added: [
       'CRÉDITOS: os arquivos dos chefões viraram quadrados com o desenho de cada chefão (5 por linha), e os links do repositório e do Instagram viraram os ícones do GitHub e do Instagram.',
       'A aba PERKS ganhou um botão ? que mostra o tutorial dos perks a qualquer hora.',
@@ -357,7 +383,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.9.5', date: '16/11/2026', title: 'PERFURAR na medida e a torre no lugar',
+    v: '0.9.5', date: '16/11/2026', title: 'PERFURAR na medida e a torre no lugar',
     added: [],
     changed: [
       'PERFURAR agora atravessa só os blocos que quebram (comuns, de várias vidas e explosivos). Muralhas, blocos blindados, vazamentos e as armaduras e escudos dos chefões voltam a rebater o disco.',
@@ -367,7 +393,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.9.4', date: '16/11/2026', title: 'O ACIONISTA, o chefão final atrás da mesa',
+    v: '0.9.4', date: '16/11/2026', title: 'O ACIONISTA, o chefão final atrás da mesa',
     added: [
       'Chefão final novo, O ACIONISTA: um executivo grande atrás de uma mesa larga que ocupa o topo da tela, com cabelo penteado, olhos de cifrão, terno com ombros largos, gravata e os punhos na mesa. A mesa rebate o disco. Quando ele se inclina por cima dela para falar, a cabeça vem para a frente e a boca aberta é o ponto fraco.',
       'O ACIONISTA dá murros na mesa: a tela treme e velas de gráfico pulam dela e caem como blocos (acertar a vela antes faz ela estourar: VENDIDO!). Na fúria, o cabelo se desmancha e ele sua.',
@@ -380,7 +406,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9.3', date: '16/11/2026', title: 'Pendências: fonte embutida, documentação nova e moedas do final',
+    v: '0.9.3', date: '16/11/2026', title: 'Pendências: fonte embutida, documentação nova e moedas do final',
     added: [
       'A fonte Orbitron agora vem dentro do jogo (www/fonts, licença SIL OFL), então o texto não muda de fonte sem internet e o jogo não depende mais do Google Fonts.',
     ],
@@ -393,7 +419,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.9.2', date: '16/11/2026', title: 'O SISTEMA do mercado financeiro',
+    v: '0.9.2', date: '16/11/2026', title: 'O SISTEMA do mercado financeiro',
     added: [
       'Ao ser derrotado, O SISTEMA tem um crash da bolsa: o gráfico despenca, as velas tombam e caem, um letreiro corre com PÂNICO NA BOLSA e -99,9%, e o chefão encolhe até virar um bonequinho de terno que sai correndo da tela ("NÃO FOI CULPA MINHA!"). Depois vem o falso travamento.',
     ],
@@ -404,7 +430,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9.1', date: '16/11/2026', title: 'BARRICADA perfurante e mapa que lembra a posição',
+    v: '0.9.1', date: '16/11/2026', title: 'BARRICADA perfurante e mapa que lembra a posição',
     added: [],
     changed: [
       'Fase bônus BARRICADA: em vez da explosão que corria pela fileira a cada duas batidas, o disco fica com PERFURAR a fase inteira e atravessa todos os blocos (e as muralhas).',
@@ -413,7 +439,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.9', date: '16/11/2026', title: 'O jogo completo: capítulo 10, o chefão final e o NEON FIGHTERS',
+    v: '0.9', date: '16/11/2026', title: 'O jogo completo: capítulo 10, o chefão final e o NEON FIGHTERS',
     added: [
       'Capítulo 10, O SISTEMA, no topo da Torre AURUM: 4 fases (FIREWALL, BACKUP, KERNEL e ROOT) e música própria, uma musiquinha de espera alegre que vive dando defeito.',
       'Mecânica ATUALIZAÇÃO (capítulo 10): a cada 15 s O SISTEMA troca a mecânica da fase no meio da partida, entre as de cada fase (portais, gravidade, deslize, fase, segurança, contágio, vazamento, blindagem e pressão). Antes de trocar, uma barra "BAIXANDO ATUALIZAÇÃO" enche no topo por 3 s com o ícone e o nome da próxima.',
@@ -432,7 +458,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.8.3', date: '13/11/2026', title: 'Fases bônus de pinball e modo dev compacto',
+    v: '0.8.3', date: '13/11/2026', title: 'Fases bônus de pinball e modo dev compacto',
     added: [
       'Fases bônus viraram uma mesa de pinball: 3 bumpers que chutam o disco mais rápido e 5 alvos com as letras B-Ô-N-U-S, que acendem quando atingidos; com as cinco acesas o pote ganha 3 moedas e elas apagam de novo.',
       'Fases bônus: pote de moedas no topo da tela. Cada bumper soma moeda no pote, vezes um combo (x2 a x5) que sobe a cada batida na mesa e zera quando o disco toca a plataforma. O pote enche até 12 moedas e é pago no final: quem limpa a fase recebe o pote e o prêmio; quem falha recebe só o pote.',
@@ -454,7 +480,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.8.2', date: '13/11/2026', title: 'Fases bônus de verdade e INFINITO sem empurrão',
+    v: '0.8.2', date: '13/11/2026', title: 'Fases bônus de verdade e INFINITO sem empurrão',
     added: [
       'INFINITO: quando os blocos chegam na linha, um feixe sobe da linha e destrói as três fileiras de baixo (o jogador continua perdendo uma vida). Antes os blocos eram empurrados para cima.',
       'Fases bônus: relógio de 40 s no topo, que começa no primeiro lançamento e pisca nos últimos 10 s.',
@@ -473,7 +499,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.8.1', date: '13/11/2026', title: 'Capítulos, mapa em retas e menus mais leves',
+    v: '0.8.1', date: '13/11/2026', title: 'Capítulos, mapa em retas e menus mais leves',
     added: [
       'Mapa: faixa fixa embaixo com o nome, o chefão e as mecânicas do capítulo no meio da tela; ela muda conforme a rolagem (no topo mostra o primeiro e no fim o último).',
       'INFINITO: quando o chefão chega, os blocos estouram em sequência, o disco volta sozinho para a plataforma e o chefão entra numa explosão.',
@@ -492,7 +518,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.8', date: '13/11/2026', title: 'Cidade nova, fases bônus e ícones',
+    v: '0.8', date: '13/11/2026', title: 'Cidade nova, fases bônus e ícones',
     added: [
       'Fases bônus nos distritos 2, 5 e 8, numa rua que se bifurca no mapa: LAG (míssil a cada 1,5 s), FORK BOMB (cada bloco quebrado solta mais um disco) e BARRICADA (toda batida explode). Só cápsulas boas, o triplo de moedas e 40, 60 e 80 moedas por limpar (10 nas outras vezes).',
       'Mapa refeito: rua com curvas e voltas, um parque e uma praça com chafariz em cada distrito e um marco próprio em cada um (caixa d\'água, telão, gráfico da META, torre do relógio, placa </>, coração de curtidas, outdoor CENSURADO, torre de rádio e banco dourado).',
@@ -518,7 +544,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.7.2', date: '12/11/2026', title: 'GUIA na pausa e mapa com foco',
+    v: '0.7.2', date: '12/11/2026', title: 'GUIA na pausa e mapa com foco',
     added: [
       'GUIA na pausa (botão GUIA ?): as mecânicas em jogo e as cápsulas, cada uma com animação; as que o jogador ainda não conhece vêm primeiro, marcadas como NOVO.',
       'INFINITO: um cartão só, na primeira partida, explicando o modo.',
@@ -532,7 +558,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.7.1', date: '12/11/2026', title: 'Correções do INFINITO e da PRESSÃO',
+    v: '0.7.1', date: '12/11/2026', title: 'Correções do INFINITO e da PRESSÃO',
     added: [],
     changed: [],
     fixed: [
@@ -542,7 +568,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.7', date: '12/11/2026', title: 'Tutoriais animados, mapa aceso e INFINITO revisto',
+    v: '0.7', date: '12/11/2026', title: 'Tutoriais animados, mapa aceso e INFINITO revisto',
     added: [
       'Tutoriais com texto curto e uma animação em cada cartão: tutorial inicial, mecânicas novas, perks (no tutorial e na aba PERKS) e cápsulas.',
       'O mapa deixa escuros os distritos fechados e acende cada um quando ele é liberado.',
@@ -561,17 +587,17 @@ module.exports = [
     ],
   },
   {
-    v: '1.6.1', date: '12/11/2026', title: 'Pontos x10, botões limpos e bola de demolição',
+    v: '0.6.1', date: '12/11/2026', title: 'Pontos x10, botões limpos e bola de demolição',
     added: [],
     changed: [
-      'Os pontos voltaram à escala antiga (x10); os recordes das fases salvos na 1.6 foram convertidos.',
+      'Os pontos voltaram à escala antiga (x10); os recordes das fases salvos na 0.6 foram convertidos.',
       'Os risquinhos soltos em volta dos botões saíram.',
       'Anúncio de teste do QUEBRABLOCO: uma bola de demolição presa num guindaste balança e abre um buraco no muro de tijolos.',
     ],
     fixed: [],
   },
   {
-    v: '1.6', date: '11/11/2026', title: 'Modo INFINITO, VAZAMENTO e cápsulas revistas',
+    v: '0.6', date: '11/11/2026', title: 'Modo INFINITO, VAZAMENTO e cápsulas revistas',
     added: [
       'Modo INFINITO: uma fase só, com blocos descendo sem parar, mecânicas que entram a cada 40 s e se revezam (no máximo 4 ao mesmo tempo) e um chefão aleatório a cada 3 min 30 s. O placar passa a ser deste modo, pelo tempo sobrevivido.',
       'Mecânica VAZAMENTO no lugar da TARJA (distrito 7): as tarjas rebatem o disco, e acertar o bloco com a gota derruba todas por 6 s. O CENSOR também usa.',
@@ -588,7 +614,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.5', date: '10/11/2026', title: 'Menu com ícones, placar e modo dev novo',
+    v: '0.5', date: '10/11/2026', title: 'Menu com ícones, placar e modo dev novo',
     added: [
       'Botão PLACAR (troféu) no menu, com as abas AQUI (melhores partidas no aparelho), GERAL e SEMANA (placar online) e a escolha de um apelido.',
       'Placar online pronto no código (Supabase), ainda desligado: partidas com modo dev não entram e o servidor recusa pontuações impossíveis.',
@@ -606,7 +632,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.4', date: '10/11/2026', title: 'Distritos 8 e 9, anúncios e preços novos',
+    v: '0.4', date: '10/11/2026', title: 'Distritos 8 e 9, anúncios e preços novos',
     added: [
       'Distrito 8, RESISTÊNCIA: mecânica BLINDAGEM (blocos blindados por baixo), 4 fases e o chefão O BLINDADO, cujo escudo gira para encarar o disco.',
       'Distrito 9, TORRE AURUM: mecânica SEGURANÇA (feixes que ligam e desligam e rebatem o disco), 4 fases e o chefão O CONSELHO, em que só a cadeira com a coroa leva dano.',
@@ -627,7 +653,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.3.1', date: '10/11/2026', title: 'MEGA LASER com a plataforma travada',
+    v: '0.3.1', date: '10/11/2026', title: 'MEGA LASER com a plataforma travada',
     added: [],
     changed: [
       'MEGA LASER: a plataforma fica travada enquanto o perk carrega e dispara, e o feixe não varre mais a tela inteira.',
@@ -635,7 +661,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.3', date: '10/11/2026', title: 'Distritos 6 e 7, cápsulas por distrito e ícone',
+    v: '0.3', date: '10/11/2026', title: 'Distritos 6 e 7, cápsulas por distrito e ícone',
     added: [
       'Distrito 6, VIRAL: mecânica CONTÁGIO (blocos infectados criam blocos novos), 4 fases e o chefão O ALGORITMO.',
       'Distrito 7, CENSURA: mecânica TARJA (barras pretas escondem parte do campo), 4 fases e o chefão O CENSOR.',
@@ -657,7 +683,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.2.1', date: '09/11/2026', title: 'Revisão e limpeza do código',
+    v: '0.2.1', date: '09/11/2026', title: 'Revisão e limpeza do código',
     added: [],
     changed: [
       'Código revisado: removidas constantes, importações e exportações sem uso, e renomeados os restos da antiga loja e da árvore de habilidades.',
@@ -667,7 +693,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '1.2', date: '06/11/2026', title: 'BREAKERS, perks ativos e passivos e novidades',
+    v: '0.2', date: '06/11/2026', title: 'BREAKERS, perks ativos e passivos e novidades',
     added: [
       'Perks passivos: GRANA, RECARGA, SORTE, VIDA EXTRA e DISCO PESADO, além da PLATAFORMA LARGA. O jogador equipa 1 ativo e 1 passivo.',
       'Aba PERKS em cartas (uma por vez, com setas ou deslizando), dividida em ATIVOS e PASSIVOS, sem pré-requisito.',
@@ -691,7 +717,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.1', date: '05/11/2026', title: 'História, árvore de poderes e novos formatos',
+    v: '0.1', date: '05/11/2026', title: 'História, árvore de poderes e novos formatos',
     added: [
       'História contada aos poucos: a cada chefão derrotado, um terminal digita um trecho do diário do protagonista (com botão PULAR).',
       'Formatos de plataforma ONDA (ondulado, liberado pela PATENTE) e FUNIL (centraliza o disco, liberado pelo chefão do distrito 6).',
@@ -715,7 +741,7 @@ module.exports = [
     ],
   },
   {
-    v: '1.0', date: '04/11/2026', title: 'Lançamento oficial',
+    v: '0.0.10', date: '04/11/2026', title: 'Primeira versão completa',
     added: [
       'Distrito 4 MADRUGADA: mecânica FASE (blocos tracejados fora de fase que o disco atravessa, alternando a cada 2,8 s), fases INSÔNIA, TELA ACESA e TRÊS DA MANHÃ.',
       'Chefão O RELÓGIO DE PONTO: ponteiros giratórios que rebatem o disco, aro tracejado atravessável, 4 marcadores das horas, ataques ALARME, BATEU O PONTO e onda de desvio.',
@@ -745,7 +771,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.9', date: '04/11/2026', title: 'alpha · Toque, animações e fantasma',
+    v: '0.0.9', date: '04/11/2026', title: 'alpha · Toque, animações e fantasma',
     added: [
       'Tocar na tela leva a plataforma rapidamente até o dedo; depois o arrasto continua como antes.',
       'Animação ao bater o disco, diferente por formato: ARCO salta, LÂMINA pisca, PONTA amassa, FERRADURA balança, ASA bate as asas.',
@@ -759,7 +785,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.8', date: '04/11/2026', title: 'alpha · Desempenho, gráficos e menu PLATAFORMA',
+    v: '0.0.8', date: '04/11/2026', title: 'alpha · Desempenho, gráficos e menu PLATAFORMA',
     added: [
       'Ícones das mecânicas embaixo do nome de cada distrito no mapa.',
       'Configurações gráficas: brilho do neon, resolução, partículas, rastro e textura da grade.',
@@ -782,7 +808,7 @@ module.exports = [
     ],
   },
   {
-    v: '0.7', date: '04/11/2026', title: 'alpha · Evolução da plataforma e a história dos distritos',
+    v: '0.0.7', date: '04/11/2026', title: 'alpha · Evolução da plataforma e a história dos distritos',
     added: [
       'Oficina EVOLUIR com chips ganhos jogando: MEGA LASER, ONDA DE CHOQUE, ESCUDO e ÍMÃ (3 níveis cada) e PLATAFORMA LARGA.',
       'Energia do poder carregada quebrando blocos; uso com toque duplo, botão na tela ou tecla E.',
@@ -796,7 +822,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.6', date: '04/11/2026', title: 'alpha · Cidade isométrica e O SISTEMA',
+    v: '0.0.6', date: '04/11/2026', title: 'alpha · Cidade isométrica e O SISTEMA',
     added: [
       'Mapa em cidade 3D isométrica: o caminho das fases é uma rua, com cercas de neon nos portões guardados pelos chefões e a torre AURUM no fim.',
       'Chefe final O SISTEMA e o falso travamento do jogo como final, com uma crítica anticapitalista escondida.',
@@ -813,7 +839,7 @@ module.exports = [
     ],
   },
   {
-    v: '0.5', date: '04/11/2026', title: 'alpha · Ajustes de poderes e cidade cibernética',
+    v: '0.0.5', date: '04/11/2026', title: 'alpha · Ajustes de poderes e cidade cibernética',
     added: [
       'Poder FANTASMA: o disco atravessa blocos indestrutíveis.',
       'Míssil teleguiado que busca o bloco mais próximo.',
@@ -828,7 +854,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.4', date: '04/11/2026', title: 'alpha · Mundos, chefões e poderes',
+    v: '0.0.4', date: '04/11/2026', title: 'alpha · Mundos, chefões e poderes',
     added: [
       'Mapa de mundos; cada mundo tem uma mecânica própria, acumulada nos mundos seguintes.',
       'Mundo 1 (DESLIZE) e mundo 2 (GRAVIDADE), com 4 fases cada, borda e música próprias.',
@@ -843,7 +869,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.3', date: '04/11/2026', title: 'alpha · Tutorial, personalização e modo dev',
+    v: '0.0.3', date: '04/11/2026', title: 'alpha · Tutorial, personalização e modo dev',
     added: [
       'Tutorial em etapas na primeira partida, pausando até o jogador tocar em continuar.',
       'Personalização da plataforma: formato, cores que transitam e emblema.',
@@ -857,7 +883,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.2', date: '04/11/2026', title: 'alpha · Estilo Tron',
+    v: '0.0.2', date: '04/11/2026', title: 'alpha · Estilo Tron',
     added: [
       'Menu COR para escolher a cor única do jogo.',
       'Símbolos e mais linhas nas plataformas, com neon em movimento.',
@@ -870,7 +896,7 @@ module.exports = [
     fixed: [],
   },
   {
-    v: '0.1', date: '04/11/2026', title: 'alpha · Protótipo',
+    v: '0.0.1', date: '04/11/2026', title: 'alpha · Protótipo',
     added: [
       'Brick breaker em modo retrato para celular, com servidor local para testes.',
       'Visual minimalista: fundo preto e linhas neon com cores complementares.',

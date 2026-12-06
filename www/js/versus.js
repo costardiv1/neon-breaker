@@ -21,7 +21,7 @@ const V0 = 500, V_STEP = 10, V_MAX = 740;   // disc speed: start, gain per hit, 
 // the AI plays like a person: it reacts late, speeds up and brakes (and
 // sometimes overshoots), reads the disc better as it comes closer, sometimes
 // starts the wrong way off a wall, and misses more when the disc is fast
-// Three levels (NORMAL is the AI from before 1.16): top speed (px/s), how hard it speeds up and
+// Three levels (NORMAL is the AI from before 0.16): top speed (px/s), how hard it speeds up and
 // brakes (px/s²), reaction time when a disc turns toward it (s), how far off its first reading is,
 // how often a wall fools it, how often it looks again (s) and the chance of a late reaction.
 export const AI_LEVELS = [
@@ -37,7 +37,7 @@ const COUNT = 3;             // the countdown before a new band (s)
 // ? bricks, like the campaign: the only source of capsules. Each band has MARK_N of them (one in the
 // row next to each player and two in the middle rows); when one breaks, another shows up on a
 // different brick MARK_WAIT seconds later.
-const MARK_N = 4, MARK_WAIT = 4;
+const MARK_N = 5, MARK_WAIT = 4;   // 5 since 0.20: one more in the middle rows
 const CAP_V = 230, CAP_W = 60, CAP_H = 30, CAP_CATCH = 92;
 const EDGE = 4;               // the platforms keep this far from the walls
 const FREEZE = 1.2, FREEZE_WARN = 0.5;   // CONGELA: stopped this long, after blinking this long
@@ -158,7 +158,7 @@ export class Versus {
     }
     // the ?: one in each outer row (one per side) and two in the middle, in different columns
     const cols = new Set();
-    for (const row of [0, 3, 1, 2]) {
+    for (const row of [0, 3, 1, 2, 1 + Math.floor(Math.random() * 2)]) {
       let cand = this.bricks.filter((q) => q.r === row && !q.mark && !cols.has(q.c));
       if (!cand.length) cand = this.bricks.filter((q) => q.r === row && !q.mark);
       if (!cand.length) continue;
@@ -621,7 +621,7 @@ export class Versus {
     c.restore();
   }
 
-  render(c, now) {
+  render(c, now, paused = false) {   // paused: no title or banner under the pause buttons
     const col = this.col, ai = this.aiCol, H = this.H, top = this.top, bottom = this.bottom;
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     c.save();
@@ -748,7 +748,7 @@ export class Versus {
     }
     c.globalAlpha = 1;
     c.restore();
-    this.renderHud(c);
+    this.renderHud(c, paused);
   }
 
   // draw at (x, y), upside down when `flip` (for the player on top)
@@ -838,7 +838,7 @@ export class Versus {
     c.restore();
   }
 
-  renderHud(c) {
+  renderHud(c, paused = false) {
     const col = this.col, ai = this.aiCol, H = this.H, hy = this.top - 62;
     const lives = (x, n, k, dir) => {
       for (let i = 0; i < LIVES; i++) drawHeart(c, x + dir * i * 24, hy, 9, k, i < n);
@@ -853,7 +853,7 @@ export class Versus {
     c.moveTo(W - 56, hy - 14); c.lineTo(W - 56, hy + 14);
     c.moveTo(W - 40, hy - 14); c.lineTo(W - 40, hy + 14);
     neonStroke(c, col, col, 4, W - 56, hy - 14, W - 40, hy + 14, 0.7);
-    if (this.banner) {
+    if (this.banner && !paused) {
       const b = this.banner, age = b.max - b.t;
       c.globalAlpha = Math.min(1, age / 0.3, b.t / 0.4);
       neonTitle(c, b.text, W / 2, this.midY - 70, 64, col, col, 10);

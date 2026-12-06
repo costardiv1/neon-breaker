@@ -23,11 +23,15 @@ const DROP_CHANCE = 0;   // capsules only come from ? bricks (the dev panel can 
 // front row to the back one, in new places every time. A ? drops a power-up, or a debuff 1 time in 4
 // (less with the SORTE perk). In boss fights and in the INFINITO the ? keeps showing up on other bricks.
 const MARK_BAD = 0.25;
+// after each good capsule in a row the next one is a bit more likely to be bad (+13 points a time,
+// reset by a bad one): four good ones in a row still happen, about 8% of the time without SORTE
+const BAD_STREAK = 0.13;
 const MARK_MIN = 5, MARK_MAX = 9, MARK_PER = 6;
 const BOSS_MARKS = 2;      // boss fights: ? bricks at once (one more in fury)
 const BOSS_MARK_WAIT = 5;    // boss fights: seconds before a new ? after one is broken
+const SD_RAMP = 0.025, SD_MAX = 1.6;   // MORTE SÚBITA: speed +2.5% a second, up to 1.6x
 const BOSS_MARK_HOP = 12;    // and seconds before an untouched ? jumps to another brick
-const ENDLESS_MARK = 0.35;   // INFINITO: chance a new row brings a ?
+const ENDLESS_MARK = 0.6;    // INFINITO: chance a new row brings a ? (was 0.35 before 0.20)
 const WHITE = '#ffffff';
 const COIN_COL = '#ffd84a';
 const CORE_R = 20;
@@ -147,22 +151,22 @@ const ENDLESS_BOSS = 120;
 // Active perks (bought/evolved in BREAKERS > PERKS). One is equipped; it
 // charges by breaking bricks and fires with a double tap or the HUD button.
 export const ABILITIES = {
-  shield:    { name: 'ESCUDO', desc: 'Uma barreira embaixo da plataforma rebate o disco.', lv: ['7 s', '9 s', '11 s'], cost: [55, 125, 240] },
-  shock:     { name: 'ONDA DE CHOQUE', desc: 'Uma onda acerta os blocos mais perto e afasta o disco.', lv: ['4 blocos', '6 blocos', '8 blocos, dano 2'], cost: [70, 155, 280] },
-  slow:      { name: 'CÂMERA LENTA', desc: 'O disco anda na metade da velocidade.', lv: ['5,5 s', '7 s', '8,5 s'], cost: [155, 310, 530] },
-  magnet:    { name: 'ÍMÃ', desc: 'Segura o disco na plataforma. Solte para lançar.', lv: ['9 s', '12 s', '15 s'], cost: [55, 125, 240] },
-  megalaser: { name: 'MEGA LASER', desc: 'Um feixe destrói tudo em linha reta. A plataforma trava.', lv: ['feixe fino', 'feixe médio', 'feixe largo'], cost: [85, 170, 310] },
-  bolt:      { name: 'RELÂMPAGO', desc: 'Um raio pula de bloco em bloco. Acerta o chefão.', lv: ['5 blocos', '7 blocos', '9 blocos, dano 2'], cost: [180, 365, 630] },
+  shield:    { name: 'ESCUDO', desc: 'Uma barreira embaixo da plataforma rebate o disco.', lv: ['7 s', '9 s', '11 s'], cost: [75, 170, 325] },
+  shock:     { name: 'ONDA DE CHOQUE', desc: 'Uma onda acerta os blocos mais perto e afasta o disco.', lv: ['4 blocos', '6 blocos', '8 blocos, dano 2'], cost: [95, 210, 380] },
+  slow:      { name: 'CÂMERA LENTA', desc: 'O disco anda na metade da velocidade.', lv: ['5,5 s', '7 s', '8,5 s'], cost: [210, 420, 715] },
+  magnet:    { name: 'ÍMÃ', desc: 'Segura o disco na plataforma. Solte para lançar.', lv: ['9 s', '12 s', '15 s'], cost: [75, 170, 325] },
+  megalaser: { name: 'MEGA LASER', desc: 'Um feixe destrói tudo em linha reta. A plataforma trava.', lv: ['feixe fino', 'feixe médio', 'feixe largo'], cost: [115, 230, 420] },
+  bolt:      { name: 'RELÂMPAGO', desc: 'Um raio pula de bloco em bloco. Acerta o chefão.', lv: ['5 blocos', '7 blocos', '9 blocos, dano 2'], cost: [245, 495, 850] },
 };
 // Passive perks: always on while equipped (one at a time, besides the active one).
 export const PASSIVES = {
-  width:   { name: 'PLATAFORMA LARGA', desc: 'A plataforma fica mais larga.', lv: ['+8%', '+16%', '+24%'], cost: [195, 390, 670] },
-  grana:   { name: 'GRANA', desc: 'Mais moedas caem dos blocos.', lv: ['+30%', '+60%', 'o dobro'], cost: [110, 225, 420] },
-  recarga: { name: 'RECARGA', desc: 'O perk ativo carrega mais rápido.', lv: ['+25%', '+50%', '+80%'], cost: [140, 280, 505] },
-  sorte:   { name: 'SORTE', desc: 'Caem menos cápsulas de desvantagem.', lv: ['-30%', '-55%', '-75%'], cost: [125, 250, 450] },
-  vida:    { name: 'VIDA EXTRA', desc: 'Ganha 1 vida no começo de cada fase.', lv: ['até 4 vidas', 'até 5 vidas', 'até 6 vidas'], cost: [210, 420, 730] },
-  tempo:   { name: 'AMPULHETA', desc: 'Os poderes duram mais e as desvantagens, menos.', lv: ['+20% e −20%', '+40% e −35%', '+60% e −50%'], cost: [150, 300, 540] },
-  pesado:  { name: 'DISCO PESADO', desc: 'Os primeiros acertos após lançar dão dano dobrado.', lv: ['1º acerto', '2 acertos', '3 acertos'], cost: [170, 335, 590] },
+  width:   { name: 'PLATAFORMA LARGA', desc: 'A plataforma fica mais larga.', lv: ['+8%', '+16%', '+24%'], cost: [265, 525, 905] },
+  grana:   { name: 'GRANA', desc: 'Mais moedas caem dos blocos.', lv: ['+30%', '+60%', 'o dobro'], cost: [150, 305, 565] },
+  recarga: { name: 'RECARGA', desc: 'O perk ativo carrega mais rápido.', lv: ['+25%', '+50%', '+80%'], cost: [190, 380, 680] },
+  sorte:   { name: 'SORTE', desc: 'Caem menos cápsulas de desvantagem.', lv: ['-30%', '-55%', '-75%'], cost: [170, 340, 610] },
+  vida:    { name: 'VIDA EXTRA', desc: 'Ganha 1 vida no começo de cada fase.', lv: ['até 4 vidas', 'até 5 vidas', 'até 6 vidas'], cost: [285, 565, 985] },
+  tempo:   { name: 'AMPULHETA', desc: 'Os poderes duram mais e as desvantagens, menos.', lv: ['+20% e −20%', '+40% e −35%', '+60% e −50%'], cost: [200, 405, 730] },
+  pesado:  { name: 'DISCO PESADO', desc: 'Os primeiros acertos após lançar dão dano dobrado.', lv: ['1º acerto', '2 acertos', '3 acertos'], cost: [230, 450, 795] },
 };
 const GRANA_MUL = [1, 1.3, 1.6, 2];
 const TEMPO_GOOD = [1, 1.2, 1.4, 1.6], TEMPO_BAD = [1, 0.8, 0.65, 0.5];   // AMPULHETA: capsule durations
@@ -836,6 +840,7 @@ export class Game {
     this.paddle = { x: W / 2, tx: W / 2, y: this.H - PADDLE_OFF, hw: BASE_HW, lastX: W / 2, speed: 0 };
     this.energy = 0;
     this.recent = [];   // last capsules that fell (see spawnDrop)
+    this.goodRun = 0;   // good ? capsules in a row (see BAD_STREAK)
     this.loadLevel();
   }
 
@@ -893,9 +898,9 @@ export class Game {
     if (this.boss) this.fillBand(12);
     // the time for the 3rd star: by the stage's size, or by the chapter for a boss
     this.par = st.boss ? 100 + 12 * st.w : Math.round((30 + 1.4 * this.alive) / 5) * 5;
-    // MORTE SÚBITA (Sugestão do Wesley): every normal stage has a clock; when it runs out the disc
-    // speeds up with each brick broken
-    this.sdLimit = st.boss || this.endless || this.bonus || this.tutorial ? 0 : Math.max(60, Math.round(this.par * 1.5 / 5) * 5);
+    // MORTE SÚBITA (Sugestão do Wesley): every normal stage has a clock (1.2x the 3rd-star time; it was
+    // 1.5x before 0.20); when it runs out the disc speeds up as time goes by and blows up what it hits
+    this.sdLimit = st.boss || this.endless || this.bonus || this.tutorial ? 0 : Math.max(60, Math.round(this.par * 1.2 / 5) * 5);
     this.worldDone = false;
     this.blasts = [];
     this.bolts = [];
@@ -1285,8 +1290,8 @@ export class Game {
   }
 
   suddenDeath() {
-    this.sd = { n0: Math.max(1, this.alive) };
-    this.banner = { text: 'MORTE SÚBITA', sub: 'O DISCO ACELERA A CADA BLOCO', t: 2.6, max: 2.6 };
+    this.sd = { t0: this.stageT };
+    this.banner = { text: 'MORTE SÚBITA', sub: 'O DISCO ACELERA E EXPLODE', t: 2.6, max: 2.6 };
     this.shake = Math.max(this.shake, 0.5);
     sfx.suddenDeath();
   }
@@ -1354,6 +1359,7 @@ export class Game {
     const lo = LEFT + p.hw + 10, hi = RIGHT - p.hw - 10;
     p.tx = clamp(p.tx, lo, hi);
     if (this.abil && this.abil.type === 'megalaser') p.tx = p.x;   // MEGA LASER locks the platform in place
+    if (p.stun > 0) { p.stun -= dt; p.tx = p.x; }   // stunned (O ACIONISTA's laser): it does not move
     p.x += (p.tx - p.x) * Math.min(1, dt * 30);
     if (p.hit) p.hit = Math.max(0, p.hit - dt / HIT_T);
     p.x = clamp(p.x, lo, hi);
@@ -1408,7 +1414,7 @@ export class Game {
 
     if (this.launched) this.stageT += dt;
     if (this.sdLimit && !this.sd && this.alive > 0 && this.stageT >= this.sdLimit) this.suddenDeath();
-    if (this.sd) this.sdMul = 1.1 + 0.35 * (1 - Math.max(0, this.alive) / this.sd.n0);
+    if (this.sd) this.sdMul = Math.min(SD_MAX, 1.1 + SD_RAMP * (this.stageT - this.sd.t0));   // faster as time goes by
     // a disc left sitting on the platform launches by itself
     if (this.holding) { this.holdT += dt; if (this.holdT >= AUTO_LAUNCH) this.launch(); } else this.holdT = 0;
 
@@ -2061,7 +2067,21 @@ export class Game {
       let amt = this.ballDamage();
       if (b.heavy > 0) { b.heavy--; amt *= 2; this.ring(br.x + br.w / 2, br.y + br.h / 2, 46); this.shake = Math.max(this.shake, 0.2); }
       this.damage(br, pierce, amt);
+      if (this.sd) this.sdBlast(br);
       if (bounce) return;
+    }
+  }
+
+  // MORTE SÚBITA: each hit blows up the bricks right next to it (left, right, above, below)
+  sdBlast(br) {
+    const x = br.x + br.w / 2, y = br.y + br.h / 2;
+    this.ring(x, y, 70); this.burst(x, y, 12, 1);
+    this.shake = Math.max(this.shake, 0.18);
+    sfx.blast();
+    for (const q of this.bricks) {
+      if (q === br || q.dead || q.out || !counts(q)) continue;
+      const dx = (q.x + q.w / 2 - x) / (br.w * 1.15), dy = (q.y + q.h / 2 - y) / (br.h * 1.6);
+      if (dx * dx + dy * dy <= 1) this.damage(q, false, 1);
     }
   }
 
@@ -2089,7 +2109,7 @@ export class Game {
       this.breaks++;
       if (this.endless) this.endless.breaks++;
       if (!perk) this.gainEnergy(0.075);
-      this.emit('chip', 1);
+      if ((this.chipHalf = !this.chipHalf)) this.emit('chip', 1);   // 1 chip every 2 bricks (since 0.20; it was 1 per brick)
       this.score += 50 * tier;
       this.derez(br, tone);
       sfx.brk(this.combo);
@@ -2100,7 +2120,11 @@ export class Game {
       if (this.bonus) this.rainBrick(cx, cy);   // bonus stages: the coin rain, and no capsules
       else if (!this.tutorial && Math.random() < COIN_CHANCE * GRANA_MUL[this.pLvl('grana')] * (this.endless ? ENDLESS_COIN : this.boss ? BOSS_COIN : 1)) this.coins.push({ x: cx, y: cy, vy: -140, t: Math.random() * 3 });
       if (this.tutorial && this.breaks === 3) this.spawnDrop(cx, cy, 'wide');
-      else if (br.mark && !this.tutorial) { this.spawnDrop(cx, cy, null, Math.random() < MARK_BAD * SORTE_MUL[this.pLvl('sorte')] ? 'bad' : 'good'); this.markT = BOSS_MARK_WAIT; }
+      else if (br.mark && !this.tutorial) {
+        const bad = Math.random() < (MARK_BAD + BAD_STREAK * (this.goodRun || 0)) * SORTE_MUL[this.pLvl('sorte')];
+        this.goodRun = bad ? 0 : (this.goodRun || 0) + 1;
+        this.spawnDrop(cx, cy, null, bad ? 'bad' : 'good'); this.markT = BOSS_MARK_WAIT;
+      }
       else if (!this.tutorial && !this.bonus && Math.random() < this.dropChance) this.spawnDrop(cx, cy);
     } else {
       this.burst(cx, cy, 6, 0.6, [tone]);
@@ -2149,7 +2173,7 @@ export class Game {
     if (ok.length < 6) return;
     const rows = [...new Set(ok.map((b) => b.row))].sort((a, b) => b - a);   // front (lowest row) first
     const pickRow = (f) => rows[Math.min(rows.length - 1, Math.round(f * (rows.length - 1)))];
-    const n = Math.max(MARK_MIN, Math.min(MARK_MAX, Math.round(ok.length / MARK_PER)));
+    const n = Math.max(MARK_MIN, Math.min(MARK_MAX, Math.round(ok.length / MARK_PER))) - (this.nightmare ? 1 : 0);   // PESADELO: one ? less (the extra ? of 0.20 were taken back: too easy)
     const plan = Array.from({ length: n }, (_, i) => i / (n - 1));   // front row to back row
     const used = new Set(), cols = new Set();
     plan.forEach((f) => {
@@ -2682,11 +2706,13 @@ export class Game {
     const fury = this.boss && this.boss.fury && !this.boss.dead;
     const flick = fury ? 0.75 + Math.random() * 0.5 : 1;
     const white = (w, blur) => { c.lineCap = 'round'; c.strokeStyle = WHITE; c.lineWidth = w; c.shadowColor = col; c.shadowBlur = blur * view.blur; c.stroke(); c.shadowBlur = 0; };
+    // 1 on each beat of the music, fading fast (0 with the music off): every border
+    // breathes with it, world 2's throbs the most
+    const beat = Math.exp(-music.beatPhase() * 6);
 
     if (style === 'beat') {
       // World 2: the whole border throbs on the music beat, dashes drift around it,
       // impacts bloom outward from the hit point and linger.
-      const beat = Math.exp(-music.beatPhase() * 6);
       this.borderExtra(c, beat * 2.5 + this.borderGlow * 2, (beat * 1.1 + this.borderGlow) * flick);
       c.save();
       c.setLineDash([34, 26]);
@@ -2709,7 +2735,7 @@ export class Game {
     } else if (style === 'scan') {
       // World 3: a surveillance scanline sweeps the field top to bottom;
       // impacts make the border glitch in dashed bursts around the hit height.
-      this.borderExtra(c, this.borderGlow * 2, this.borderGlow * flick + (flick - 1));
+      this.borderExtra(c, beat * 1.2 + this.borderGlow * 2, (beat * 0.55 + this.borderGlow) * flick + (flick - 1));
       const ph = (this.t * 0.45) % 1;
       const sy = top + (bottom - top) * ph;
       c.save();
@@ -2731,7 +2757,7 @@ export class Game {
     } else {
       // World 1: two runners circle the border; impacts launch two light
       // pulses that race away from the hit point in both directions.
-      this.borderExtra(c, this.borderGlow * 2, this.borderGlow * 0.9 * flick + (flick - 1));
+      this.borderExtra(c, beat * 1.2 + this.borderGlow * 2, (beat * 0.55 + this.borderGlow * 0.9) * flick + (flick - 1));
       const P = this.bp.L;
       c.save();
       c.setLineDash([150, P / 2 - 150]);
@@ -3043,7 +3069,7 @@ export class Game {
     this.renderPadPulses(c);
     c.globalCompositeOperation = 'source-over';
     const ds = discSprite(bc, BALL_R, this.plat.disc || 0);
-    const bomb = !!this.effects.bomb;
+    const bomb = !!this.effects.bomb || !!this.sd;   // MORTE SÚBITA discs explode too
     for (const b of this.balls) {
       c.save();
       c.translate(b.x, b.y);
@@ -3064,6 +3090,16 @@ export class Game {
     }
 
     drawPlatform(c, this.plat, p.x, p.y, p.hw, this.t, col, p.hit || 0);
+    if (p.stun > 0) {   // stunned: white sparks crackle along it
+      c.save(); c.beginPath();
+      for (let q = 0; q < 3; q++) {
+        let x = p.x - p.hw + ((this.t * 9 + q * 0.37) % 1) * p.hw * 0.6, y = p.y - 4;
+        c.moveTo(x, y);
+        for (let s = 0; s < 6; s++) { x += p.hw * 0.12; y = p.y - 4 + (Math.sin(this.t * 60 + q * 7 + s * 3) * 9); c.lineTo(x, y); }
+      }
+      c.strokeStyle = rgba(WHITE, 0.5 + 0.5 * Math.min(1, p.stun / 0.2)); c.lineWidth = 2; c.shadowColor = col; c.shadowBlur = 12 * view.blur; c.stroke();
+      c.restore();
+    }
     if (this.effects.laser) {
       for (const s of [-1, 1]) {
         const gx = p.x + s * p.hw * 0.8, gy = p.y + this.shape.y(s * p.hw * 0.8, p.hw);

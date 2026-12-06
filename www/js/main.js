@@ -3,7 +3,7 @@ import { view, rgba, mix, roundRectPath, neonStroke, neonTitle, glowText, drawSp
 import { Game, W, BALL_R, BASE_HW, POWERS, ABILITIES, PASSIVES, drawAbilityIcon, gfx, HIT_T, coinSprite, DISCS, TRAILS, discSprite, drawTrail, trimTrail, clearSprites, tierTone, dropSprite, fmtTime, drawChipIcon, drawStars } from './game.js';
 import { drawDemo, hasDemo } from './demo.js';
 import { createBoss } from './boss.js';
-import { SHAPES, PALETTES, EMBLEMS, drawPlatform, outAngle, paletteColors } from './platform.js';
+import { SHAPES, PALETTES, EMBLEMS, drawPlatform, drawShip, outAngle, paletteColors } from './platform.js';
 import { MECHS, WORLDS, TOTAL_STAGES, getStage, stageLabel, districtMechs, worldStart, worldCount, BONUS, bonusIndex, SECRET_NEED, dayKey } from './levels.js';
 import { THEMES } from './themes.js';
 import { sfx, music, haptics } from './audio.js';
@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '1.19.1';
+export const VERSION = '0.20.0';   // the test server already shows the next version; the release (skill subir) does the rest
 
 let H = 1280;
 let safeTop = 0;
@@ -1095,7 +1095,7 @@ function drawNote(c, b) {
 // tutorial plays the first time the PERKS tab opens, and again from its ?.
 const PERK_TUT = [
   { title: 'PERKS', demo: 'ptPerks', text: 'Chips compram perks no menu BREAKERS.' },
-  { title: 'CHIPS', demo: 'ptChips', text: '1 por bloco, 10 por fase, 60 por chefão.' },
+  { title: 'CHIPS', demo: 'ptChips', text: '1 a cada 2 blocos, 10 por fase, 45 por chefão.' },
   { title: 'ATIVOS', demo: 'ptActive', text: 'Carrega quebrando blocos. Toque 2× para usar.' },
   { title: 'PASSIVOS', demo: 'ptPassive', text: 'Vale o tempo todo, sem disparar.' },
   { title: 'EVOLUA', demo: 'ptLevels', text: '3 níveis por perk. O ! avisa quando dá para comprar.' },
@@ -1593,10 +1593,22 @@ function startStory(w, back = null) {
   const end = w === STORY.length - 1 ? ['> qua.', '> carregando NEON FIGHTERS...'] : ['> salvo. o jogo continua.'];
   const lines = ['> abrindo diario/' + String(w + 1).padStart(2, '0') + '.txt', ''].concat(body, [''], end).map(tr);   // translated before it is typed
   story = { w, back, t0: performance.now() / 1000, lines, skip: false, total: lines.reduce((a, l) => a + l.length + 6, 0) };
+  if (w === STORY.length - 1) {   // the last diary: after the "qua." a goose walks in and turns into the fighter
+    const q = lines.indexOf(tr('> qua.'));
+    story.goose = { qT: story.t0 + lines.slice(0, q + 1).reduce((a, l) => a + l.length + 6, 0) / STORY_CPS, skipT: null, skip: false, quacked: false };
+  }
   setScene('story');
 }
 const storyChars = (now) => (story.skip ? Infinity : (now - story.t0) * STORY_CPS);
-const storyDone = (now) => storyChars(now) >= story.total;
+const GOOSE_END = 6.2;   // seconds of the goose scene
+const GOOSE_WAIT = 3;   // seconds after the "qua." before the goose shows up
+const gooseStart = () => { const g = story.goose; return (g.skipT !== null && g.skipT < g.qT ? g.skipT : g.qT) + GOOSE_WAIT; };
+const storyDone = (now) => storyChars(now) >= story.total && (!story.goose || story.goose.skip || now >= gooseStart() + GOOSE_END);
+function storySkip() {
+  const g = story.goose;
+  if (g && g.skipT === null) g.skipT = performance.now() / 1000;
+  story.skip = true;
+}
 function renderStory(c, now) {
   const k = col();
   c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
@@ -1615,6 +1627,123 @@ function renderStory(c, now) {
     y += 41;
   }
   if (Math.floor(now * 2.5) % 2 === 0) { c.fillStyle = '#c8c8c8'; c.fillRect(cx, cy - 20, 13, 26); }
+  if (story.goose) renderGoose(c, now, k);
+}
+
+// The end of the last diary: a plain white goose hops in from the right, reaches the
+// breaker, and in a burst of light the two become the NEON FIGHTERS ship (player's colors).
+function renderGoose(c, now, k) {
+  const g = story.goose;
+  const t = g.skip ? GOOSE_END : now - gooseStart();
+  if (t < -0.5) return;
+  const bx = W / 2, by = H - 400, tx = bx + 120;
+  const WALK = 2.6, WAIT = 3.3, LEAP = 3.8, FLASH = 4.6;
+  // the breaker, until the flash
+  if (t < FLASH) {
+    c.globalAlpha = Math.min(1, (t + 0.5) / 0.5) * (t > LEAP ? Math.max(0, 1 - (t - LEAP) / (FLASH - LEAP)) * 0.7 + 0.3 : 1);
+    drawPlatform(c, plat, bx, by, BASE_HW, now, k);
+    c.globalAlpha = 1;
+  }
+  // the goose: walks in hopping, stops, quacks, leaps onto the breaker
+  if (t >= 0 && t < FLASH) {
+    let x, y, sc = 1, hop = 0;
+    if (t < WALK) {
+      const p = t / WALK, e = 1 - (1 - p) * (1 - p);
+      x = W + 70 + (tx - W - 70) * e;
+      hop = Math.abs(Math.sin(p * Math.PI * 6)) * 20 * (1 - p * 0.4);
+      y = by - 8 - hop;
+    } else if (t < WAIT) {
+      x = tx; y = by - 8;
+      if (!g.quacked && t > WALK + 0.25) { g.quacked = true; if (!g.skip) sfx.quack(); }
+    } else if (t < LEAP) {
+      const p = (t - WAIT) / (LEAP - WAIT);
+      x = tx + (bx - tx) * p; y = by - 8 - Math.sin(p * Math.PI) * 90 - p * 10; sc = 1 - p * 0.35;
+    } else {
+      const p = (t - LEAP) / (FLASH - LEAP);
+      x = bx; y = by - 18; sc = 0.65 * (1 - p);
+      c.globalAlpha = 1 - p;
+    }
+    drawGoose(c, x, y, sc, t, hop);
+    c.globalAlpha = 1;
+    if (t > WALK + 0.25 && t < WAIT + 0.4) {   // its "qua!"
+      const a = t - WALK - 0.25;
+      c.globalAlpha = Math.min(1, (1.05 - a) * 2.5);
+      glowText(c, 'qua!', tx - 8, by - 92 - a * 20, 18, '#ffffff', k, 'center', 700, 3);
+      c.globalAlpha = 1;
+    }
+  }
+  // the transformation: a column of light, rings and sparks in the player's color
+  if (t >= LEAP && t < FLASH + 1.4) {
+    const e = (t - LEAP) / (FLASH + 1.4 - LEAP);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const beam = Math.sin(Math.min(1, e * 1.6) * Math.PI);
+    const grad = c.createLinearGradient(bx - 60, 0, bx + 60, 0);
+    grad.addColorStop(0, rgba(k, 0)); grad.addColorStop(0.5, rgba('#ffffff', 0.55 * beam)); grad.addColorStop(1, rgba(k, 0));
+    c.fillStyle = grad; c.fillRect(bx - 60, 0, 120, H);
+    for (let r = 0; r < 3; r++) {
+      const f = e * 1.3 - r * 0.15;
+      if (f <= 0 || f >= 1) continue;
+      c.beginPath(); c.ellipse(bx, by - 10, 30 + f * 260, 10 + f * 80, 0, 0, TAU);
+      c.strokeStyle = rgba(r === 1 ? '#ffffff' : k, (1 - f) * 0.9); c.lineWidth = 4 * (1 - f) + 1;
+      c.shadowColor = k; c.shadowBlur = 20 * view.blur; c.stroke();
+    }
+    c.shadowBlur = 0; c.fillStyle = '#ffffff';
+    for (let q = 0; q < 28; q++) {
+      const a = (q * TAU) / 28 + q * 0.37, d = e * (90 + (q % 5) * 45);
+      c.globalAlpha = Math.max(0, 1 - e * 1.1);
+      c.beginPath(); c.arc(bx + Math.cos(a) * d, by - 10 + Math.sin(a) * d * 0.6 - e * 40, 2.4, 0, TAU); c.fill();
+    }
+    const fl = t - FLASH;   // the white flash
+    if (fl > -0.15 && fl < 0.5) { c.globalAlpha = Math.max(0, fl < 0 ? 1 + fl / 0.15 : 1 - fl / 0.5) * 0.85; c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); }
+    c.restore();
+  }
+  // the ship, born out of the flash: a little overshoot, then it hovers;
+  // after CONTINUAR it dips, then shoots forward growing until it leaves the screen
+  if (t >= FLASH) {
+    const p = Math.min(1, (t - FLASH) / 0.6);
+    let s = 1.9 * (p < 1 ? 1 - Math.pow(1 - p, 3) * Math.cos(p * 7) : 1), sy = by - 30 + Math.sin(now * 2.4) * 6;
+    if (g.out) {
+      const o = now - g.out;
+      if (o >= GOOSE_OUT) { if (!g.gone) { g.gone = true; startFighters(); } return; }
+      const dip = Math.sin(Math.min(1, o / 0.25) * Math.PI) * 18;   // a short crouch before the launch
+      const f = Math.max(0, (o - 0.2) / (GOOSE_OUT - 0.2)), e = f * f * f;
+      sy += dip - e * (by + 400); s *= 1 + e * 5;
+      if (f > 0) {   // speed lines rushing down past it
+        c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+        for (let q = 0; q < 14; q++) {
+          const lx = W * ((q * 0.618) % 1), ly = ((now * 2600 + q * 211) % (H + 300)) - 150;
+          c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx, ly + 60 + 140 * f);
+          c.strokeStyle = rgba(q % 3 ? k : '#ffffff', 0.5 * Math.min(1, f * 3)); c.lineWidth = 2; c.stroke();
+        }
+        c.restore();
+      }
+    }
+    c.save(); c.translate(bx, sy); c.scale(s, s);
+    drawShip(c, plat, 0, 0, now, k);
+    c.restore();
+  }
+}
+const GOOSE_OUT = 1.1;   // seconds of the ship flying off after CONTINUAR
+// a plain white goose, side view facing left; hop lifts the feet off the ground
+function drawGoose(c, x, y, sc, t, hop) {
+  c.save(); c.translate(x, y); c.scale(sc * 1.5, sc * 1.5);
+  const step = hop > 2 ? 0 : Math.sin(t * 18) * 3;
+  c.strokeStyle = '#ff9a1f'; c.lineWidth = 2.4; c.lineCap = 'round';   // legs and feet
+  c.beginPath(); c.moveTo(2, 6); c.lineTo(1 + step, 16); c.lineTo(-4 + step, 16);
+  c.moveTo(8, 6); c.lineTo(9 - step, 16); c.lineTo(4 - step, 16); c.stroke();
+  c.beginPath();   // body, tail up at the back
+  c.moveTo(-6, -4); c.quadraticCurveTo(-10, 8, 4, 9); c.quadraticCurveTo(18, 9, 22, -2); c.lineTo(25, -9);
+  c.quadraticCurveTo(16, -6, 10, -7); c.quadraticCurveTo(2, -8, -2, -12);
+  c.quadraticCurveTo(-4, -22, -6, -28);   // the neck
+  c.quadraticCurveTo(-8, -36, -14, -34); c.quadraticCurveTo(-19, -32, -16, -27); c.quadraticCurveTo(-12, -22, -12, -12);
+  c.quadraticCurveTo(-12, -6, -6, -4); c.closePath();
+  c.fillStyle = '#ffffff'; c.fill();
+  c.strokeStyle = '#c9d3dc'; c.lineWidth = 1; c.stroke();
+  c.beginPath(); c.moveTo(4, -3); c.quadraticCurveTo(12, -2, 17, -5); c.stroke();   // a wing line
+  c.beginPath(); c.moveTo(-17, -32); c.lineTo(-25, -29); c.lineTo(-16, -27); c.closePath();   // the beak
+  c.fillStyle = '#ff9a1f'; c.fill();
+  c.beginPath(); c.arc(-11, -31, 1.4, 0, TAU); c.fillStyle = '#111'; c.fill();   // the eye
+  c.restore();
 }
 
 // ---------- ending: the game pretends to crash ----------
@@ -1697,7 +1826,8 @@ function renderCrash(c, now) {
 const CREDITS = [
   ['Fonte Orbitron', ' (Matt McInerney), do Google Fonts: SIL Open Font License 1.1.'],
   ['Som do pato', ': efeito livre de direitos, do canal Creative Commons Club (YouTube).'],
-  ['O resto', ': gráficos, sons e músicas feitos por código; textos na fonte do sistema.'],
+  ['Músicas', ': faixas chiptune de uma playlist 8-bit de terceiros.'],
+  ['O resto', ': gráficos e efeitos sonoros feitos por código; textos na fonte do sistema.'],
   ['Inspiração', ': os quebra-blocos clássicos e o neon de Tron.'],
 ];
 // wraps a bold lead + regular text; returns the y after the last line
@@ -2429,6 +2559,7 @@ function layoutRaw() {
         btn(cx, M.y[2], M.w, M.h, '1x1', () => setScene('vsmenu'), { licon: 'vs' }),
         btn(cx, M.y[3], M.w, M.h, 'OPÇÕES', () => setScene('options'), { tint: menuFaded(), licon: 'gear' }),
         Object.assign(B, { label: '', fn: () => setScene('colors'), icon: 'pal', round: true }),
+        { x: B.x - B.w - 16, y: B.y, w: B.w, h: B.h, label: '', fn: toggleMusic, icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, round: true },
         (() => { const L = menuLogo(); return { x: L.x - L.s / 2, y: L.y - L.s / 2, w: L.s, h: L.s, label: '', duck: true, quiet: true, fn: () => { sfx.quack(); logoQua = performance.now() / 1000; } }; })(),
       ];
     }
@@ -2528,9 +2659,10 @@ function layoutRaw() {
           : [{ label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
     }
     case 'story':
+      if (story.goose && (story.goose.out || (story.skip || storyChars(performance.now() / 1000) >= story.total) && !storyDone(performance.now() / 1000))) return [];   // no button while the goose scene plays or the ship flies off
       return [storyDone(performance.now() / 1000)
-        ? backBtn(story.back ? 'VOLTAR' : 'CONTINUAR', () => { if (story.back) setScene(story.back); else if (story.w === STORY.length - 1) startFighters(); else if (!seen.perkTut && !seen.perkOffer) startPerkOffer(); else setScene('world'); }, story.back ? 'back' : 'play', H - 140)
-        : backBtn('PULAR', () => { story.skip = true; }, 'skip', H - 140)];
+        ? backBtn(story.back ? 'VOLTAR' : 'CONTINUAR', () => { if (story.back) setScene(story.back); else if (story.w === STORY.length - 1) { if (story.goose) story.goose.out = performance.now() / 1000; else startFighters(); } else if (!seen.perkTut && !seen.perkOffer) startPerkOffer(); else setScene('world'); }, story.back ? 'back' : 'play', H - 140)
+        : backBtn('PULAR', storySkip, 'skip', H - 140)];
     case 'world': {
       const next = game.index + 1, row = [];
       if (reward && !reward.done) row.push({ label: 'MOEDAS ×2', fn: startAd, icon: 'ad' });
@@ -2872,6 +3004,11 @@ window.addEventListener('keydown', (e) => {
     closeCard();
   } else if (scene === 'pause' && (e.key === 'Escape' || e.key === 'p')) {
     setScene('play');
+  } else if (e.key === 'Escape' || e.key === 'p') {   // ESC also pauses NEON FIGHTERS and the 1x1
+    if (scene === 'fighters' && fighters && fighters.state === 'play') { setScene('fpause'); sfx.click(); }
+    else if (scene === 'fpause') setScene('fighters');
+    else if (scene === 'versus' && versus && versus.state === 'play') { setScene('vpause'); sfx.click(); }
+    else if (scene === 'vpause') setScene('versus');
   } else if (scene === 'menu' && (e.key === 'Enter' || e.key === ' ')) {
     startGame(Math.min(prog, TOTAL_STAGES - 1));
   }
@@ -4205,10 +4342,10 @@ function render() {
       if (b && (rec.w || rec.l)) glowText(ctx, rec.w + ' × ' + rec.l, W / 2, b.y + b.h + 20, 12, rgba('#ffffff', 0.6), k, 'center', 600, 2);
     });
   } else if (scene === 'versus' || scene === 'vpause') {
-    if (versus) versus.render(ctx, now);
+    if (versus) versus.render(ctx, now, scene === 'vpause');
     if (scene === 'vpause') { dim(ctx, 0.7); neonTitle(ctx, 'PAUSA', W / 2, H * 0.32 + cdy, 72, k, k, 12); }
   } else if (scene === 'fighters' || scene === 'fpause') {
-    if (fighters) fighters.render(ctx, now);
+    if (fighters) fighters.render(ctx, now, scene === 'fpause');
     if (scene === 'fpause') { dim(ctx, 0.7); neonTitle(ctx, 'PAUSA', W / 2, H * 0.32 + cdy, 72, k, k, 12); }
   } else if (scene === 'story') {
     renderStory(ctx, now);

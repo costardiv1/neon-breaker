@@ -113,7 +113,7 @@ function cover(title, sub, heroFile) {
     new Paragraph({ spacing: { before: heroFile ? 900 : 200 }, children: [] }),
     new Paragraph({ style: 'Title', children: [run(title)] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [run(sub, { size: 28, color: INK })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 1.19.1  ·  5 de dezembro de 2026', { size: 22, color: GREY })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 0.20.0  ·  5 de dezembro de 2026', { size: 22, color: GREY })] }),
     ...(heroFile ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [img(heroFile, 250)] }), BR()] : []),
   ];
 }
@@ -138,7 +138,7 @@ doc.push(table(['Item', 'Descrição'], [
   ['Estilo visual', 'Fundo preto, uma cor de tema, linhas neon com brilho, rastros e partículas'],
   ['Tecnologia', 'HTML5 Canvas 2D, JavaScript (ES modules), Web Audio API; sem bibliotecas externas'],
   ['Idioma', 'Português (Brasil)'],
-  ['Versão', '1.19.1 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
+  ['Versão', '0.20.0 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
 ], [2600, 7038]));
 doc.push(gap());
 doc.push(H2('1.1 A história'));
@@ -165,7 +165,7 @@ doc.push(P('O ponto onde o disco bate na plataforma muda a direção: nas pontas
 
 // 3 structure
 doc.push(H1('3. Estrutura do jogo'));
-doc.push(P('O jogo é dividido em **10 capítulos**. Cada capítulo traz uma mecânica nova e termina com um chefão que guarda o portão para o próximo capítulo. As mecânicas **não se acumulam todas**: cada fase usa a do seu capítulo e, no máximo, uma ou duas antigas escolhidas para ela (o mapa mostra as que aparecem em cada capítulo). O capítulo 10 troca de mecânica no meio da fase (ATUALIZAÇÃO) e o modo INFINITO mistura tudo. Na versão 1.9 os 10 capítulos estão completos, com 4 fases e 1 chefão cada (50 fases no total), e os capítulos 2, 5 e 8 têm uma **fase bônus** cada.'));
+doc.push(P('O jogo é dividido em **10 capítulos**. Cada capítulo traz uma mecânica nova e termina com um chefão que guarda o portão para o próximo capítulo. As mecânicas **não se acumulam todas**: cada fase usa a do seu capítulo e, no máximo, uma ou duas antigas escolhidas para ela (o mapa mostra as que aparecem em cada capítulo). O capítulo 10 troca de mecânica no meio da fase (ATUALIZAÇÃO) e o modo INFINITO mistura tudo. Na versão 0.9 os 10 capítulos estão completos, com 4 fases e 1 chefão cada (50 fases no total), e os capítulos 2, 5 e 8 têm uma **fase bônus** cada.'));
 doc.push(table(['#', 'Capítulo', 'Mecânica nova', 'Fases', 'Chefão', 'Status'], [
   ['1', 'SUBÚRBIO', 'Nenhuma (só o básico)', 'QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL', 'SENTINELA', 'Jogável'],
   ['2', 'LAN HOUSE', 'DESLIZE', 'HORA AVULSA, PING ALTO, ÚLTIMA PARTIDA, CORUJÃO', 'SINGULARIDADE', 'Jogável'],
@@ -185,7 +185,7 @@ doc.push(H2('Fases bônus'));
 doc.push(P('Nos capítulos 2, 5 e 8 uma rua lateral, também em retas, leva a uma **estrela**: uma fase bônus, liberada depois da segunda fase do capítulo. Ela é uma **chuva de moedas**: não tem a mecânica do capítulo, perks nem cápsulas, e um **escudo** embaixo da plataforma segura o disco, que não cai. São **30 s** (contados a partir do primeiro lançamento) quebrando blocos, que soltam **moedas** para pegar com a plataforma. Um **combo** de até x4 sobe a cada 4 blocos seguidos sem o disco tocar o escudo e aumenta a chance de moeda; quando o disco bate no escudo, o combo volta ao x1. Quando o campo esvazia, uma nova leva de blocos entra por cima. Cada partida solta até 30 moedas na primeira vez e até 10 nas outras.'));
 for (const s of ['**LAG** (capítulo 2): a plataforma dispara um míssil a cada 3 s.', '**FORK BOMB** (capítulo 5): cada bloco quebrado solta mais um disco, até 8.', '**BARRICADA** (capítulo 8): só blocos simples, e o disco fica com PERFURAR a fase inteira.']) doc.push(B(s));
 doc.push(H2('Blocos de outros formatos'));
-doc.push(P('Desde a 1.16, além dos blocos retangulares, as fases têm blocos de outros formatos, cada um mudando a jogada. Eles entram aos poucos, um por capítulo, e na primeira vez um cartão com animação explica cada um. A partir do capítulo 4, as fases também ficaram mais cheias: ganham uma fileira a mais e os buracos isolados das fileiras novas são preenchidos (menos nas fases com PRESSÃO, em que a parede desce).'));
+doc.push(P('Desde a 0.16, além dos blocos retangulares, as fases têm blocos de outros formatos, cada um mudando a jogada. Eles entram aos poucos, um por capítulo, e na primeira vez um cartão com animação explica cada um. A partir do capítulo 4, as fases também ficaram mais cheias: ganham uma fileira a mais e os buracos isolados das fileiras novas são preenchidos (menos nas fases com PRESSÃO, em que a parede desce).'));
 doc.push(table(['Bloco', 'Desde', 'Como funciona'], [
   ['MEIO BLOCO', 'capítulo 2', 'Metade da largura, 1 batida. Pequeno e mais difícil de acertar.'],
   ['BARRA', 'capítulo 3', 'Ocupa duas casas e aguenta 3 batidas.'],
@@ -222,10 +222,10 @@ doc.push(gap(), gallery([['05_pressao.png', 'PRESSÃO (capítulo 3)'], ['07_fase
 // 4 powers
 doc.push(H1('4. Cápsulas: poderes e desvantagens'));
 doc.push(P('Os blocos medem 71 × 36, em 9 colunas. Cada fase tem até 8 fileiras: o desenho original e, embaixo, até 3 fileiras espelhadas dele, só com blocos comuns de 1 ou 2 toques.'));
-doc.push(P('As cápsulas caem dos **blocos com ?**. Cada fase tem de 5 a 9 (um a cada 6 blocos), espalhados da fileira da frente até a do fundo e em lugares diferentes cada vez que a fase começa. Um ? solta uma cápsula boa, ou uma ruim 1 vez em cada 4 (menos com o perk SORTE). As arredondadas ajudam; as hexagonais que piscam atrapalham. Pegue com a plataforma ou desvie. Nas lutas com chefão há sempre dois ? na faixa de blocos (três na fúria): quebrado, outro aparece em outro bloco depois de 5 s, e um ? que ninguém pega pula de bloco a cada 12 s; ali, laser e míssil são bem mais comuns. No INFINITO, cada fileira nova tem 35% de chance de trazer um ?. As fases bônus não têm cápsulas.'));
+doc.push(P('As cápsulas caem dos **blocos com ?**. Cada fase tem de 5 a 9 (um a cada 6 blocos), espalhados da fileira da frente até a do fundo e em lugares diferentes cada vez que a fase começa. Um ? solta uma cápsula boa, ou uma ruim 1 vez em cada 4 (menos com o perk SORTE); cada cápsula boa seguida aumenta essa chance (25%, 38%, 51%, 64%) e uma ruim a zera. As arredondadas ajudam; as hexagonais que piscam atrapalham. Pegue com a plataforma ou desvie. Nas lutas com chefão há sempre dois ? na faixa de blocos (três na fúria): quebrado, outro aparece em outro bloco depois de 5 s, e um ? que ninguém pega pula de bloco a cada 12 s; ali, laser e míssil são bem mais comuns. No INFINITO, cada fileira nova tem 60% de chance de trazer um ?; no PESADELO, cada fase tem 1 ? a menos. As fases bônus não têm cápsulas.'));
 doc.push(P('**Sorteio com memória:** a cápsula que acabou de cair fica bem menos provável no próximo sorteio, e nas cápsulas sorteadas sem um ? (só no modo dev), depois de duas ruins seguidas a próxima é sempre boa; assim não aparecem sequências longas da mesma cápsula. O MULTI não cai quando já há 4 discos ou mais em campo, e a PLATAFORMA + vem em dobro em 20% das vezes.'));
 doc.push(P('São **13 cápsulas** (8 boas e 5 ruins). Elas entram aos poucos e **todas já aparecem até o capítulo 6**; dali em diante a novidade fica com as mecânicas e os chefões. O cartão da mecânica nova de cada capítulo avisa quais cápsulas chegaram. No modo INFINITO todas valem desde o começo; o **GUIA**, na pausa, explica cada uma.'));
-doc.push(P('Saíram na 1.6: LENTO (o perk CÂMERA LENTA faz o mesmo), FANTASMA (o PERFURAR ficou com o que ela fazia), INSTÁVEL, PLATAFORMA LENTA, REPULSÃO e DISCO SUMIDO.'));
+doc.push(P('Saíram na 0.6: LENTO (o perk CÂMERA LENTA faz o mesmo), FANTASMA (o PERFURAR ficou com o que ela fazia), INSTÁVEL, PLATAFORMA LENTA, REPULSÃO e DISCO SUMIDO.'));
 doc.push(table(['Capítulo', 'Cápsula', 'Tipo', 'Efeito'], [
   ['1', 'PLATAFORMA +', 'boa', 'Plataforma maior; acumula até 4 níveis e às vezes vem em dobro.'],
   ['1', 'MULTI', 'boa', 'Cada disco se divide em três.'],
@@ -291,7 +291,7 @@ doc.push(gap(), gallery([['12_plataforma.png', 'Aba FORMATO'], ['13_discos.png',
 // 6 economy
 doc.push(H1('6. Economia'));
 doc.push(table(['Moeda', 'Como ganhar', 'Para que serve'], [
-  ['Chips', '1 por bloco, 10 por fase concluída, 5 por acerto no chefão, 60 por chefão derrotado', 'Comprar e evoluir os perks'],
+  ['Chips', '1 a cada 2 blocos, 10 por fase concluída, 3 por acerto no chefão, 45 por chefão derrotado', 'Comprar e evoluir os perks'],
   ['Moedas', 'Caem de 8% dos blocos destruídos e precisam ser pegas com a plataforma; as que ainda estão caindo quando a fase termina entram direto na conta. Nas lutas com chefão, os blocos da faixa soltam 40% menos, e cada chefão derrotado dá 12 moedas, mais 2 por capítulo (26 no capítulo 8). A primeira vitória numa fase secreta dá 30 e a primeira vitória do dia no DESAFIO DO DIA dá 20. No INFINITO as moedas caem bem menos (30% da chance normal) e cada chefão dá 8', 'Comprar cores, emblemas, discos e rastros'],
 ], [1500, 4700, 3438]));
 doc.push(P('A tela de fase limpa e a de capítulo concluído mostram as moedas e, embaixo, os **chips** ganhos. Durante a partida, os chips da conta aparecem ao lado das moedas, no canto de cima.'));
@@ -316,7 +316,7 @@ doc.push(P('Depois de zerar, o botão **PESADELO** aparece no canto de cima do m
 doc.push(H2('6.4 DESAFIO DO DIA'));
 doc.push(P('O botão **DESAFIO**, no canto de cima do mapa, abre a fase do dia: ela é gerada a partir da data, então é igual para todo mundo naquele dia. Tem de 6 a 8 fileiras simétricas, com explosivos, pinos e meios blocos, e duas mecânicas sorteadas. A primeira vitória do dia vale 20 moedas, e o botão mostra ✓ depois dela; dá para jogar de novo quantas vezes quiser, e o jogo guarda o melhor resultado do dia neste aparelho.'));
 doc.push(H1('7. Chefões'));
-doc.push(P('Todo chefão tem um ponto fraco, ataques que atrapalham o disco e **duas barras de vida**. Ao perder a primeira, entra em **MODO FÚRIA**: fica mais rápido e agressivo e a música acelera 10%.'));
+doc.push(P('Todo chefão tem um ponto fraco, ataques que atrapalham o disco e **duas barras de vida**. Ao perder a primeira, entra em **MODO FÚRIA**: fica mais rápido e agressivo e a música acelera 8%.'));
 doc.push(table(['Chefão', 'Capítulo', 'Ponto fraco', 'Ataques'], [
   ['SENTINELA', '1', 'Núcleo embaixo do casco, quando a íris está aberta', 'Onda que desvia, captura e lança o disco, fileira de blocos, disparos (fúria)'],
   ['SINGULARIDADE', '2', 'Núcleo dentro do anel, pela abertura', 'Puxa, repele, prende o disco em órbita'],
@@ -333,22 +333,21 @@ doc.push(gap(), gallery([['04_sentinela.png', 'SENTINELA'], ['06_supervisor.png'
 
 // 8 audio
 doc.push(H1('8. Música e som'));
-doc.push(P('O áudio é sintetizado em tempo real com a Web Audio API; o único som gravado é o de um pato (www/sfx/quack.wav, um efeito divulgado como livre de direitos). A música é um sequenciador de 16 passos; a borda do campo pulsa no ritmo da batida. O som é silenciado quando o jogo sai da tela (outra aba, outro app ou tela bloqueada).'));
-doc.push(table(['Trilha', 'Estilo', 'BPM (fase / chefão)'], [
-  ['Mapa', 'Pad calmo com arpejos esparsos', '84'],
-  ['SUBÚRBIO', 'Baixo em oitavas e arpejo em semicolcheias', '118 / 126'],
-  ['LAN HOUSE', 'Batida de coração, baixo longo, arpejo com eco', '132 / 140'],
-  ['HORA EXTRA', 'Quatro por quatro frenético com baixo ácido', '150 / 158'],
-  ['MADRUGADA', 'Breakbeat quebrado com tique-taque e alarme no chefão', '152 / 160'],
-  ['CÓDIGO-FONTE', 'Onda quadrada em colcheias e arpejo glitch', '154 / 162'],
-  ['VIRAL', 'Baixo saltitante no contratempo e um refrão curto que se repete', '156 / 164'],
-  ['CENSURA', 'Fria e mecânica; o fim de cada quarto compasso é cortado em silêncio', '158 / 166'],
-  ['RESISTÊNCIA', 'Caixa marcial, hino em tom maior e um baixo que sobe como gente chegando', '128 / 136'],
-  ['TORRE AURUM', 'Groove lento e pesado, arpejos de sino lá em cima e alarme no chefão', '112 / 120'],
-  ['O SISTEMA', 'Musiquinha de espera alegre, em tom maior, que gagueja e cai uma oitava no fim de cada quarto compasso', '165 / 173'],
-  ['NEON FIGHTERS', 'Synthwave de perseguição em lá menor, baixo em oitavas a cada passo e um solo na nave-mãe', '150 / 156'],
+doc.push(P('Os efeitos são sintetizados em tempo real com a Web Audio API; o único efeito gravado é o de um pato (www/sfx/quack.wav, um efeito divulgado como livre de direitos). Desde a 0.20, as **músicas** são 22 faixas chiptune gravadas, de uma playlist 8-bit de terceiros, em www/music (mp3 mono, uns 23 MB). Cada capítulo tem a sua faixa e cada chefão a dele, ordenadas por BPM: o jogo fica mais rápido conforme avança. As faixas tocam em loop, com um crossfade curto na volta; ao trocar de tela a música troca na hora, sem crossfade. A borda do campo pulsa nas batidas da música (o BPM e a primeira batida de cada faixa foram medidos). Na fúria, a faixa do chefão toca 8% mais rápida. A música para na pausa e nos anúncios, e o botão de nota musical no menu inicial (ao lado da paleta) liga e desliga a música. O som é silenciado quando o jogo sai da tela (outra aba, outro app ou tela bloqueada).'));
+doc.push(table(['Trilha', 'Faixa (fase / chefão)', 'BPM (fase / chefão)'], [
+  ['Mapa e menus','Neon One','121'],
+  ['SUBÚRBIO','July! / Powermonger','86 / 107'],
+  ['LAN HOUSE','Fully Charged / After Doom','90 / 111'],
+  ['HORA EXTRA','Two and a Half Days / Hidden Path','92 / 113'],
+  ['MADRUGADA','Throwback / The Sequence','96 / 125'],
+  ['CÓDIGO-FONTE','ChromaBob / Kick Flip','100 / 130'],
+  ['VIRAL','Fun Rate / Darkspawn','102 / 131'],
+  ['CENSURA','Macho Variant / Titanium','104 / 135'],
+  ['RESISTÊNCIA','Tabletop / Disco X','106 / 136'],
+  ['TORRE AURUM','You Bleed / Airlock','108 / 140'],
+  ['O SISTEMA','Operation Meh / What is Blue','122 / 154'],
+  ['NEON FIGHTERS','Rock, Horse and Gunpowder (a demo inteira)','184'],
 ], [2300, 5000, 2338]));
-doc.push(P('A curva de tempo sobe rápido nos primeiros capítulos e depois se achata: o capítulo 10 fica em 165 BPM. A partir do capítulo 4 a intensidade cresce pelo arranjo, não pela velocidade.'));
 
 // 9 graphics
 doc.push(H1('9. Gráficos e desempenho'));
@@ -382,7 +381,8 @@ doc.push(table(['Item', 'Detalhe'], [
   ['Fonte', 'Orbitron (Matt McInerney), embutida em www/fonts, licença SIL Open Font License 1.1'],
   ['Textos do jogo', 'Fonte do sistema (Segoe UI, Roboto ou Helvetica)'],
   ['Som do pato', 'Trecho do efeito "Duck Quack sound effect | No Copyright", do canal Creative Commons Club (YouTube), divulgado como livre de direitos'],
-  ['Gráficos, efeitos, o resto dos sons e as músicas', 'Gerados por código no próprio jogo'],
+  ['Gráficos, efeitos e o resto dos sons', 'Gerados por código no próprio jogo'],
+  ['Músicas', 'Faixas chiptune de uma playlist 8-bit de terceiros'],
   ['Inspiração', 'Os quebra-blocos clássicos e a estética neon de Tron'],
 ], [3000, 6638]));
 
@@ -401,7 +401,7 @@ doc.push(table(['Arquivo', 'Responsabilidade'], [
   ['www/js/versus.js', 'Modo 1x1: as duas plataformas, a IA, a faixa de blocos, as vidas e o HUD'],
   ['www/js/levels.js', 'Dados: mecânicas, os 10 capítulos, fases e funções de navegação entre fases'],
   ['www/js/platform.js', 'Formatos, paletas e emblemas; desenho da plataforma, animações e detalhes'],
-  ['www/js/audio.js', 'Sfx (efeitos) e Music (sequenciador), trilhas por capítulo'],
+  ['www/js/audio.js', 'Sfx (efeitos sintetizados) e Music (as faixas de www/music em loop, com o BPM de cada uma)'],
   ['www/js/render.js', 'Utilitários de desenho neon, texto com brilho e sprites'],
   ['www/js/themes.js', 'As 8 cores do jogo'],
   ['server.js', 'Servidor estático para testes (localhost e celular na mesma rede)'],
@@ -411,7 +411,7 @@ doc.push(H2('12.1 Laço do jogo'));
 doc.push(P('A física roda em passo fixo de 120 Hz (com acúmulo de tempo), independente da taxa de quadros; o desenho acontece a cada quadro do navegador. Todo o desenho é feito em coordenadas lógicas de 720 px de largura, escaladas para a resolução real da tela.'));
 doc.push(H2('12.2 Dados salvos (localStorage)'));
 doc.push(table(['Chave', 'Conteúdo'], [
-  ['nb_prog', 'Quantidade de fases concluídas'], ['nb_sbest / nb_scoreV', 'Recorde de pontos de cada fase; versão da escala dos pontos (3 = x10 de novo, na 1.6.1)'], ['nb_bestT / nb_eruns', 'Recorde de tempo no INFINITO; as 10 melhores partidas do aparelho'], ['nb_name / nb_player / nb_queue', 'Apelido, id aleatório do aparelho e partidas esperando envio ao placar online'], ['nb_seen / nb_tutDone', 'Cartões de mecânica, chefão e cápsula já vistos; tutorial concluído'], ['nb_litD', 'Quantos capítulos o mapa já mostrou acesos'], ['nb_stars / nb_starsV', 'Estrelas de cada fase; marca de que as fases já vencidas ganharam 1 estrela (1.16)'], ['nb_secret', 'Fases secretas vencidas'], ['nb_nprog / nb_nbest / nb_nightOn', 'MODO PESADELO: progresso, recordes e se está ligado'], ['nb_daily', 'DESAFIO DO DIA: o dia, o melhor resultado e se já venceu'],
+  ['nb_prog', 'Quantidade de fases concluídas'], ['nb_sbest / nb_scoreV', 'Recorde de pontos de cada fase; versão da escala dos pontos (3 = x10 de novo, na 0.6.1)'], ['nb_bestT / nb_eruns', 'Recorde de tempo no INFINITO; as 10 melhores partidas do aparelho'], ['nb_name / nb_player / nb_queue', 'Apelido, id aleatório do aparelho e partidas esperando envio ao placar online'], ['nb_seen / nb_tutDone', 'Cartões de mecânica, chefão e cápsula já vistos; tutorial concluído'], ['nb_litD', 'Quantos capítulos o mapa já mostrou acesos'], ['nb_stars / nb_starsV', 'Estrelas de cada fase; marca de que as fases já vencidas ganharam 1 estrela (0.16)'], ['nb_secret', 'Fases secretas vencidas'], ['nb_nprog / nb_nbest / nb_nightOn', 'MODO PESADELO: progresso, recordes e se está ligado'], ['nb_daily', 'DESAFIO DO DIA: o dia, o melhor resultado e se já venceu'],
   ['nb_chips / nb_upg / nb_equip / nb_equipP', 'Chips, níveis dos perks, perk ativo e perk passivo equipados'], ['nb_seenShape', 'Último formato liberado que o jogador já viu (aviso !)'], ['nb_layout', 'Versão da numeração das fases (2 = 4 fases por capítulo); serve para converter progresso antigo'], ['nb_coins / nb_owned', 'Moedas e itens comprados'],
   ['nb_plat / nb_color', 'Formato, cores, emblema, disco, rastro, linha tracejada, detalhes; cor do jogo'], ['nb_bonus', 'Fases bônus já jogadas (as próximas partidas soltam menos moedas)'], ['nb_nf / nb_nfBest', 'NEON FIGHTERS liberado; recorde de pontos na demo'], ['nb_vsRec', 'Vitórias e derrotas no modo 1x1'], ['nb_opts / nb_sound / nb_music', 'Opções, gráficos e áudio'],
 ], [3200, 6438]));
@@ -438,7 +438,7 @@ for (const s of ['O NEON FIGHTERS completo, com uma nave para cada breaker.', 'L
 
 const docFile = new Document({
   creator: 'Neon Breaker', title: 'Neon Breaker · Documentação', styles, numbering, features: { updateFields: true },
-  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 1.19.1') }, children: doc }],
+  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 0.20.0') }, children: doc }],
 });
 
 // =====================================================================
@@ -446,10 +446,10 @@ const docFile = new Document({
 // =====================================================================
 const cl = [];
 cl.push(...cover('CHANGELOG', 'Histórico de versões do Neon Breaker', null));
-cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.1 a 0.9 foram alphas; a **1.0** foi o primeiro lançamento oficial e a **1.19.1** é a versão atual. Desde a 1.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 1.11.3 para a 1.12.4).'));
-cl.push(table(['Versão', 'Data', 'Resumo'], VERSIONS.map((x) => [x.v + (x.v.startsWith('0.') ? ' alpha' : ''), x.date, x.title.replace(/^alpha · /, '')]), [1500, 1700, 6438]));
+cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.0.1 a 0.0.9 foram alphas e a **0.0.10** foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x; a **0.20.0** é a versão atual. Desde a 0.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 0.11.3 para a 0.12.4).'));
+cl.push(table(['Versão', 'Data', 'Resumo'], VERSIONS.map((x) => [x.v + (x.title.startsWith('alpha · ') ? ' alpha' : ''), x.date, x.title.replace(/^alpha · /, '')]), [1500, 1700, 6438]));
 for (const x of VERSIONS) {
-  cl.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run('Versão ' + x.v + (x.v.startsWith('0.') ? ' alpha' : ''))] }));
+  cl.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run('Versão ' + x.v + (x.title.startsWith('alpha · ') ? ' alpha' : ''))] }));
   cl.push(P(x.date + '  ·  ' + x.title.replace(/^alpha · /, ''), { run: { color: GREY } }));
   for (const [k, label] of [['added', 'Adicionado'], ['changed', 'Alterado'], ['fixed', 'Corrigido']]) {
     if (!x[k].length) continue;
@@ -463,9 +463,9 @@ const clFile = new Document({
 });
 
 // markdown changelog for GitHub
-let md = '# Changelog\n\nTodas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.\n';
+let md = '# Changelog\n\nTodas as mudanças do **Neon Breaker**. As versões 0.0.1 a 0.0.9 foram alphas e a 0.0.10 foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x.\n';
 for (const x of VERSIONS) {
-  md += `\n## [${x.v}${x.v.startsWith('0.') ? '-alpha' : ''}] · ${x.date} · ${x.title.replace(/^alpha · /, '')}\n`;
+  md += `\n## [${x.v}${x.title.startsWith('alpha · ') ? '-alpha' : ''}] · ${x.date} · ${x.title.replace(/^alpha · /, '')}\n`;
   for (const [k, label] of [['added', 'Adicionado'], ['changed', 'Alterado'], ['fixed', 'Corrigido']]) {
     if (!x[k].length) continue;
     md += `\n### ${label}\n\n` + x[k].map((s) => '- ' + s).join('\n') + '\n';

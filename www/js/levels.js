@@ -30,10 +30,14 @@ export const WORLDS = [
     boss: { type: 'sentinel', name: 'SENTINELA',
       text: 'Acerte o núcleo quando a íris abrir.' },
     stages: [
-      { name: 'QUINTAL', rows: [
+      // written out in full (art: no grown rows): one row more than the grown version had
+      { name: 'QUINTAL', art: true, rows: [
         '..22222..',
         '.1111111.',
         '.1111111.',
+        '.1111111.',
+        '.1111111.',
+        '..11111..',
       ] },
       { name: 'RUA DE TERRA', rows: [
         '...222...',
@@ -43,9 +47,9 @@ export const WORLDS = [
         '..11111..',
       ] },
       { name: 'LAJE', rows: [
-        '...333...',
-        '..22222..',
-        '222222222',
+        '...222...',
+        '..11111..',
+        '211111112',
         '1..1.1..1',
         '1..1.1..1',
       ] },
@@ -63,11 +67,14 @@ export const WORLDS = [
     boss: { type: 'singularity', name: 'SINGULARIDADE',
       text: 'Acerte o núcleo pela abertura do anel.' },
     stages: [
-      { name: 'HORA AVULSA', rows: [
+      { name: 'HORA AVULSA', art: true, rows: [   // the front rows: strong bricks only at the ends
         '..33333..',
         '.2222222.',
         '111111111',
         '..1111...',
+        '111111111',
+        '.2111112.',
+        '..21112..',
       ] },
       { name: 'PING ALTO', rows: [
         '222222222',
@@ -465,13 +472,14 @@ export function districtMechs(w) {
 // More bricks: every stage grows up to 3 rows (8 at most), mirrored from its own pattern
 // below the last row. The new rows are plain bricks of up to 2 hits (no virus, no leak).
 // From chapter 4 on (not with PRESSÃO, where the wall comes down) a stage grows one row more and
-// the single holes of the new rows are filled.
+// the single holes of the new rows are filled. In chapter 1 the new rows are all 1 hit.
 const EXTRA_ROWS = 3, MAX_ROWS = 8;
-function growRows(rows, full = false) {
+function growRows(rows, full = false, soft = false) {
   const out = rows.slice(), n = rows.length, extra = EXTRA_ROWS + (full ? 1 : 0), max = MAX_ROWS + (full ? 1 : 0);
   for (let k = 0; k < extra && out.length < max && n - 2 - k >= 0; k++) {
     // mirrored: a hanging triangle comes back standing and the other way round
     let r = rows[n - 2 - k].replace(/[VL?]/g, '1').replace(/[34]/g, '2').replace(/[\/\\\]\[]/g, (ch) => ({ '/': ']', '\\': '[', ']': '/', '[': '\\' })[ch]);
+    if (soft) r = r.replace(/2/g, '1');
     if (full) r = r.replace(/(?<=[1-4BE])\.(?=[1-4BE])/g, '1');
     out.push(r);
   }
@@ -485,7 +493,7 @@ export function getStage(i) {
   const st = world.stages[s];
   const mech = st.mech === undefined ? world.mech : st.mech;
   const mechs = stageMechs(world, st);
-  return { w, s, world, mech, mechs, rows: st.art ? st.rows : growRows(st.rows, w >= 3 && !mechs.includes('descent')), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
+  return { w, s, world, mech, mechs, rows: st.art ? st.rows : growRows(st.rows, w >= 3 && !mechs.includes('descent'), w === 0), wells: st.wells, orbit: st.orbit, portals: st.portals, bars: st.bars, beams: st.beams, pool: st.pool, name: st.name };
 }
 // the shaped bricks a stage uses (their intro cards)
 export const SHAPE_CH = { '/': 'tri', '\\': 'tri', '[': 'tri', ']': 'tri' };

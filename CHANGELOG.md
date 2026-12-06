@@ -1,15 +1,43 @@
 # Changelog
 
-Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.0 foi o primeiro lançamento oficial.
+Todas as mudanças do **Neon Breaker**. As versões 0.0.1 a 0.0.9 foram alphas e a 0.0.10 foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x.
 
-## [1.19.1] · 05/12/2026 · Efeitos mais altos
+## [0.20.0] · 05/12/2026 · Trilha sonora nova
+
+### Adicionado
+
+- Trilha sonora nova: 22 músicas 8-bit no lugar das feitas por código. O menu tem a sua, cada capítulo e cada chefão têm a deles, e elas ficam mais rápidas conforme o jogo avança. A demo do NEON FIGHTERS inteira toca a mais rápida de todas.
+- O brilho da borda pulsa junto com as batidas da música, em todos os capítulos.
+- Botão para ligar e desligar a música no menu inicial, ao lado do botão de cor.
+- Fim da história: 3 s depois do "qua.", um ganso branco entra pulando, chega no breaker e, num clarão, os dois viram a nave do NEON FIGHTERS com as suas cores. Ao tocar em CONTINUAR, a nave dá uma abaixadinha e sai voando até sumir da tela, e aí começa a demo.
+- O ACIONISTA: o laser dos olhos agora trava o breaker por meio segundo (com faíscas e o aviso TRAVADO).
+- No PC, ESC (ou P) pausa e despausa a demo do NEON FIGHTERS e o 1x1.
+
+### Alterado
+
+- As músicas tocam em loop, param na pausa e nos anúncios, e ao trocar de tela a próxima começa na hora.
+- Chips: 1 a cada 2 blocos (era 1 por bloco), 3 por acerto no chefão (era 5) e 45 por chefão derrotado (era 60); a fase continua dando 10. Os perks ficaram 35% mais caros.
+- MORTE SÚBITA: começa mais cedo, o disco vai acelerando com o tempo e cada acerto explode os blocos vizinhos.
+- Cápsulas: cada cápsula boa seguida aumenta um pouco a chance da próxima ser ruim, e uma ruim zera essa conta.
+- PESADELO: 1 ? a menos em cada fase. No INFINITO, mais fileiras trazem ?, e no 1x1 cada leva tem 5 ?.
+- Capítulo 1 mais leve: a 1-1 QUINTAL ganhou uma fileira, as fileiras de baixo da 1-1, 1-3 e 1-4 têm 1 de vida, e a 1-3 LAJE não tem mais blocos de 3 vidas. Na 2-1 HORA AVULSA, as fileiras da frente só têm blocos fortes nas pontas.
+- Breakers: o segundo tracejado saiu; fica só o tracejado do meio.
+- O ACIONISTA foge mais devagar no fim da luta, e dá para ver ele correndo com a maleta.
+- CRÉDITOS: as músicas agora são faixas chiptune de uma playlist 8-bit de terceiros.
+- A numeração das versões mudou: como o jogo ainda não foi lançado oficialmente, tudo virou 0.x.x (a 1.19.1 virou 0.19.1).
+
+### Corrigido
+
+- Na pausa do 1x1 e do NEON FIGHTERS durante a abertura, o título não aparece mais por trás dos botões.
+
+## [0.19.1] · 05/12/2026 · Efeitos mais altos
 
 ### Alterado
 
 - Os efeitos sonoros novos estavam baixos demais e sumiam por baixo da música. Agora eles têm mais volume, e a música ficou um pouco mais baixa.
 - No 1x1, o som do bloco é o mesmo da campanha: a nota sobe a cada bloco que o disco acerta antes de voltar a uma plataforma.
 
-## [1.19.0] · 05/12/2026 · Morte súbita e sons novos
+## [0.19.0] · 05/12/2026 · Morte súbita e sons novos
 
 ### Adicionado
 
@@ -29,7 +57,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - No modo PESADELO, o chefe vinha só com metade da vida.
 - No app, a música tocava por baixo do anúncio.
 
-## [1.18.1] · 04/12/2026 · Tela cheia e som de vidro
+## [0.18.1] · 04/12/2026 · Tela cheia e som de vidro
 
 ### Adicionado
 
@@ -40,7 +68,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O app agora ocupa a tela inteira: os botões de navegação do Android e a barra de cima somem durante o jogo e voltam por um instante com um deslize da borda.
 - Som novo do disco batendo no bloco: no lugar do bipe curto e áspero, um toque macio de vidro neon, que continua subindo de nota no combo.
 
-## [1.18.0] · 03/12/2026 · O calendário do desafio
+## [0.18.0] · 03/12/2026 · O calendário do desafio
 
 ### Adicionado
 
@@ -54,13 +82,13 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - RESETAR PROGRESSO agora também apaga as estrelas, as fases secretas, o desafio do dia e o modo pesadelo.
 
-## [1.17.1] · 03/12/2026 · A laje
+## [0.17.1] · 03/12/2026 · A laje
 
 ### Alterado
 
 - A fase 1-3 (LAJE) foi redesenhada: caixa d'água em cima, a laje inteira, colunas embaixo e outra laje. Antes ela era um zigue-zague quase igual ao da 1-2.
 
-## [1.17.0] · 03/12/2026 · Blocos com função
+## [0.17.0] · 03/12/2026 · Blocos com função
 
 ### Adicionado
 
@@ -87,7 +115,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Algumas fases secretas tinham buracos no lugar de blocos antigos; agora eles são blocos normais e hexágonos.
 - Na pausa, o aviso do VOLTAR e do RECOMEÇAR não passa mais por cima dos botões dos perks.
 
-## [1.16.0] · 01/12/2026 · Estrelas, segredos e pesadelos
+## [0.16.0] · 01/12/2026 · Estrelas, segredos e pesadelos
 
 ### Adicionado
 
@@ -106,7 +134,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - A partir do capítulo 4, as fases têm uma fileira a mais e menos buracos.
 - PERFURAR já aparece desde o capítulo 1.
 
-## [1.15.2] · 01/12/2026 · O CENSOR e as moedas
+## [0.15.2] · 01/12/2026 · O CENSOR e as moedas
 
 ### Alterado
 
@@ -117,7 +145,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Nos chefões que infectam blocos, o bloco ? não fica mais com um vírus por cima: o vírus não pega no ? e o ? não pula para bloco infectado.
 
-## [1.15.1] · 30/11/2026 · Blocos no lugar
+## [0.15.1] · 30/11/2026 · Blocos no lugar
 
 ### Corrigido
 
@@ -125,7 +153,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O chefão A PATENTE chamava a fileira de escudos em cima da faixa de blocos quando a torre afundava.
 - As velas do O ACIONISTA viravam blocos fora da grade, meio por cima dos outros.
 
-## [1.15.0] · 30/11/2026 · O app Android
+## [0.15.0] · 30/11/2026 · O app Android
 
 ### Adicionado
 
@@ -139,7 +167,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - No app da loja não existe MODO DEV.
 - Os anúncios do app passam a ser os reais, da conta AdMob do jogo.
 
-## [1.14.0] · 30/11/2026 · Neon Breaker em 8 idiomas
+## [0.14.0] · 30/11/2026 · Neon Breaker em 8 idiomas
 
 ### Adicionado
 
@@ -152,7 +180,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - CRÉDITOS: a tela rola e o texto some atrás do VOLTAR; os botões do GitHub e do Instagram ficam embaixo do texto.
 
-## [1.13.2] · 30/11/2026 · Corações de volta e rastro uniforme
+## [0.13.2] · 30/11/2026 · Corações de volta e rastro uniforme
 
 ### Adicionado
 
@@ -167,7 +195,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O raio do RELÂMPAGO que dava o golpe final no chefão não fica mais congelado atrás da tela CONCLUÍDO.
 - O rastro do disco some por igual em qualquer caminho: uma reta longa não fica mais com um tom só, e as curvas (perto da gravidade e da SINGULARIDADE) não formam mais bolinhas.
 
-## [1.13.1] · 27/11/2026 · Blocos maiores e fases mais cheias
+## [0.13.1] · 27/11/2026 · Blocos maiores e fases mais cheias
 
 ### Adicionado
 
@@ -198,7 +226,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Mapa: o letreiro de um capítulo não fica mais em cima de uma fase, de um bônus, do INFINITO ou do nome de um chefão (o CENSURADO cobria a 7-1).
 - Mapa: a linha acesa do caminho começa no prédio do topo, de onde a rua entra no mapa, e não mais no meio da rua antes da 1-1.
 
-## [1.13.0] · 26/11/2026 · Blocos com ?: as cápsulas saem só deles
+## [0.13.0] · 26/11/2026 · Blocos com ?: as cápsulas saem só deles
 
 ### Adicionado
 
@@ -228,7 +256,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - BREAKERS: as bolinhas embaixo do nome seguem a ordem das setas, então a SISTEMA aparece em primeiro nas CORES; no RASTRO a ordem é PADRÃO, FAÍSCAS, PRISMA, PALETA, HÉLICE DUPLA, ECO e, por último, DESLIGADO.
 - Os rastros PADRÃO, PRISMA e PALETA ficavam fracos com o brilho neon desligado ou baixo: agora ficam mais grossos e fortes nesse caso.
 
-## [1.12.4] · 23/11/2026 · OPÇÕES em lista e cápsulas com ícone no 1x1
+## [0.12.4] · 23/11/2026 · OPÇÕES em lista e cápsulas com ícone no 1x1
 
 ### Adicionado
 
@@ -236,7 +264,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 ### Alterado
 
-- A numeração das versões foi corrigida daqui para frente: o segundo número muda quando entra algo grande e novo (modo, chefão, capítulo) e o terceiro nos ajustes. Recontando desde a 1.9, a 1.11.3 seria a 1.12.3, por isso esta versão é a 1.12.4.
+- A numeração das versões foi corrigida daqui para frente: o segundo número muda quando entra algo grande e novo (modo, chefão, capítulo) e o terceiro nos ajustes. Recontando desde a 0.9, a 0.11.3 seria a 0.12.3, por isso esta versão é a 0.12.4.
 - OPÇÕES em lista, uma linha embaixo da outra, com o ícone à esquerda do nome: EFEITOS, MÚSICA e VIBRAÇÃO têm um switch à direita; SENSIBILIDADE, QUALIDADE e NEON mostram o valor entre as setas ‹ ›; TUTORIAL e CRÉDITOS têm uma seta ›. SENSIBILIDADE, QUALIDADE, NEON e o modo dev ganharam ícones.
 - O botão OPÇÕES do menu inicial voltou para a cor do tema, um pouco esmaecida.
 - 1x1: as cápsulas mostram um ícone no lugar do nome, como as da campanha (MAIOR, MENOR, VELOZ, ESCUDO, +1 DISCO e INVERTE).
@@ -245,7 +273,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - 1x1: as plataformas não atravessam mais a borda do campo, nem quando crescem encostadas na parede.
 
-## [1.11.3] · 23/11/2026 · Todos os menus no estilo do menu inicial
+## [0.11.3] · 23/11/2026 · Todos os menus no estilo do menu inicial
 
 ### Alterado
 
@@ -254,7 +282,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O sino (NOVIDADES) e o troféu (PLACAR) saíram do menu inicial. O placar do INFINITO continua no fim de jogo do INFINITO.
 - A cor do tema saiu das OPÇÕES e virou um ícone redondo de paleta no canto superior direito do menu inicial. As OPÇÕES ficaram com EFEITOS, MÚSICA, VIBRAÇÃO, TUTORIAL e CRÉDITOS, também em retângulos.
 
-## [1.11.2] · 23/11/2026 · Bipe da contagem no 1x1 e ícone do MINI DISCO
+## [0.11.2] · 23/11/2026 · Bipe da contagem no 1x1 e ícone do MINI DISCO
 
 ### Alterado
 
@@ -264,20 +292,20 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Menu inicial em lista: botões retangulares um embaixo do outro, cada um com o ícone em cima e o nome embaixo: JOGAR (um pouco maior), BREAKERS, 1x1 e OPÇÕES, este numa cor fixa (branco acinzentado) que não muda com o tema. A engrenagem saiu do canto; o troféu e o sino continuaram em cima.
 - 1x1: o mesmo tempo para lançar dos dois lados. Quem está embaixo também tem 6 s para soltar o dedo; depois disso o disco sai sozinho, como já era com o jogador de cima no modo 2 jogadores. Vale também contra a IA.
 
-## [1.11.1] · 21/11/2026 · O disco da campanha no 1x1 e o INFINITO depois da 2-1
+## [0.11.1] · 21/11/2026 · O disco da campanha no 1x1 e o INFINITO depois da 2-1
 
 ### Alterado
 
 - 1x1 com o disco e o rastro do resto do jogo: os discos usam o desenho e o rastro escolhidos no BREAKERS, com os mesmos efeitos de batida da campanha (a luz na plataforma, as faíscas, os blocos se desfazendo em quadradinhos e os anéis). Cada disco continua na cor de quem tocou nele por último.
 - Mapa: a rua do INFINITO agora sai depois da fase 2-1, e não logo depois do SENTINELA, para combinar com o caminho. O INFINITO é liberado ao vencer a 2-1.
 
-## [1.11.0] · 21/11/2026 · 1x1 com 2 jogadores no mesmo celular
+## [0.11.0] · 21/11/2026 · 1x1 com 2 jogadores no mesmo celular
 
 ### Adicionado
 
 - 1x1 com 2 jogadores: ao tocar no 1x1 no mapa, o jogador escolhe CONTRA A IA ou 2 JOGADORES. Com 2 jogadores, o celular fica deitado entre os dois e cada um arrasta na sua metade da tela; os dois podem mexer ao mesmo tempo, e cada um solta o dedo para lançar o seu disco. Os textos de quem está em cima (cápsulas, -1 VIDA, SOLTE PARA LANÇAR e quem venceu) aparecem virados para ele. No HUD os lados viram J1 (embaixo) e J2 (em cima). As partidas de 2 jogadores não contam nas vitórias e derrotas contra a IA.
 
-## [1.10.1] · 21/11/2026 · 1x1 com o visual da campanha
+## [0.10.1] · 21/11/2026 · 1x1 com o visual da campanha
 
 ### Adicionado
 
@@ -291,7 +319,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - A cápsula VELOZ deixava o disco rápido nas duas direções. Agora ele só fica mais rápido indo para o lado do adversário; voltando de um bloco ou do escudo, retoma a velocidade normal.
 
-## [1.10.0] · 21/11/2026 · 1x1 com dois discos e cápsulas
+## [0.10.0] · 21/11/2026 · 1x1 com dois discos e cápsulas
 
 ### Adicionado
 
@@ -302,13 +330,13 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - No 1x1, os discos começam mais lentos (500) e chegam no máximo a 740, para dar tempo de cuidar dos dois. A IA acompanha o próprio disco depois de rebater e reage mais rápido quando ele volta dos blocos.
 
-## [1.9.9] · 21/11/2026 · Uma IA mais humana no 1x1
+## [0.9.9] · 21/11/2026 · Uma IA mais humana no 1x1
 
 ### Alterado
 
 - A IA do 1x1 joga como uma pessoa: demora um pouco para reagir depois da sua rebatida (às vezes demora mais), acelera e freia em vez de deslizar reto, passa um pouco do ponto e corrige, e só acerta a leitura conforme o disco chega perto. De vez em quando ela vai para o lado errado quando o disco vai bater na parede, e erra mais com o disco rápido e em ângulo fechado. Com o disco longe, ela volta para o meio sem pressa. Ficou mais fácil de ganhar: nos testes, um jogador médio passou a vencer cerca de 6 em cada 10 partidas (antes eram 3 ou 4).
 
-## [1.9.8] · 21/11/2026 · Os modos no mapa, blocos que apagam a cada batida
+## [0.9.8] · 21/11/2026 · Os modos no mapa, blocos que apagam a cada batida
 
 ### Adicionado
 
@@ -320,7 +348,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Tutorial: o primeiro cartão, que aparece sozinho, mostra só CONTINUAR. A partir do segundo aparecem as setas ‹ › e PULAR TUTORIAL.
 - NEON FIGHTERS: tocar na tela leva a nave até o dedo (um pouco acima dele), e depois ela segue o arrasto. No PC, a nave segue o mouse sem precisar segurar o clique.
 
-## [1.9.7] · 19/11/2026 · Modo 1x1 contra a IA e os mega lasers do ACIONISTA
+## [0.9.7] · 19/11/2026 · Modo 1x1 contra a IA e os mega lasers do ACIONISTA
 
 ### Adicionado
 
@@ -339,7 +367,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O pisca-pisca dos capítulos no mapa quase não aparecia. Agora o neon pisca de verdade, com um clarão e um estalo.
 - A ponta da mesa do ACIONISTA passava da moldura do campo quando ele ia para o canto.
 
-## [1.9.6] · 16/11/2026 · Menus com ícones, créditos com os chefões e INFINITO mais justo
+## [0.9.6] · 16/11/2026 · Menus com ícones, créditos com os chefões e INFINITO mais justo
 
 ### Adicionado
 
@@ -362,7 +390,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Com o disco esperando na plataforma, os blocos continuavam descendo e passavam da linha sem tirar vida. Agora eles esperam o lançamento (INFINITO e fases com PRESSÃO).
 - Depois de resetar o progresso, o mapa não fazia de novo a animação de neon dos capítulos que já tinham acendido antes. Agora o reset zera isso também.
 
-## [1.9.5] · 16/11/2026 · PERFURAR na medida e a torre no lugar
+## [0.9.5] · 16/11/2026 · PERFURAR na medida e a torre no lugar
 
 ### Alterado
 
@@ -372,7 +400,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - No mapa, a torre do capítulo 10 aparecia por cima de um dos prédios da frente. Agora ela é desenhada na ordem certa, e os prédios logo à frente ficam mais baixos para mostrar a base.
 
-## [1.9.4] · 16/11/2026 · O ACIONISTA, o chefão final atrás da mesa
+## [0.9.4] · 16/11/2026 · O ACIONISTA, o chefão final atrás da mesa
 
 ### Adicionado
 
@@ -385,7 +413,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O capítulo 10 continua se chamando O SISTEMA; o chefão agora é O ACIONISTA.
 - A barra BAIXANDO ATUALIZAÇÃO ganhou um fundo escuro, para dar para ler por cima do chefão.
 
-## [1.9.3] · 16/11/2026 · Pendências: fonte embutida, documentação nova e moedas do final
+## [0.9.3] · 16/11/2026 · Pendências: fonte embutida, documentação nova e moedas do final
 
 ### Adicionado
 
@@ -400,7 +428,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Depois do chefão final, as moedas entravam na conta, mas a tela de dobrar com anúncio não aparecia. Agora ela aparece (DERROTADO) antes do falso travamento.
 
-## [1.9.2] · 16/11/2026 · O SISTEMA do mercado financeiro
+## [0.9.2] · 16/11/2026 · O SISTEMA do mercado financeiro
 
 ### Adicionado
 
@@ -411,14 +439,14 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O SISTEMA virou um executivo do mercado financeiro: terno com ombros e lapelas, gravata torta e cifrões no lugar das pupilas. Os balões têm frases de mercado (COMPRE!, O MERCADO SE AUTORREGULA, LUCRO RECORDE, RISCO ZERO; na fúria, VENDAM TUDO!, CIRCUIT BREAKER!...), em duas linhas quando são longas. Eles caem como velas de gráfico antes de virar blocos, e os lasers dos olhos voam em zigue-zague, como uma linha de gráfico.
 - Fase bônus BARRICADA: só blocos simples, de uma batida, sem as muralhas.
 
-## [1.9.1] · 16/11/2026 · BARRICADA perfurante e mapa que lembra a posição
+## [0.9.1] · 16/11/2026 · BARRICADA perfurante e mapa que lembra a posição
 
 ### Alterado
 
 - Fase bônus BARRICADA: em vez da explosão que corria pela fileira a cada duas batidas, o disco fica com PERFURAR a fase inteira e atravessa todos os blocos (e as muralhas).
 - Mapa: guarda a posição da tela, também depois de fechar o jogo. Ao voltar de uma fase, ele abre no capítulo da fase jogada; só vai para a fase mais avançada quando uma fase nova é liberada.
 
-## [1.9] · 16/11/2026 · O jogo completo: capítulo 10, o chefão final e o NEON FIGHTERS
+## [0.9] · 16/11/2026 · O jogo completo: capítulo 10, o chefão final e o NEON FIGHTERS
 
 ### Adicionado
 
@@ -437,7 +465,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - INFINITO: O SISTEMA entra no rodízio dos chefões, depois do CONSELHO.
 - O SUPERVISOR (capítulo 3) ficou com a pirâmide só para ele.
 
-## [1.8.3] · 13/11/2026 · Fases bônus de pinball e modo dev compacto
+## [0.8.3] · 13/11/2026 · Fases bônus de pinball e modo dev compacto
 
 ### Adicionado
 
@@ -461,7 +489,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - O brilho de carga do MEGA LASER começava já meio aceso.
 - Modo dev: "Limpar blocos" contava o bloco do VAZAMENTO e deixava a contagem de blocos errada.
 
-## [1.8.2] · 13/11/2026 · Fases bônus de verdade e INFINITO sem empurrão
+## [0.8.2] · 13/11/2026 · Fases bônus de verdade e INFINITO sem empurrão
 
 ### Adicionado
 
@@ -482,7 +510,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Os portões dos capítulos caíam nas esquinas e ficavam ao longo da rua. Agora a rua tem um trecho reto entre o chefão e o capítulo seguinte e o portão atravessa esse trecho; a torre do SISTEMA ficou mais longe do último portão.
 
-## [1.8.1] · 13/11/2026 · Capítulos, mapa em retas e menus mais leves
+## [0.8.1] · 13/11/2026 · Capítulos, mapa em retas e menus mais leves
 
 ### Adicionado
 
@@ -503,7 +531,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - A bolinha do ícone do GUIA era branca; agora é da cor do tema.
 
-## [1.8] · 13/11/2026 · Cidade nova, fases bônus e ícones
+## [0.8] · 13/11/2026 · Cidade nova, fases bônus e ícones
 
 ### Adicionado
 
@@ -531,7 +559,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Uma partida do INFINITO podia entrar duas vezes no PLACAR quando a vida acabava duas vezes no mesmo instante.
 - No INFINITO, o SENTINELA nunca aparecia como chefão (quando era sorteado, a luta não começava).
 
-## [1.7.2] · 12/11/2026 · GUIA na pausa e mapa com foco
+## [0.7.2] · 12/11/2026 · GUIA na pausa e mapa com foco
 
 ### Adicionado
 
@@ -545,7 +573,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - PERFURAR no INFINITO: 4 s e no máximo 10 blocos (na campanha continua 8 s).
 - Mapa: os distritos liberados voltaram a ficar acesos; o que está no meio da tela fica em destaque, com a rua mais forte, e os outros um pouco apagados. Os fechados continuam escuros e o distrito novo continua acendendo.
 
-## [1.7.1] · 12/11/2026 · Correções do INFINITO e da PRESSÃO
+## [0.7.1] · 12/11/2026 · Correções do INFINITO e da PRESSÃO
 
 ### Corrigido
 
@@ -553,7 +581,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Com a PRESSÃO, a MURALHA e o bloco da gota do VAZAMENTO chegavam à linha de alerta e tiravam vida sem ter como quebrá-los (no INFINITO, para sempre; na campanha, nas fases 3-3, 3-4, 4-3, 5-3 e 6-4). Agora eles se desfazem ao chegar na linha.
 - O bloco da REAÇÃO ganhou o X que o cartão da mecânica descreve.
 
-## [1.7] · 12/11/2026 · Tutoriais animados, mapa aceso e INFINITO revisto
+## [0.7] · 12/11/2026 · Tutoriais animados, mapa aceso e INFINITO revisto
 
 ### Adicionado
 
@@ -574,15 +602,15 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Quando a barra de status do celular aparecia ou sumia no meio da fase, a moldura mudava de lugar e os blocos não: a primeira fileira encostava na borda.
 - A caixa de alguns distritos no mapa (4, 6 e 8) ficava em cima das fases.
 
-## [1.6.1] · 12/11/2026 · Pontos x10, botões limpos e bola de demolição
+## [0.6.1] · 12/11/2026 · Pontos x10, botões limpos e bola de demolição
 
 ### Alterado
 
-- Os pontos voltaram à escala antiga (x10); os recordes das fases salvos na 1.6 foram convertidos.
+- Os pontos voltaram à escala antiga (x10); os recordes das fases salvos na 0.6 foram convertidos.
 - Os risquinhos soltos em volta dos botões saíram.
 - Anúncio de teste do QUEBRABLOCO: uma bola de demolição presa num guindaste balança e abre um buraco no muro de tijolos.
 
-## [1.6] · 11/11/2026 · Modo INFINITO, VAZAMENTO e cápsulas revistas
+## [0.6] · 11/11/2026 · Modo INFINITO, VAZAMENTO e cápsulas revistas
 
 ### Adicionado
 
@@ -599,7 +627,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - A pontuação da campanha voltou a ser por fase.
 - O ! de novidade ficou menor e sem brilho.
 
-## [1.5] · 10/11/2026 · Menu com ícones, placar e modo dev novo
+## [0.5] · 10/11/2026 · Menu com ícones, placar e modo dev novo
 
 ### Adicionado
 
@@ -617,7 +645,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - ONDA DE CHOQUE mais fraca: sai de onde a plataforma estava e não acompanha o dedo, acerta 4, 6 ou 8 blocos (eram 6, 8 e 10) e só desvia o disco perto da plataforma.
 - Anúncio de teste do QUEBRABLOCO com cara de obra: faixas zebradas, muro de tijolos e escavadeira.
 
-## [1.4] · 10/11/2026 · Distritos 8 e 9, anúncios e preços novos
+## [0.4] · 10/11/2026 · Distritos 8 e 9, anúncios e preços novos
 
 ### Adicionado
 
@@ -640,13 +668,13 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - O disco podia ficar preso pulando entre portais alinhados (por exemplo, na fase 5-2 GOTO). Agora, no 3º pulo seguido sem bater em nada, ele sai um pouco de lado.
 
-## [1.3.1] · 10/11/2026 · MEGA LASER com a plataforma travada
+## [0.3.1] · 10/11/2026 · MEGA LASER com a plataforma travada
 
 ### Alterado
 
 - MEGA LASER: a plataforma fica travada enquanto o perk carrega e dispara, e o feixe não varre mais a tela inteira.
 
-## [1.3] · 10/11/2026 · Distritos 6 e 7, cápsulas por distrito e ícone
+## [0.3] · 10/11/2026 · Distritos 6 e 7, cápsulas por distrito e ícone
 
 ### Adicionado
 
@@ -670,7 +698,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Vencer um chefão com míssil, laser ou perk tirava uma vida; na última vida, o jogo ia para FIM DE JOGO sem a história e sem o botão PRÓXIMO DISTRITO.
 - MEGA LASER e ONDA DE CHOQUE acertavam blocos da mecânica FASE quando estavam fora de fase.
 
-## [1.2.1] · 09/11/2026 · Revisão e limpeza do código
+## [0.2.1] · 09/11/2026 · Revisão e limpeza do código
 
 ### Alterado
 
@@ -678,7 +706,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Removidos do repositório um PDF antigo da documentação e uma captura de tela sem uso.
 - Documentação e diagramas atualizados com os perks ativos e passivos.
 
-## [1.2] · 06/11/2026 · BREAKERS, perks ativos e passivos e novidades
+## [0.2] · 06/11/2026 · BREAKERS, perks ativos e passivos e novidades
 
 ### Adicionado
 
@@ -704,7 +732,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Modo dev: o formato escolhido voltava ao padrão ao abrir o jogo com DESBLOQUEAR TUDO.
 - Laser e míssil acertavam blocos da mecânica FASE quando estavam fora de fase.
 
-## [1.1] · 05/11/2026 · História, árvore de poderes e novos formatos
+## [0.1] · 05/11/2026 · História, árvore de poderes e novos formatos
 
 ### Adicionado
 
@@ -730,7 +758,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - O áudio continuava tocando com o jogo fora da tela (tela bloqueada, outro app ou outra aba).
 
-## [1.0] · 04/11/2026 · Lançamento oficial
+## [0.0.10] · 04/11/2026 · Primeira versão completa
 
 ### Adicionado
 
@@ -760,7 +788,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Resetar o progresso agora também zera chips, moedas, poderes e itens comprados.
 - O botão MODO DEV saiu das opções (só aparece para desligar, quando ativo).
 
-## [0.9-alpha] · 04/11/2026 · Toque, animações e fantasma
+## [0.0.9-alpha] · 04/11/2026 · Toque, animações e fantasma
 
 ### Adicionado
 
@@ -774,7 +802,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Tutorial reescrito com uma frase curta por cartão.
 - FANTASMA: o disco também some ao se aproximar dos blocos e reaparece ao voltar para o jogador.
 
-## [0.8-alpha] · 04/11/2026 · Desempenho, gráficos e menu PLATAFORMA
+## [0.0.8-alpha] · 04/11/2026 · Desempenho, gráficos e menu PLATAFORMA
 
 ### Adicionado
 
@@ -799,7 +827,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Brilho excessivo e travamentos no celular.
 
-## [0.7-alpha] · 04/11/2026 · Evolução da plataforma e a história dos distritos
+## [0.0.7-alpha] · 04/11/2026 · Evolução da plataforma e a história dos distritos
 
 ### Adicionado
 
@@ -813,7 +841,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - “Bairro” passou a se chamar “distrito” em todo o jogo.
 
-## [0.6-alpha] · 04/11/2026 · Cidade isométrica e O SISTEMA
+## [0.0.6-alpha] · 04/11/2026 · Cidade isométrica e O SISTEMA
 
 ### Adicionado
 
@@ -832,7 +860,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Nomes de distrito sobrepostos às linhas do mapa.
 
-## [0.5-alpha] · 04/11/2026 · Ajustes de poderes e cidade cibernética
+## [0.0.5-alpha] · 04/11/2026 · Ajustes de poderes e cidade cibernética
 
 ### Adicionado
 
@@ -847,7 +875,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - PLATAFORMA + e − acumulam até 4 níveis e às vezes caem em dobro.
 - Chefões mais fáceis, com mais blocos comuns na arena e mais chance de laser e míssil.
 
-## [0.4-alpha] · 04/11/2026 · Mundos, chefões e poderes
+## [0.0.4-alpha] · 04/11/2026 · Mundos, chefões e poderes
 
 ### Adicionado
 
@@ -862,7 +890,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 
 - Mais chance de cair poderes.
 
-## [0.3-alpha] · 04/11/2026 · Tutorial, personalização e modo dev
+## [0.0.3-alpha] · 04/11/2026 · Tutorial, personalização e modo dev
 
 ### Adicionado
 
@@ -876,7 +904,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Borda do campo pulsa quando o disco bate.
 - Plataformas redesenhadas.
 
-## [0.2-alpha] · 04/11/2026 · Estilo Tron
+## [0.0.2-alpha] · 04/11/2026 · Estilo Tron
 
 ### Adicionado
 
@@ -889,7 +917,7 @@ Todas as mudanças do **Neon Breaker**. As versões 0.1 a 0.9 foram alphas; a 1.
 - Visual com uma cor só e borda de cantos arredondados ao redor do campo.
 - Disco maior e rastro reto mais longo.
 
-## [0.1-alpha] · 04/11/2026 · Protótipo
+## [0.0.1-alpha] · 04/11/2026 · Protótipo
 
 ### Adicionado
 

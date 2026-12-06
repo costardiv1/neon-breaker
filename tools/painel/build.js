@@ -9,13 +9,13 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '
 // things that live outside the repo files; update at each release
 const STATUS = [
   { k: 'Site', v: 'Publicado na versão atual', ok: true },
-  { k: 'Play Store (teste fechado Alpha)', v: '1.19.1 (11901) enviada para análise (05/12/2026); a 1.19.0 segue publicada, e o atualizador automático funcionou', ok: false },
-  { k: 'Testadores', v: '16 na lista do Play Console (05/12/2026); para abrir a loja a todos, o Google pede 12 por 14 dias seguidos', ok: false },
+  { k: 'Play Store (teste fechado Alpha)', v: '0.19.1 (11901) publicada no teste fechado (05/12/2026)', ok: true },
+  { k: 'Testadores', v: '16 na lista; o Play Console já marca 12 ou mais aceitos (05/12/2026). Falta manter 12 por 14 dias seguidos para pedir a produção', ok: true },
   { k: 'Placar online', v: 'Espera o Supabase ser ligado', ok: false },
 ];
 
 // closed-test testers opted in (Play Console dashboard) and the 12 Google asks for production access
-const TESTERS = { n: 8, goal: 12, when: '04/12/2026' };
+const TESTERS = { n: 12, goal: 12, when: '05/12/2026' };   // the console only says "12 or more"
 
 const changelog = require(path.join(ROOT, 'tools/docs/changelog_data.js'));
 const themes = [...rd('www/js/themes.js').matchAll(/name: '([^']+)',\s*c: '(#[0-9a-f]{6})'/gi)].map((m) => ({ n: m[1], c: m[2] }));
@@ -63,7 +63,33 @@ const cumul = Object.keys(byDay).sort((a, b) => parseDate(a) - parseDate(b)).map
 const perVersion = versions.slice(-24).map((v) => ({ v: v.v, t: v.title, a: v.added.length, c: v.changed.length, f: v.fixed.length }));
 const totals = versions.reduce((s, v) => ({ a: s.a + v.added.length, c: s.c + v.changed.length, f: s.f + v.fixed.length }), { a: 0, c: 0, f: 0 });
 
-const DATA = { STATUS, TESTERS, themes, curVer, goals, suggestions, ideas, ck: ck.slice(0, 12), pendingRecent, testsDone, testsPending, cumul, perVersion, totals, devDays, nVersions: versions.length, built: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), recent: changelog.slice(0, 8) };
+// ---- the game itself (aba O JOGO), read from the game's code ----
+const { execFileSync } = require('child_process');
+const lv = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e',
+  "import { WORLDS, MECHS, BONUS } from './www/js/levels.js'; console.log(JSON.stringify({ WORLDS, MECHS, BONUS }));"],
+  { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+const gsrc = rd('www/js/game.js'), asrc = rd('www/js/audio.js'), vsrc = rd('www/js/versus.js');
+const block = (src, name) => src.slice(src.indexOf(name), src.indexOf('};', src.indexOf(name)));
+const powers = [...block(gsrc, 'export const POWERS').matchAll(/(\w+):\s*\{ good: (true|false),\s*d: (\d+),[^}]*label: '([^']+)', tip: '([^']+)'/g)]
+  .map((m) => ({ k: m[1], good: m[2] === 'true', d: +m[3], label: m[4], tip: m[5] }));
+const perks = (name) => [...block(gsrc, name).matchAll(/(\w+):\s*\{ name: '([^']+)', desc: '([^']+)', lv: \[([^\]]*)\]/g)]
+  .map((m) => ({ name: m[2], desc: m[3], lv: m[4].replace(/'/g, '').split(', ') }));
+const vsCaps = [...block(vsrc, 'export const VS_CAPS').matchAll(/(\w+): \{ name: '([^']+)', text: \['([^']+)', '([^']+)'\]/g)]
+  .map((m) => ({ name: m[2], me: m[3], ai: m[4] }));
+const songs = Object.fromEntries([...asrc.matchAll(/(\w+):\s*\{ bpm: ([\d.]+),\s*off: [\d.]+ \},\s*\/\/ (.+)/g)].map((m) => [m[1], { name: m[3].trim(), bpm: Math.round(+m[2]) }]));
+const GAME = {
+  chapters: lv.WORLDS.map((w, i) => ({
+    n: i + 1, name: w.name, mech: w.mech ? lv.MECHS[w.mech] : null, boss: w.boss,
+    stages: w.stages.map((s) => s.name), song: songs[w.music], bossSong: songs[w.bossMusic],
+    caps: powers.filter((p) => p.d === i + 1).map((p) => p.label),
+    bonus: lv.BONUS.filter((b) => b.w === i).map((b) => b.name),
+  })),
+  powers, vsCaps, active: perks('export const ABILITIES'), passive: perks('export const PASSIVES'),
+  menuSong: songs.map, fighters: [songs.fighters],
+};
+
+const testVer = (fs.readFileSync(path.join(ROOT, 'www/js/main.js'), 'utf8').match(/export const VERSION = '([^']+)'/) || [])[1] || '';   // the version on the test server
+const DATA = { GAME, STATUS, TESTERS, themes, curVer, testVer, goals, suggestions, ideas, ck: ck.slice(0, 12), pendingRecent, testsDone, testsPending, cumul, perVersion, totals, devDays, nVersions: versions.length, built: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), recent: changelog.slice(0, 8) };
 
 const font = fs.readFileSync(path.join(ROOT, 'www/fonts/Orbitron.ttf')).toString('base64');
 const quack = fs.readFileSync(path.join(ROOT, 'www/sfx/quack.wav')).toString('base64');
