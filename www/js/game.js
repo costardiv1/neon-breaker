@@ -315,12 +315,27 @@ export function discSprite(col, r = BALL_R, style = 0) {
 }
 
 // the outline of a shaped brick (see makeBrick), inset by i
+// a polygon moved in by d on every side: each edge slides inward, parallel, and the
+// corners are where the moved edges meet (a fixed offset per corner bent the triangles)
+function insetPoly(pts, d) {
+  const n = pts.length, cx = pts.reduce((a, p) => a + p[0], 0) / n, cy = pts.reduce((a, p) => a + p[1], 0) / n;
+  const lines = pts.map((p, k) => {
+    const q = pts[(k + 1) % n], ex = q[0] - p[0], ey = q[1] - p[1], L = Math.hypot(ex, ey);
+    let nx = -ey / L, ny = ex / L;
+    if ((cx - p[0]) * nx + (cy - p[1]) * ny < 0) { nx = -nx; ny = -ny; }   // the normal points inside
+    return { x: p[0] + nx * d, y: p[1] + ny * d, ex, ey };
+  });
+  return lines.map((a, k) => {
+    const b = lines[(k + n - 1) % n], den = a.ex * b.ey - a.ey * b.ex;
+    const t = ((b.x - a.x) * b.ey - (b.y - a.y) * b.ex) / den;
+    return [a.x + a.ex * t, a.y + a.ey * t];
+  });
+}
+const TRI = { triR: (w, h) => [[0, 0], [w, 0], [w, h]], triL: (w, h) => [[0, 0], [w, 0], [0, h]],
+  triUR: (w, h) => [[w, 0], [w, h], [0, h]], triUL: (w, h) => [[0, 0], [w, h], [0, h]] };
 function shapePath(c, shape, w, h, i) {
   c.beginPath();
-  if (shape === 'triR') { c.moveTo(i * 2.4, i); c.lineTo(w - i, i); c.lineTo(w - i, h - i * 2.4); c.closePath(); }
-  else if (shape === 'triL') { c.moveTo(i, i); c.lineTo(w - i * 2.4, i); c.lineTo(i, h - i * 2.4); c.closePath(); }
-  else if (shape === 'triUR') { c.moveTo(w - i, i * 2.4); c.lineTo(w - i, h - i); c.lineTo(i * 2.4, h - i); c.closePath(); }
-  else if (shape === 'triUL') { c.moveTo(i, i * 2.4); c.lineTo(w - i * 2.4, h - i); c.lineTo(i, h - i); c.closePath(); }
+  if (TRI[shape]) { const p = insetPoly(TRI[shape](w, h), i); c.moveTo(p[0][0], p[0][1]); c.lineTo(p[1][0], p[1][1]); c.lineTo(p[2][0], p[2][1]); c.closePath(); }
   else if (shape === 'pin') c.arc(w / 2, h / 2, h / 2 - i, 0, TAU);
   else if (shape === 'dia') { c.moveTo(w / 2, i); c.lineTo(w - i * 2, h / 2); c.lineTo(w / 2, h - i); c.lineTo(i * 2, h / 2); c.closePath(); }
   else if (shape === 'hex') { const q = w / 4; c.moveTo(i * 1.6, h / 2); c.lineTo(q + i * 0.6, i); c.lineTo(w - q - i * 0.6, i); c.lineTo(w - i * 1.6, h / 2); c.lineTo(w - q - i * 0.6, h - i); c.lineTo(q + i * 0.6, h - i); c.closePath(); }

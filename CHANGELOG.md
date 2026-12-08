@@ -2,6 +2,23 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.0.1 a 0.0.9 foram alphas e a 0.0.10 foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x.
 
+## [0.20.1] · 08/12/2026 · Placar online e ajustes
+
+### Adicionado
+
+- Placar online do INFINITO ligado: o tempo das suas melhores partidas entra no ranking geral e no da semana, com o apelido que você escolher.
+- Opção FPS nas configurações: mostra os quadros por segundo no canto de baixo da tela.
+
+### Alterado
+
+- Música um pouco mais alta.
+- CURVA no 1x1: o disco faz uma curva bem mais forte e mais longa, e dois arcos giram em volta dele enquanto ele curva.
+
+### Corrigido
+
+- BREAKERS: os itens que se liberam com estrelas não mostram mais o "!" enquanto estão trancados.
+- O triângulo de dentro dos blocos triangulares com mais vida agora fica centrado e paralelo à borda.
+
 ## [0.20.0] · 05/12/2026 · Trilha sonora nova
 
 ### Adicionado

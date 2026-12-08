@@ -426,7 +426,7 @@ class Sfx {
 // end of a track the other one starts it again from the top and they crossfade,
 // so a long stage never runs out of music. bpm (measured, exact) and off (time
 // of the first beat, seconds) drive the border pulse.
-const FILE_GAIN = 0.55;   // the recordings are much louder than the old synth music was
+const FILE_GAIN = 0.7;    // the recordings are much louder than the old synth music was (0.55 until 0.20.0: a bit too low)
 const XFADE = 1.5;        // seconds of crossfade when a track loops
 const FURY_RATE = 1.08;   // a boss in fury plays its track a little faster
 const TRACKS = {

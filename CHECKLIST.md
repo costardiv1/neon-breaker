@@ -2,6 +2,18 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 0.20.1 (08/12/2026)
+
+- [ ] Placar online: termine uma partida do INFINITO (sem modo dev), escolha um apelido e veja seu tempo nas abas GERAL e SEMANA do PLACAR.
+- [x] O placar online envia, recusa pontuação impossível e mostra o ranking geral e o da semana. *(testado pelo Claude)*
+- [x] Opção FPS nas configurações liga e desliga o contador no canto de baixo, e a lista cabe na tela do celular. *(testado pelo Claude)*
+- [ ] A música ficou um pouco mais alta, sem cobrir os efeitos.
+- [ ] CURVA no 1x1: a curva ficou forte e divertida, e os arcos em volta do disco aparecem.
+- [x] O disco com CURVA desvia o dobro de antes, sem erros. *(testado pelo Claude)*
+- [ ] BREAKERS: COMETA e os outros itens de estrela não mostram "!" enquanto trancados.
+- [x] O triângulo de dentro dos blocos triangulares com 2 e 3 de vida fica centrado. *(testado pelo Claude)*
+- [ ] Atualizador automático: com a 0.20.0 instalada, a tela de atualização do Google aparece e instala a 0.20.1.
+
 ## 0.20.0 (05/12/2026)
 
 - [ ] As músicas novas tocam no menu, em cada capítulo e em cada chefão, e a demo do NEON FIGHTERS toca a dela do começo ao fim.

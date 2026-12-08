@@ -61,7 +61,8 @@ returns json language sql stable security definer set search_path = public as $$
   );
 $$;
 
-revoke all on function public.submit_score(uuid, text, integer, integer, integer, text) from public;
-revoke all on function public.top_scores(text, uuid) from public;
+revoke all on table public.scores from anon, authenticated;
+revoke all on function public.submit_score(uuid, text, integer, integer, integer, text) from public, anon, authenticated;
+revoke all on function public.top_scores(text, uuid) from public, anon, authenticated;
 grant execute on function public.submit_score(uuid, text, integer, integer, integer, text) to anon;
 grant execute on function public.top_scores(text, uuid) to anon;

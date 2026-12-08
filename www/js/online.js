@@ -1,11 +1,12 @@
 // ---------- online leaderboard (Supabase) ----------
 // Runs of the INFINITO mode: score = seconds survived, cleared = bricks broken,
 // stage = bosses defeated.
-// Off until the project URL and its public (anon) key are filled in below.
+// Project NEONBREAKER (on since 07/12/2026). The key below is the publishable one: it is
+// made to live in the game and only reaches what the database lets the public do.
 // The database side is in supabase/schema.sql. The table is never touched
 // directly: the game only calls two functions, submit_score and top_scores.
-export const SUPABASE_URL = '';
-export const SUPABASE_KEY = '';
+export const SUPABASE_URL = 'https://glngkqvzqauqxwwqootj.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_D3mXwXeXK0yXlUO6FUptgg_ya0YPRip';
 export const ONLINE = !!(SUPABASE_URL && SUPABASE_KEY);
 
 const get = (k, d) => { try { const v = localStorage.getItem('nb_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };

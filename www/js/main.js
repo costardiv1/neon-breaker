@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '0.20.0';   // the test server already shows the next version; the release (skill subir) does the rest
+export const VERSION = '0.20.1';   // the test server already shows the next version; the release (skill subir) does the rest
 
 let H = 1280;
 let safeTop = 0;
@@ -576,6 +576,7 @@ function optionIcons() {
     { label: 'MÚSICA', fn: done(toggleMusic), icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, val: onOff(sfx.musicOn, true), sw: sfx.musicOn },
     { label: 'VIBRAÇÃO', fn: done(() => { opts.vibe = !opts.vibe; }), icon: opts.vibe ? 'vibe' : 'vibeOff', dim: !opts.vibe, val: onOff(opts.vibe, true), sw: opts.vibe },
     ...[sens, quality, neon, lang].map((row) => ({ label: row.label, icon: row.icon, val: row.val(), step: (d) => done(() => row.step(d)) })),
+    { label: 'FPS', fn: done(() => { opts.fps = !opts.fps; }), icon: 'quality', dim: !opts.fps, val: onOff(opts.fps), sw: opts.fps },   // frames per second, bottom left
     { label: 'TUTORIAL', fn: () => openTutView(0), icon: 'help', val: 'VER' },
     { label: 'CRÉDITOS', fn: () => { credScroll = 0; setScene('credits'); }, icon: 'star', val: 'ABRIR' },
     // the first tap arms it (for 3 s), the second wipes everything
@@ -1297,7 +1298,7 @@ function renderPlatScreen(c, now) {
     const q = ord[o], x = W / 2 + (o - (n - 1) / 2) * 20, yy = y + 44;
     c.beginPath(); c.arc(x, yy, q === i ? 6 : 4, 0, TAU);
     if (itemOpen(key, q)) { c.fillStyle = q === i ? '#ffffff' : k; c.fill(); } else { c.strokeStyle = rgba(k, 0.6); c.lineWidth = 1.5; c.stroke(); }
-    if (key !== 'shape' && !itemOpen(key, q) && coins >= itemCost(key, q)) drawBang(c, x + 7, yy - 9, 6);
+    if (key !== 'shape' && !starNeed(key, q) && !itemOpen(key, q) && coins >= itemCost(key, q)) drawBang(c, x + 7, yy - 9, 6);
   }
   if (open) glowText(c, 'EQUIPADO', W / 2, y + 100, 16, k, k, 'center', 700, 6);
   else if (key === 'shape' || starNeed(key, i)) {

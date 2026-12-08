@@ -1,6 +1,21 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '0.20.1', date: '08/12/2026', title: 'Placar online e ajustes',
+    added: [
+      'Placar online do INFINITO ligado: o tempo das suas melhores partidas entra no ranking geral e no da semana, com o apelido que você escolher.',
+      'Opção FPS nas configurações: mostra os quadros por segundo no canto de baixo da tela.',
+    ],
+    changed: [
+      'Música um pouco mais alta.',
+      'CURVA no 1x1: o disco faz uma curva bem mais forte e mais longa, e dois arcos giram em volta dele enquanto ele curva.',
+    ],
+    fixed: [
+      'BREAKERS: os itens que se liberam com estrelas não mostram mais o "!" enquanto estão trancados.',
+      'O triângulo de dentro dos blocos triangulares com mais vida agora fica centrado e paralelo à borda.',
+    ],
+  },
+  {
     v: '0.20.0', date: '05/12/2026', title: 'Trilha sonora nova',
     added: [
       'Trilha sonora nova: 22 músicas 8-bit no lugar das feitas por código. O menu tem a sua, cada capítulo e cada chefão têm a deles, e elas ficam mais rápidas conforme o jogo avança. A demo do NEON FIGHTERS inteira toca a mais rápida de todas.',

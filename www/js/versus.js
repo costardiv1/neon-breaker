@@ -42,7 +42,7 @@ const CAP_V = 230, CAP_W = 60, CAP_H = 30, CAP_CATCH = 92;
 const EDGE = 4;               // the platforms keep this far from the walls
 const FREEZE = 1.2, FREEZE_WARN = 0.5;   // CONGELA: stopped this long, after blinking this long
 const MAG_HOLD = 2;           // ÍMÃ: how long a caught disc can be held
-const CURVE = 850, CURVE_T = 0.65;   // CURVA: the sideways pull on the disc (px/s²), and for how long
+const CURVE = 1500, CURVE_T = 1.0;   // CURVA: the sideways pull on the disc (px/s²), and for how long (was 850 / 0.65: too timid)
 export const VS_CAPS = {
   // text: what the player reads when they catch it, and when the AI does;
   // two: what the one who caught it reads, with 2 players
@@ -366,7 +366,7 @@ export class Versus {
       b.vx += b.curve * dt;
       const k = sp / Math.max(1, Math.hypot(b.vx, b.vy));
       b.vx *= k; b.vy *= k;
-      if (Math.abs(b.vy) < sp * 0.5) { b.vy = Math.sign(b.vy) * sp * 0.5; b.vx = Math.sign(b.vx) * Math.sqrt(sp * sp - b.vy * b.vy); }
+      if (Math.abs(b.vy) < sp * 0.4) { b.vy = Math.sign(b.vy) * sp * 0.4; b.vx = Math.sign(b.vx) * Math.sqrt(sp * sp - b.vy * b.vy); }
       if ((b.bendMk = (b.bendMk || 0) + dt) > 0.03) { b.bendMk = 0; this.mark(b); }   // the trail follows the bend
       if ((b.bendT += dt) > CURVE_T) b.curve = 0;
     }
@@ -715,6 +715,13 @@ export class Versus {
       c.save(); c.translate(b.x, b.y); c.rotate(b.spin);
       drawSprite(c, discSprite(b.pierce ? mix(this.tint(b.own), '#ffffff', 0.7) : this.tint(b.own), BALL_R, this.plat.disc || 0), -R, -R, R / BALL_R);
       c.restore();
+      if (b.curve) {   // CURVA: two arcs spin around the disc, in the direction it bends
+        const k = 1 - Math.min(1, b.bendT / CURVE_T), a = this.t * 14 * Math.sign(b.curve);
+        c.save(); c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = rgba(this.tint(b.own), 0.35 + 0.5 * k); c.lineWidth = 2.5; c.lineCap = 'round';
+        for (const o of [0, Math.PI]) { c.beginPath(); c.arc(b.x, b.y, R + 7, a + o, a + o + 1.3); c.stroke(); }
+        c.restore();
+      }
     }
     const blink = rgba('#ffffff', 0.6 + 0.3 * Math.sin(this.t * 4));
     if (this.state === 'play' && this.balls.some((b) => b.held === 'me')) glowText(c, 'SOLTE PARA LANÇAR', W / 2, this.me.y + 70, 14, blink, col, 'center', 600, 4);
