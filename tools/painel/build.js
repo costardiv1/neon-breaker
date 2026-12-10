@@ -9,7 +9,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '
 // things that live outside the repo files; update at each release
 const STATUS = [
   { k: 'Site', v: 'Publicado na versão atual', ok: true },
-  { k: 'Play Store (teste fechado Alpha)', v: '0.20.1 (12001) aprovada e publicada', ok: true },
+  { k: 'Play Store (teste fechado Alpha)', v: '0.21.0 (12100) enviada para análise (10/12/2026); a 0.20.1 (12001) segue publicada até a aprovação', ok: false },
   { k: 'Testadores', v: '16 na lista; o Play Console já marca 12 ou mais aceitos (05/12/2026). Falta manter 12 por 14 dias seguidos para pedir a produção', ok: true },
   { k: 'Placar online', v: 'Ligado na 0.20.1 (Supabase, projeto NEONBREAKER)', ok: true },
 ];
@@ -89,7 +89,19 @@ const GAME = {
 };
 
 const testVer = (fs.readFileSync(path.join(ROOT, 'www/js/main.js'), 'utf8').match(/export const VERSION = '([^']+)'/) || [])[1] || '';   // the version on the test server
-const DATA = { GAME, STATUS, TESTERS, themes, curVer, testVer, goals, suggestions, ideas, ck: ck.slice(0, 12), pendingRecent, testsDone, testsPending, cumul, perVersion, totals, devDays, nVersions: versions.length, built: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), recent: changelog.slice(0, 8) };
+// mapa, linha do tempo e regras: private .md files (gitignored), shown only inside the panel
+const secoes = (arquivo) => {
+  const r = [];
+  if (!fs.existsSync(path.join(ROOT, 'tools/painel', arquivo))) return r;   // private file, only on this PC
+  for (const linha of rd('tools/painel/' + arquivo).split('\n')) {
+    const t = linha.match(/^##\s+(.+?)\s*$/);
+    if (t) { r.push({ titulo: t[1], itens: [] }); continue; }
+    const i = linha.match(/^-\s+(?:\[([^\]]*)\]\s+)?(.+)$/);
+    if (i && r.length) r[r.length - 1].itens.push({ selo: (i[1] || '').trim(), texto: i[2].trim() });
+  }
+  return r;
+};
+const DATA = { mapa: secoes('mapa.md'), linha: secoes('linha_do_tempo.md'), regras: secoes('regras.md'), GAME, STATUS, TESTERS, themes, curVer, testVer, goals, suggestions, ideas, ck: ck.slice(0, 12), pendingRecent, testsDone, testsPending, cumul, perVersion, totals, devDays, nVersions: versions.length, built: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), recent: changelog.slice(0, 8) };
 
 const font = fs.readFileSync(path.join(ROOT, 'www/fonts/Orbitron.ttf')).toString('base64');
 const quack = fs.readFileSync(path.join(ROOT, 'www/sfx/quack.wav')).toString('base64');

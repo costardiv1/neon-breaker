@@ -147,6 +147,37 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
 @keyframes fadein { from { opacity: 0; } }
 .uptip { position: fixed; z-index: 60; pointer-events: none; background: #000e; border: 1px solid var(--c); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 240px; display: none; }
 .uptip b { font-family: Orbitron; color: var(--c); }
+#mapa { overflow-x: auto; }
+#mapa svg { min-width: 760px; }   /* no celular o mapa rola para o lado */
+#mapa text { font-family: Orbitron; }
+#mapa svg { display: block; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+#mapa .rua { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#mapa .nome { stroke: var(--bg); stroke-width: 5; paint-order: stroke; stroke-linejoin: round; }
+#cidade .piso { fill: var(--c); fill-opacity: .02; stroke: var(--c); stroke-opacity: .09; }
+#cidade .f1, #cidade .f2, #cidade .f3 { fill: var(--c); stroke: var(--c); stroke-opacity: .45; stroke-width: 1; }
+#cidade .f1 { fill-opacity: .1; } #cidade .f2 { fill-opacity: .05; } #cidade .f3 { fill-opacity: .16; }
+#cidade .andar { fill: none; stroke: var(--c); stroke-opacity: .2; }
+#cidade .jan { fill: #fff; opacity: .55; }
+#cidade .ant { fill: none; stroke: var(--c); stroke-opacity: .6; }
+#cidade .farol { fill: var(--c); }
+.paradas { display: grid; gap: 12px 20px; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); margin-top: 14px; }
+.parada h3, .dia h3 { font-family: Orbitron; font-size: 13px; margin: 0 0 6px; }
+.parada.atual h3, .dia h3 { color: var(--c); text-shadow: 0 0 8px var(--c); }
+.parada ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.parada li { display: flex; gap: 8px; }
+.parada li.ok { color: var(--dim); }
+.parada li i { font-style: normal; width: 16px; flex: none; color: var(--c); }
+.tempo { position: relative; padding-left: 32px; }
+.tempo::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.dia { position: relative; padding-bottom: 16px; }
+.dia::before { content: ""; position: absolute; left: -29px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.fatos { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); }
+.fato { display: flex; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+.fato .emo { font-size: 22px; line-height: 1.2; }
+.fato b { display: block; }
+.planos { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.planos li { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; }
+.planos .tag { min-width: 78px; text-align: center; flex: none; }
 </style>
 </head>
 <body>
@@ -176,6 +207,11 @@ footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 26p
 
   <div id="tab-main">
   <div class="grid kpis" id="kpis"></div>
+
+<section class="card glow" style="margin-bottom:14px"><h2>Mapa</h2>
+  <div class="sub" id="mapaInfo"></div><div id="mapa"></div><div class="paradas" id="paradas"></div></section>
+<section class="card" style="margin-bottom:14px"><h2>Linha do tempo</h2><div class="tempo" id="linha"></div></section>
+<div class="grid two" id="regras"></div>
 
   <div class="grid two">
     <section class="card glow"><h2>Status</h2><ul class="list" id="status"></ul></section>
@@ -309,6 +345,104 @@ function bindTips(root) {
     el.addEventListener('pointerleave', hideTip);
   });
 }
+// ---- mapa, linha do tempo, regras (tools/painel/*.md) ----
+// linha do tempo
+$('linha').innerHTML = D.linha.map((d) => `<div class="dia"><h3>${esc(d.titulo)}</h3><div class="fatos">` + d.itens.map((i) => {
+  const m = i.texto.match(/^(\S+)\s+\*\*(.+?)\*\*:?\s*(.*)$/);
+  return m ? `<div class="fato"><span class="emo">${esc(m[1])}</span><span><b>${esc(m[2])}</b>${md(m[3])}</span></div>` : `<div class="fato">${md(i.texto)}</div>`;
+}).join('') + '</div></div>').join('');
+
+// regras e planos
+const SELOS = { regra: 'Regra', pronto: '✓ Pronto', plano: 'Vai ter', guardado: 'Guardado', ideia: 'Ideia', sugestao: 'Sugestão', decidir: 'Decidir' };
+$('regras').innerHTML = D.regras.map((r) => `<section class="card"><h2>${esc(r.titulo)}</h2><ul class="planos">` +
+  r.itens.map((i) => `<li><span class="tag ${['regra', 'pronto', 'plano'].includes(i.selo) ? 'c' : ''}">${esc(SELOS[i.selo] || i.selo)}</span><span>${md(i.texto)}</span></li>`).join('') + '</ul></section>').join('');
+
+// mapa
+const paradas = D.mapa.map((p) => { const n = p.itens.filter((i) => i.selo === 'x').length; return { ...p, n, pronta: n === p.itens.length }; });
+let prox = paradas.findIndex((p) => !p.pronta);
+if (prox < 0) prox = paradas.length;
+const nomeDe = (p) => p.titulo.split(':');
+$('mapaInfo').textContent = prox < paradas.length ? `Estamos em ${nomeDe(paradas[prox])[0]}: ${paradas[prox].n} de ${paradas[prox].itens.length} feitos` : 'Chegamos!';
+$('paradas').innerHTML = paradas.map((p, k) => `<div class="parada ${k === prox ? 'atual' : ''}"><h3>${esc(p.titulo)}</h3><ul>` +
+  p.itens.map((i) => `<li class="${i.selo === 'x' ? 'ok' : ''}"><i>${i.selo === 'x' ? '✓' : '○'}</i><span>${md(i.texto)}</span></li>`).join('') + '</ul></div>').join('');
+
+(function desenharMapa() {
+  const W = 1060, total = paradas.length;
+  if (total < 2) return;
+  // a straight street on an isometric grid (2:1), like the game's map: down, up, down
+  const TW = 29, TH = 14.5, X0 = 95, Y0 = 185, VY = 50, VH = 385;
+  const via = `M${X0},${Y0} l290,145 l290,-145 l290,145`;
+  $('mapa').innerHTML = `<svg viewBox="0 ${VY} ${W} ${VH}" role="img" aria-label="Mapa das etapas">
+    <g id="cidade"></g>
+    <path d="${via}" class="rua" stroke-opacity=".4" stroke="var(--c)" stroke-width="32"/>
+    <path d="${via}" class="rua" stroke="#000" stroke-width="28"/>
+    <path d="${via}" class="rua" stroke="var(--c)" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 9"/>
+    <path id="feita" d="${via}" class="rua" stroke="var(--c)" stroke-width="5" style="filter:drop-shadow(0 0 8px var(--c))"/>
+    <g id="pontos"></g></svg>`;
+  const feita = $('feita'), tam = feita.getTotalLength(), pos = (k) => tam * k / (total - 1);
+  const p = paradas[prox];
+  const onde = !p ? tam : prox === 0 ? 0 : pos(prox - 1) + (pos(prox) - pos(prox - 1)) * p.n / p.itens.length;
+  feita.style.strokeDasharray = `${onde} ${tam + 50}`;
+  const v = feita.getPointAtLength(onde);
+  const sobe = feita.getPointAtLength(onde + 3).y < feita.getPointAtLength(onde - 3).y;   // on the way up the label goes to the left
+  const livres = [[v.x - 140, v.y - 54, v.x + 140, v.y]];   // boxes the buildings keep clear of (the labels)
+  let s = '';
+  paradas.forEach((q, k) => {
+    const { x, y } = feita.getPointAtLength(pos(k)), [a, b] = nomeDe(q);
+    // on a slope the name moves away from the street, to the low side
+    const desce = feita.getPointAtLength(pos(k) + 6).y - feita.getPointAtLength(pos(k) - 6).y;
+    const tx = x + (k === 0 || k === total - 1 ? -24 : desce > 4 ? -30 : desce < -4 ? 30 : Math.abs(v.x - x) < 100 && v.y > y ? Math.sign(x - v.x) * 28 : 0), ty = y + 50;
+    livres.push([tx - 72, y + 18, tx + 72, ty + 26]);
+    s += `<circle cx="${x}" cy="${y}" r="21" fill="${q.pronta ? 'var(--c)' : 'var(--bg)'}" stroke="${q.pronta || k === prox ? 'var(--c)' : 'var(--dim)'}" stroke-width="3"/>
+      <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" fill="${q.pronta ? '#000' : 'var(--ink)'}">${q.pronta ? '✓' : k + 1}</text>
+      <text class="nome" x="${tx}" y="${ty}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(a)}</text>` +
+      (b ? `<text class="nome" x="${tx}" y="${ty + 17}" text-anchor="middle" font-size="11" fill="var(--dim)">${esc(b.trim())}</text>` : '') +
+      `<circle cx="${x}" cy="${y}" r="34" fill="transparent" data-tip="${esc(`<b>${esc(q.titulo)}</b><br>${q.n} de ${q.itens.length} feitos`)}"/>`;
+  });
+  // marker: the default disc (NÚCLEO)
+  const R = 20, arco = (k) => { const a = k * Math.PI * 2 / 3 + 0.22, z = a + Math.PI * 2 / 3 - 0.44, r = R - 2; return `M${Math.cos(a) * r},${Math.sin(a) * r} A${r},${r} 0 0 1 ${Math.cos(z) * r},${Math.sin(z) * r}`; };
+  s += `<g transform="translate(${v.x} ${v.y})" style="pointer-events:none"><g fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 8px var(--c))">
+      <circle r="${R}" fill="#000"/><circle r="${R}" fill="var(--c)" fill-opacity=".16"/>
+      <path d="${[0, 1, 2].map(arco).join(' ')}" style="stroke:color-mix(in srgb, var(--c) 45%, #fff)" stroke-width="4"/>
+      <circle r="${R * 0.6}" stroke="var(--c)" stroke-width="2.5"/><circle r="${R * 0.24}" fill="#fff"/></g>
+    <text class="nome" x="${sobe ? 4 : -4}" y="-30" text-anchor="${sobe ? 'end' : 'start'}" font-size="14" font-weight="900" fill="var(--c)">ESTAMOS AQUI</text></g>`;
+  $('pontos').innerHTML = s;
+
+  // the city: dark blocks with neon edges; what is still ahead stays dim
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const rua = [];
+  for (let d = 0; d <= tam; d += 10) rua.push(feita.getPointAtLength(d));
+  const bate = (x0, y0, x1, y1) => livres.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) ||
+    rua.some((q) => q.x > x0 - 18 && q.x < x1 + 18 && q.y > y0 - 18 && q.y < y1 + 10);
+  const f = 0.8, w = TW * f, h2 = TH * f;
+  let casas = '';
+  for (let n = -10; n < 32; n++) {   // back to front
+    for (let m = -40; m <= 40; m++) {
+      if ((n + m) % 2) continue;
+      const x = X0 + m * TW, y = Y0 + n * TH;
+      const sorte = rnd(), alto = rnd(), jan = rnd();
+      if (x < -TW || x > W + TW || y < VY - 10 || y > VY + VH + 90) continue;
+      const i = (n + m) / 2, j = (n - m) / 2, travessa = ((i + 2) % 5 + 5) % 5 === 0 || ((j + 2) % 5 + 5) % 5 === 0;
+      const pts = (k, q) => `M${x - k},${y} L${x},${y + q} L${x + k},${y} L${x},${y - q} Z`;
+      let h = travessa || sorte < 0.1 ? 0 : 16 + alto * 46 * (jan < 0.15 ? 1.6 : 1);
+      while (h >= 8 && bate(x - w, y - h - h2, x + w, y + h2)) h -= 6;
+      const a = x < v.x ? 1 : 0.45;
+      if (h < 8) { casas += `<path class="piso" opacity="${a}" d="${pts(TW, TH)}"/>`; continue; }
+      let and = '';
+      for (let yy = 9; yy < h - 4; yy += 9) and += `M${x - w * 0.85},${y + h2 * 0.15 - yy} L${x - w * 0.15},${y + h2 * 0.85 - yy} M${x + w * 0.15},${y + h2 * 0.85 - yy} L${x + w * 0.85},${y + h2 * 0.15 - yy} `;
+      const esq = `M${x - w},${y} L${x},${y + h2} V${y + h2 - h} L${x - w},${y - h} Z`, dir = `M${x + w},${y} L${x},${y + h2} V${y + h2 - h} L${x + w},${y - h} Z`;
+      const teto = `M${x - w},${y - h} L${x},${y + h2 - h} L${x + w},${y - h} L${x},${y - h2 - h} Z`;
+      casas += `<path fill="var(--bg)" d="${esq} ${dir} ${teto}"/><g opacity="${a}"><path class="f1" d="${esq}"/><path class="f2" d="${dir}"/><path class="f3" d="${teto}"/><path class="andar" d="${and}"/>` +
+        (jan < 0.5 ? `<rect class="jan" x="${x - w * 0.6}" y="${y + h2 * 0.4 - 12}" width="3" height="3"/>` : `<rect class="jan" x="${x + w * 0.5}" y="${y + h2 * 0.5 - 12}" width="3" height="3"/>`) +
+        (jan < 0.12 ? `<path class="ant" d="M${x},${y - h} v-14"/><circle class="farol" cx="${x}" cy="${y - h - 14}" r="2"/>` : '') + '</g>';
+    }
+  }
+  $('cidade').innerHTML = casas;
+  bindTips($('mapa'));
+  $('mapa').scrollLeft = v.x / W * $('mapa').scrollWidth - $('mapa').clientWidth / 2;   // no celular, começa onde estamos
+})();
+
 function drawCharts() {
   const C = getComputedStyle(document.documentElement).getPropertyValue('--c').trim();
   // cumulative versions, step line
