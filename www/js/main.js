@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '0.20.1';   // the test server already shows the next version; the release (skill subir) does the rest
+export const VERSION = '0.21.0';   // the test server already shows the next version; the release (skill subir) does the rest
 
 let H = 1280;
 let safeTop = 0;
@@ -435,6 +435,15 @@ setScene('menu');
 // resizing the browser only scales it, with dark bands around it.
 const PC_H = 1560;
 const isPhone = () => window.matchMedia('(pointer: coarse)').matches;
+// automatic resolution: when a stage keeps running under 50 FPS, the picture is drawn with fewer
+// pixels (a step at a time, never under the BAIXA quality); choosing a quality again resets it
+let autoRes = 1, slowSecs = 0;
+function checkAutoRes() {
+  if (scene !== 'play' && scene !== 'versus') { slowSecs = 0; return; }
+  if (fps >= 15 && fps < 50) slowSecs++; else slowSecs = 0;   // under 15: the app was in the background
+  const floor = Math.min(1, 0.6 / opts.gfx.res);
+  if (slowSecs >= 3 && autoRes > floor + 0.001) { autoRes = Math.max(floor, autoRes - 0.1); slowSecs = 0; resize(); }
+}
 function resize() {
   const vw = window.innerWidth, vh = window.innerHeight;
   const Hl = isPhone() ? Math.max(1100, Math.min(1650, (W * vh) / vw)) : PC_H;
@@ -442,7 +451,7 @@ function resize() {
   if (cssH > vh) { cssH = vh; cssW = (vh * W) / Hl; }
   canvas.style.width = cssW + 'px';
   canvas.style.height = cssH + 'px';
-  const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 2.5) * opts.gfx.res);
+  const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 2.5) * opts.gfx.res * autoRes);
   // on a PC the phone shape is often small on screen: it is drawn at least at full size and scaled
   // down (sharper lines), and the glow is softened so it does not smear over the thin lines
   const phys = (cssW * dpr) / W;
@@ -492,7 +501,7 @@ function setGfx() {
   if (view.res === res) clearSprites();
 }
 const gfxSl = (key, min, max) => ({ min, max, step: 0.05, get: () => opts.gfx[key], set: (v) => { opts.gfx[key] = v; }, fmt: pct, after: setGfx });
-function presetGfx(p) { Object.assign(opts.gfx, p); setGfx(); }
+function presetGfx(p) { Object.assign(opts.gfx, p); autoRes = 1; setGfx(); }
 let slide = null;         // slider being dragged: { b, id }
 function setSlider(b, p) {
   const s = b.slider, pad = 22;
@@ -4452,7 +4461,7 @@ function frame(now) {
   last = now;
   acc += dt;
   fpsN++;
-  if (now - fpsT >= 1000) { fps = fpsN; fpsN = 0; fpsT = now; }
+  if (now - fpsT >= 1000) { fps = fpsN; fpsN = 0; fpsT = now; checkAutoRes(); }
   while (acc >= STEP) {
     if (scene === 'play' && !freeze) game.update(STEP);
     else if (scene === 'fighters' && fighters) fighters.update(STEP);

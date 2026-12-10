@@ -9,7 +9,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '
 // things that live outside the repo files; update at each release
 const STATUS = [
   { k: 'Site', v: 'Publicado na versão atual', ok: true },
-  { k: 'Play Store (teste fechado Alpha)', v: '0.20.0 (12000) enviada para análise (07/12/2026); a 0.19.1 (11901) segue publicada até a aprovação', ok: false },
+  { k: 'Play Store (teste fechado Alpha)', v: '0.20.1 (12001) aprovada e publicada', ok: true },
   { k: 'Testadores', v: '16 na lista; o Play Console já marca 12 ou mais aceitos (05/12/2026). Falta manter 12 por 14 dias seguidos para pedir a produção', ok: true },
   { k: 'Placar online', v: 'Ligado na 0.20.1 (Supabase, projeto NEONBREAKER)', ok: true },
 ];

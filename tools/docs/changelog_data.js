@@ -1,6 +1,16 @@
 // Version history of Neon Breaker. Shared by the Word changelog and CHANGELOG.md.
 module.exports = [
   {
+    v: '0.21.0', date: '10/12/2026', title: 'Mais triângulos e FPS estável',
+    added: [
+      'Resolução automática: se a fase ou o 1x1 ficar abaixo de 50 FPS, o jogo diminui a resolução aos poucos até rodar liso (nunca abaixo da qualidade BAIXA). Escolher a qualidade de novo volta ao normal.',
+    ],
+    changed: [
+      'Mais blocos triangulares: quase todas as fases ganharam um par novo de triângulos, inclusive o capítulo 1 (onde eles quebram com um golpe).',
+    ],
+    fixed: [],
+  },
+  {
     v: '0.20.1', date: '08/12/2026', title: 'Placar online e ajustes',
     added: [
       'Placar online do INFINITO ligado: o tempo das suas melhores partidas entra no ranking geral e no da semana, com o apelido que você escolher.',

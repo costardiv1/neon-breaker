@@ -2,6 +2,13 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 0.21.0 (10/12/2026)
+
+- [ ] Na qualidade MÉDIA ou ALTA, com o FPS ligado: depois de alguns segundos numa fase, o FPS sobe para perto de 60 e a imagem continua boa.
+- [ ] Os triângulos novos (ex.: 1-1 QUINTAL, 2-4 CORUJÃO, 5-1 HELLO WORLD) ficam bonitos e desviam o disco direito.
+- [x] A resolução baixa um passo por vez quando o jogo fica lento, sem erros. *(testado pelo Claude)*
+- [x] As fases com triângulos novos abrem e desenham certo. *(testado pelo Claude)*
+
 ## 0.20.1 (08/12/2026)
 
 - [ ] Placar online: termine uma partida do INFINITO (sem modo dev), escolha um apelido e veja seu tempo nas abas GERAL e SEMANA do PLACAR.

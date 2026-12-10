@@ -2,6 +2,16 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.0.1 a 0.0.9 foram alphas e a 0.0.10 foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x.
 
+## [0.21.0] · 10/12/2026 · Mais triângulos e FPS estável
+
+### Adicionado
+
+- Resolução automática: se a fase ou o 1x1 ficar abaixo de 50 FPS, o jogo diminui a resolução aos poucos até rodar liso (nunca abaixo da qualidade BAIXA). Escolher a qualidade de novo volta ao normal.
+
+### Alterado
+
+- Mais blocos triangulares: quase todas as fases ganharam um par novo de triângulos, inclusive o capítulo 1 (onde eles quebram com um golpe).
+
 ## [0.20.1] · 08/12/2026 · Placar online e ajustes
 
 ### Adicionado
