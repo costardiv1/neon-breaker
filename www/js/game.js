@@ -1,5 +1,5 @@
 import { view, TAU, rgba, mix, roundRectPath, neonStroke, makeSprite, drawSprite, glowText, neonTitle, drawVirus, drawBomb, drawHeart } from './render.js';
-import { getStage, stageLabel, MECHS, TOTAL_STAGES, worldStart, worldCount, WORLDS, getBonus, bonusIndex, getSecret, nightmareStage, dailyStage } from './levels.js';
+import { getStage, stageLabel, MECHS, TOTAL_STAGES, worldStart, worldCount, WORLDS, getBonus, bonusIndex, getSecret, nightmareStage, dailyStage, customStage } from './levels.js';
 import { SHAPES, drawPlatform, hitTransform, paletteColors, samplePal, shapePoints } from './platform.js';
 import { createBoss, collideRect } from './boss.js';
 import { sfx, music, vibrate } from './audio.js';
@@ -29,7 +29,8 @@ const BAD_STREAK = 0.13;
 const MARK_MIN = 5, MARK_MAX = 9, MARK_PER = 6;
 const BOSS_MARKS = 2;      // boss fights: ? bricks at once (one more in fury)
 const BOSS_MARK_WAIT = 5;    // boss fights: seconds before a new ? after one is broken
-const SD_RAMP = 0.025, SD_MAX = 1.6;   // MORTE SÚBITA: speed +2.5% a second, up to 1.6x
+const SD_RAMP = 0.025, SD_MAX = 2.5, SD_LEFT = 7, SD_MUSIC = 0.5;   // the music follows half of the disc's speed-up (1.75x tops)
+// MORTE SÚBITA: with 7 bricks left the disc speeds up +2.5% a second (2.5x tops, so it never goes through a brick)
 const BOSS_MARK_HOP = 12;    // and seconds before an untouched ? jumps to another brick
 const ENDLESS_MARK = 0.6;    // INFINITO: chance a new row brings a ? (was 0.35 before 0.20)
 const WHITE = '#ffffff';
@@ -70,7 +71,7 @@ const BORDER_BASE = { flow: [3, 0.8], beat: [2.5, 0.5], scan: [2.5, 0.55] };
 // and one bad capsule, and keeps the ones from the districts before it.
 export const POWERS = {
   wide:    { good: true,  d: 1, w: 2.3, label: 'PLATAFORMA +', tip: 'Plataforma maior.' },
-  multi:   { good: true,  d: 1, w: 2.4, label: 'MULTI', tip: 'Cada disco vira três.' },
+  multi:   { good: true,  d: 1, w: 1.2, label: 'MULTI', tip: 'Cada disco vira três.' },
   laser:   { good: true,  d: 2, w: 2.2, label: 'LASER', tip: 'A plataforma dispara lasers.' },
   life:    { good: true,  d: 3, w: 0.6, label: '+1 VIDA', tip: 'Uma vida a mais.' },
   missile: { good: true,  d: 4, w: 2,   label: 'MÍSSIL', tip: 'Um míssil busca o alvo e explode.' },
@@ -155,7 +156,7 @@ export const ABILITIES = {
   shock:     { name: 'ONDA DE CHOQUE', desc: 'Uma onda acerta os blocos mais perto e afasta o disco.', lv: ['4 blocos', '6 blocos', '8 blocos, dano 2'], cost: [95, 210, 380] },
   slow:      { name: 'CÂMERA LENTA', desc: 'O disco anda na metade da velocidade.', lv: ['5,5 s', '7 s', '8,5 s'], cost: [210, 420, 715] },
   magnet:    { name: 'ÍMÃ', desc: 'Segura o disco na plataforma. Solte para lançar.', lv: ['9 s', '12 s', '15 s'], cost: [75, 170, 325] },
-  megalaser: { name: 'MEGA LASER', desc: 'Um feixe destrói tudo em linha reta. A plataforma trava.', lv: ['feixe fino', 'feixe médio', 'feixe largo'], cost: [115, 230, 420] },
+  megalaser: { name: 'MEGA LASER', desc: 'Um feixe destrói tudo em linha reta. A plataforma trava.', lv: ['feixe fino', 'feixe médio', 'feixe largo'], cost: [230, 460, 790] },
   bolt:      { name: 'RELÂMPAGO', desc: 'Um raio pula de bloco em bloco. Acerta o chefão.', lv: ['5 blocos', '7 blocos', '9 blocos, dano 2'], cost: [245, 495, 850] },
 };
 // Passive perks: always on while equipped (one at a time, besides the active one).
@@ -821,16 +822,18 @@ export class Game {
     this.nightmare = !!mode.nightmare;
     this.secret = mode.secret ?? null;
     this.daily = mode.daily ?? null;
+    this.custom = mode.custom ?? null;   // CRIADOR DE FASES
+    if (this.custom) index = worldStart(Math.max(0, Math.min(WORLDS.length - 1, this.custom.w | 0)));
     if (this.secret !== null) index = worldStart(this.secret) + worldCount(this.secret) - 1;   // the disc as fast as at the chapter's boss
     if (this.daily) index = 30;
     this.startRun(index);
   }
-  get special() { return this.secret !== null || !!this.daily; }   // one stage on its own, back to the map after it
+  get special() { return this.secret !== null || !!this.daily || !!this.custom; }   // one stage on its own, back to the map after it
 
   // a bonus stage (a side street on the map); index sets the disc speed
   newBonus(b, again = false) {
     this.endless = null;
-    this.nightmare = false; this.secret = null; this.daily = null;
+    this.nightmare = false; this.secret = null; this.daily = null; this.custom = null;
     this.bonus = b;
     this.rainMax = again ? RAIN_AGAIN : RAIN_FIRST;
     this.ability = null; this.passive = null;   // no perks in the bonus stages
@@ -840,7 +843,7 @@ export class Game {
   // INFINITO: one endless stage where bricks keep coming down
   newEndless() {
     this.bonus = null;
-    this.nightmare = false; this.secret = null; this.daily = null;
+    this.nightmare = false; this.secret = null; this.daily = null; this.custom = null;
     this.endless = { t: 0, next: 25, order: 0, mechs: [], bossT: ENDLESS_BOSS, bosses: 0, breaks: 0, boss: null, music: 0, rowTop: 0, rowY: 0 };
     this.startRun(0);
   }
@@ -863,7 +866,7 @@ export class Game {
 
   loadLevel() {
     let st = this.endless ? this.endlessStage() : this.bonus ? getBonus(this.bonus) : this.secret !== null && this.secret !== undefined ? getSecret(this.secret)
-      : this.daily ? dailyStage(this.daily) : getStage(this.index);
+      : this.custom ? customStage(this.custom) : this.daily ? dailyStage(this.daily) : getStage(this.index);
     if (this.nightmare && !this.endless && !this.bonus && !this.special) st = nightmareStage(st, this.index);
     this.stage = st;
     softShapes = !this.endless && !this.nightmare && st.w === 0;   // only chapter 1
@@ -878,9 +881,10 @@ export class Game {
     this.mt = 0;
     this.press = 0;
     this.furyMul = 1;
-    this.sd = null;           // MORTE SÚBITA: { n0 } once the stage's clock ran out
+    this.sd = null;           // MORTE SÚBITA: { t0 } once only 7 bricks are left
     this.sdMul = 1;
     music.setFury(false);
+    music.setRate(1);
     const y0 = this.top + BRICK_TOP;
     this.bricks = [];
     st.rows.forEach((row, r) => {
@@ -913,9 +917,9 @@ export class Game {
     if (this.boss) this.fillBand(12);
     // the time for the 3rd star: by the stage's size, or by the chapter for a boss
     this.par = st.boss ? 100 + 12 * st.w : Math.round((30 + 1.4 * this.alive) / 5) * 5;
-    // MORTE SÚBITA (Sugestão do Wesley): every normal stage has a clock (1.2x the 3rd-star time; it was
-    // 1.5x before 0.20); when it runs out the disc speeds up as time goes by and blows up what it hits
-    this.sdLimit = st.boss || this.endless || this.bonus || this.tutorial ? 0 : Math.max(60, Math.round(this.par * 1.2 / 5) * 5);
+    // MORTE SÚBITA (Sugestão do Wesley): in every normal stage, once only 7 bricks are left the disc
+    // speeds up more and more as time goes by (before 0.21.1 a clock started it, and the disc exploded)
+    this.sdOn = !(st.boss || this.endless || this.bonus || this.tutorial) && this.alive > SD_LEFT;
     this.worldDone = false;
     this.blasts = [];
     this.bolts = [];
@@ -952,7 +956,7 @@ export class Game {
     const vl = this.pLvl('vida');
     if (vl && this.lives < 3 + vl) { this.lives++; this.float('+1 VIDA', W / 2, this.H - PADDLE_OFF - 120, 22); }
     const sub = st.name || (this.world.name + (this.mechs.length ? '  ·  ' + this.mechs.map((m) => MECHS[m].name).join(' + ') : ''));
-    this.banner = { text: st.boss ? 'CHEFÃO' : st.bonus ? 'BÔNUS' : st.secret ? 'FASE SECRETA' : st.daily ? 'DESAFIO DO DIA' : stageLabel(this.index),
+    this.banner = { text: st.boss ? 'CHEFÃO' : st.bonus ? 'BÔNUS' : st.secret ? 'FASE SECRETA' : st.daily ? 'DESAFIO DO DIA' : st.custom ? 'CRIADOR' : stageLabel(this.index),
       sub: st.boss ? st.boss.name : st.daily ? this.mechs.map((m) => MECHS[m].name).join('  ·  ') : sub, t: 2.4, max: 2.4 };
     if (st.nightmare && this.banner.text !== 'CHEFÃO') this.banner.sub = 'PESADELO  ·  ' + this.banner.sub;
     this.bonusT = 1.5;
@@ -1306,7 +1310,8 @@ export class Game {
 
   suddenDeath() {
     this.sd = { t0: this.stageT };
-    this.banner = { text: 'MORTE SÚBITA', sub: 'O DISCO ACELERA E EXPLODE', t: 2.6, max: 2.6 };
+    this.emit('suddenDeath');
+    this.banner = { text: 'MORTE SÚBITA', sub: 'O DISCO VAI ACELERANDO', t: 2.6, max: 2.6 };
     this.shake = Math.max(this.shake, 0.5);
     sfx.suddenDeath();
   }
@@ -1397,7 +1402,7 @@ export class Game {
     if (this.clearT > 0 || this.rewardHold) {
       this.clearT -= dt;
       if (this.clearT <= 0) {
-        if (!this.offered && this.stageCoins > 0 && !this.tutorial) {
+        if (!this.offered && this.stageCoins > 0 && !this.tutorial && !this.custom) {
           this.offered = true; this.rewardHold = true;
           this.emit('reward', this.stageCoins);
           return;
@@ -1428,8 +1433,11 @@ export class Game {
     }
 
     if (this.launched) this.stageT += dt;
-    if (this.sdLimit && !this.sd && this.alive > 0 && this.stageT >= this.sdLimit) this.suddenDeath();
-    if (this.sd) this.sdMul = Math.min(SD_MAX, 1.1 + SD_RAMP * (this.stageT - this.sd.t0));   // faster as time goes by
+    if (this.sdOn && !this.sd && this.alive > 0 && this.alive <= SD_LEFT) this.suddenDeath();
+    if (this.sd) {
+      this.sdMul = Math.min(SD_MAX, 1.1 + SD_RAMP * (this.stageT - this.sd.t0));   // faster as time goes by
+      music.setRate(1 + (this.sdMul - 1) * SD_MUSIC);   // and the music speeds up with the disc
+    }
     // a disc left sitting on the platform launches by itself
     if (this.holding) { this.holdT += dt; if (this.holdT >= AUTO_LAUNCH) this.launch(); } else this.holdT = 0;
 
@@ -2082,21 +2090,7 @@ export class Game {
       let amt = this.ballDamage();
       if (b.heavy > 0) { b.heavy--; amt *= 2; this.ring(br.x + br.w / 2, br.y + br.h / 2, 46); this.shake = Math.max(this.shake, 0.2); }
       this.damage(br, pierce, amt);
-      if (this.sd) this.sdBlast(br);
       if (bounce) return;
-    }
-  }
-
-  // MORTE SÚBITA: each hit blows up the bricks right next to it (left, right, above, below)
-  sdBlast(br) {
-    const x = br.x + br.w / 2, y = br.y + br.h / 2;
-    this.ring(x, y, 70); this.burst(x, y, 12, 1);
-    this.shake = Math.max(this.shake, 0.18);
-    sfx.blast();
-    for (const q of this.bricks) {
-      if (q === br || q.dead || q.out || !counts(q)) continue;
-      const dx = (q.x + q.w / 2 - x) / (br.w * 1.15), dy = (q.y + q.h / 2 - y) / (br.h * 1.6);
-      if (dx * dx + dy * dy <= 1) this.damage(q, false, 1);
     }
   }
 
@@ -2184,6 +2178,7 @@ export class Game {
   // and the middle in between; each in a different column when it can.
   markBricks() {
     if (this.bricks.some((b) => b.mark)) return;   // the stage places its own ? bricks
+    if (this.custom && this.custom.noCaps) return;   // CRIADOR DE FASES: a stage without capsules
     const ok = this.bricks.filter((b) => counts(b) && b.kind === 'n' && !b.shape && !b.inf && b.phase === undefined);   // a ? only on a full block: on a triangle it would sit outside it
     if (ok.length < 6) return;
     const rows = [...new Set(ok.map((b) => b.row))].sort((a, b) => b - a);   // front (lowest row) first
@@ -3075,7 +3070,7 @@ export class Game {
     }
 
     const pierce = !!this.effects.pierce;
-    const bc = pierce ? mix(col, WHITE, 0.7) : col;
+    const bc = col;
     const ts = this.plat.trail || 0, tp = ts === 3 ? this.palette() : null;
     for (const b of this.balls) {
       if (b.held) continue;
@@ -3084,7 +3079,7 @@ export class Game {
     this.renderPadPulses(c);
     c.globalCompositeOperation = 'source-over';
     const ds = discSprite(bc, BALL_R, this.plat.disc || 0);
-    const bomb = !!this.effects.bomb || !!this.sd;   // MORTE SÚBITA discs explode too
+    const bomb = !!this.effects.bomb;
     for (const b of this.balls) {
       c.save();
       c.translate(b.x, b.y);
@@ -3098,6 +3093,7 @@ export class Game {
         c.strokeStyle = rgba('#ffb04a', 0.9); c.lineWidth = 2.5; c.stroke();
         c.restore();
       }
+      if (pierce) this.renderSpikes(c, b);
       if (b.cap) {
         c.beginPath(); c.arc(b.x, b.y, b.r + 8 + 3 * Math.sin(this.t * 20), 0, TAU);
         c.strokeStyle = rgba(WHITE, 0.7); c.lineWidth = 2; c.stroke();
@@ -3211,6 +3207,7 @@ export class Game {
           glowText(c, 'SEM PERDER VIDA', W / 2 - 120, this.H * 0.5 + 112, 12, rgba(WHITE, S.lost ? 0.35 : 0.9), col, 'center', 700, S.lost ? 0 : 3);
           glowText(c, 'EM ATÉ ' + fmtTime(S.par), W / 2 + 120, this.H * 0.5 + 112, 12, rgba(WHITE, S.fast ? 0.9 : 0.35), col, 'center', 700, S.fast ? 3 : 0);
         }
+        glowText(c, 'TEMPO  ' + fmtTime(Math.floor(this.stageT)), W / 2, this.H * 0.5 + (S ? 156 : 64), 20, WHITE, col, 'center', 700, 5);   // how long this run took
       }
       c.globalAlpha = 1;
     }
@@ -3218,6 +3215,23 @@ export class Game {
     if (this.endless && !this.boss && this.endless.bossT <= 5 && this.endless.bossT > 0) this.renderBossCount(c);
     if (showHud) this.renderHud(c);
     if (showHud && this.upd && this.clearT <= 0 && !(this.boss && this.boss.dead)) this.renderUpd(c);
+  }
+
+  // PERFURAR: a crown of spikes turns around the disc and pulses (the BOMBA is a dashed ring)
+  renderSpikes(c, b) {
+    const n = 14, r0 = b.r - 1, len = 5 + 1.5 * Math.sin(this.t * 12), rot = this.t * 5;   // small: the disc looks about its own size
+    c.save();
+    c.beginPath();
+    for (let k = 0; k < n; k++) {
+      const a = rot + (k / n) * TAU, h = (TAU / n) * 0.3, tip = k % 2 ? len : len * 0.75;
+      c.moveTo(b.x + Math.cos(a - h) * r0, b.y + Math.sin(a - h) * r0);
+      c.lineTo(b.x + Math.cos(a) * (r0 + tip), b.y + Math.sin(a) * (r0 + tip));
+      c.lineTo(b.x + Math.cos(a + h) * r0, b.y + Math.sin(a + h) * r0);
+    }
+    c.fillStyle = rgba(this.col, 0.35); c.fill();
+    c.strokeStyle = rgba(mix(this.col, WHITE, 0.35), 0.95); c.lineWidth = 1.5; c.lineJoin = 'round';
+    c.shadowColor = this.col; c.shadowBlur = 10 * view.blur; c.stroke();
+    c.restore();
   }
 
   // INFINITO: the last 5 seconds before a boss, big in the middle of the field
@@ -3245,16 +3259,11 @@ export class Game {
       c.globalAlpha = 1;
     } else glowText(c, E ? fmtTime(E.t) : String(this.score), W / 2, hy, 36, WHITE, col, 'center', 700, 3);
     const sub = E ? this.score + ' PONTOS  ·  ' + (this.boss || E.intro ? 'CHEFÃO' : 'CHEFÃO EM ' + fmtTime(Math.max(0, E.bossT)))
-      : this.bonus ? this.bonus.name + (this.rainMul > 1 ? '  ·  COMBO x' + this.rainMul : '') : stageLabel(this.index) + '  ·  ' + (this.boss ? 'CHEFÃO' : this.world.name);
+      : this.bonus ? this.bonus.name + (this.rainMul > 1 ? '  ·  COMBO x' + this.rainMul : '') : (this.custom ? 'CRIADOR' : stageLabel(this.index)) + '  ·  ' + (this.boss ? 'CHEFÃO' : this.world.name) + '  ·  ' + fmtTime(Math.floor(this.stageT));
     if (this.sd) {
-      // the clock ran out: the warning pulses where the stage name was
+      // only 7 bricks left: the warning pulses where the stage name was
       c.globalAlpha = 0.6 + 0.4 * Math.abs(Math.sin(this.t * 5));
-      glowText(c, 'MORTE SÚBITA', W / 2, hy + 36, 14, WHITE, '#ff2d4a', 'center', 700, 8);
-      c.globalAlpha = 1;
-    } else if (this.sdLimit) {
-      const left = Math.max(0, this.sdLimit - this.stageT), low = left <= 10;
-      if (low) c.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(this.t * 6));
-      glowText(c, sub + '  ·  ' + fmtTime(Math.ceil(left)), W / 2, hy + 36, 13, low ? WHITE : rgba(col, 0.85), low ? '#ff2d4a' : col, 'center', 500, 4);
+      glowText(c, 'MORTE SÚBITA  ·  ' + fmtTime(Math.floor(this.stageT)), W / 2, hy + 36, 14, WHITE, '#ff2d4a', 'center', 700, 8);
       c.globalAlpha = 1;
     } else glowText(c, sub, W / 2, hy + 36, 13, rgba(col, 0.85), col, 'center', 500, 4);
     for (let i = 0; i < Math.min(this.bonus ? 1 : this.lives, 6); i++) drawHeart(c, 38 + i * 28, hy - 1, 10, col);   // the lives, as hearts

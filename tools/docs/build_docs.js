@@ -113,7 +113,7 @@ function cover(title, sub, heroFile) {
     new Paragraph({ spacing: { before: heroFile ? 900 : 200 }, children: [] }),
     new Paragraph({ style: 'Title', children: [run(title)] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [run(sub, { size: 28, color: INK })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 0.21.0  ·  10 de dezembro de 2026', { size: 22, color: GREY })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [run('Versão 0.22.0  ·  26 de dezembro de 2026', { size: 22, color: GREY })] }),
     ...(heroFile ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [img(heroFile, 250)] }), BR()] : []),
   ];
 }
@@ -138,7 +138,7 @@ doc.push(table(['Item', 'Descrição'], [
   ['Estilo visual', 'Fundo preto, uma cor de tema, linhas neon com brilho, rastros e partículas'],
   ['Tecnologia', 'HTML5 Canvas 2D, JavaScript (ES modules), Web Audio API; sem bibliotecas externas'],
   ['Idioma', 'Português (Brasil)'],
-  ['Versão', '0.21.0 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
+  ['Versão', '0.22.0 (os 10 capítulos, 3 fases bônus, 10 fases secretas, as estrelas, os modos INFINITO, PESADELO, DESAFIO DO DIA e 1x1, a demo do NEON FIGHTERS, 8 idiomas e o app Android)'],
 ], [2600, 7038]));
 doc.push(gap());
 doc.push(H2('1.1 A história'));
@@ -157,7 +157,7 @@ doc.push(table(['Ação', 'Celular', 'Computador'], [
   ['Mover a plataforma', 'Tocar na tela (ela vai até o dedo) e arrastar', 'Mouse ou setas / A e D'],
   ['Lançar o disco', 'Soltar o dedo (depois de 10 s parado, o disco sai sozinho)', 'Clique, espaço ou seta para cima'],
   ['Usar o perk ativo', 'Toque duplo ou botão redondo no canto', 'Tecla E ou Shift'],
-  ['Pausar', 'Botão no canto superior direito. Na pausa, CONTINUAR (grande) fica no meio, com MAPA (ou RECOMEÇAR, no INFINITO), BREAKERS (troca o visual e os perks sem sair da fase) e MENU embaixo; EFEITOS, MÚSICA e GUIA são ícones pequenos no canto de cima', 'Esc ou P'],
+  ['Pausar', 'Botão no canto superior direito. Na pausa, CONTINUAR (grande) fica no meio, com RECOMEÇAR, MAPA, BREAKERS (troca o visual e os perks sem sair da fase) e MENU embaixo; EFEITOS, MÚSICA e GUIA são ícones pequenos no canto de cima', 'Esc ou P'],
   ['Modo dev', '5 toques na versão + senha', '5 cliques na versão + senha (painel: tecla `)'],
 ], [2900, 3600, 3138]));
 doc.push(gap());
@@ -167,7 +167,7 @@ doc.push(P('O ponto onde o disco bate na plataforma muda a direção: nas pontas
 doc.push(H1('3. Estrutura do jogo'));
 doc.push(P('O jogo é dividido em **10 capítulos**. Cada capítulo traz uma mecânica nova e termina com um chefão que guarda o portão para o próximo capítulo. As mecânicas **não se acumulam todas**: cada fase usa a do seu capítulo e, no máximo, uma ou duas antigas escolhidas para ela (o mapa mostra as que aparecem em cada capítulo). O capítulo 10 troca de mecânica no meio da fase (ATUALIZAÇÃO) e o modo INFINITO mistura tudo. Na versão 0.9 os 10 capítulos estão completos, com 4 fases e 1 chefão cada (50 fases no total), e os capítulos 2, 5 e 8 têm uma **fase bônus** cada.'));
 doc.push(table(['#', 'Capítulo', 'Mecânica nova', 'Fases', 'Chefão', 'Status'], [
-  ['1', 'SUBÚRBIO', 'Nenhuma (só o básico)', 'QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL', 'SENTINELA', 'Jogável'],
+  ['1', 'SUBÚRBIO', 'Nenhuma (só o básico)', 'QUINTAL, CASA, LAJE, PONTO FINAL', 'SENTINELA', 'Jogável'],
   ['2', 'LAN HOUSE', 'DESLIZE', 'HORA AVULSA, PING ALTO, ÚLTIMA PARTIDA, CORUJÃO', 'SINGULARIDADE', 'Jogável'],
   ['3', 'HORA EXTRA', 'PRESSÃO', 'EXPEDIENTE, META DO TRIMESTRE, CORTE DE GASTOS, BANCO DE HORAS', 'O SUPERVISOR', 'Jogável'],
   ['4', 'MADRUGADA', 'FASE', 'INSÔNIA, TELA ACESA, TRÊS DA MANHÃ, CAFÉ FRIO', 'O RELÓGIO DE PONTO', 'Jogável'],
@@ -262,7 +262,7 @@ doc.push(table(['Formato', 'Estilo', 'Liberação', 'Animação ao bater', 'Mold
 doc.push(H2('5.2 Perks'));
 doc.push(P('Os perks são comprados e evoluídos (3 níveis) com **chips** na aba PERKS, que mostra **uma carta por vez**: o jogador desliza ou usa as setas para ver o próximo. Não há pré-requisito. Eles se dividem em **ATIVOS** e **PASSIVOS**, e o jogador equipa **um de cada**. O ativo carrega com os blocos quebrados pelo disco, pelo laser e pelo míssil (+7,5% por bloco, +20% por acerto no chefão); blocos destruídos pelo próprio perk não carregam e é usado com toque duplo, com o botão na tela ou com a tecla E. O passivo vale o tempo todo. Na primeira vez que o jogador abre a aba PERKS, um tutorial explica como eles funcionam, e o botão ? da aba mostra o tutorial de novo. Depois do primeiro chefão, um cartão pergunta se ele quer personalizar a plataforma. Cores, emblemas, discos, rastros e perks aparecem em ordem de preço.'));
 doc.push(table(['Perk ativo', 'Efeito', 'Nível 1', 'Nível 2', 'Nível 3'], [
-  ['MEGA LASER', 'Carrega 0,4 s no centro da plataforma e dispara um feixe que destrói tudo em linha reta. A plataforma fica travada enquanto dispara.', '85', '170', '310'],
+  ['MEGA LASER', 'Carrega 0,4 s no centro da plataforma e dispara um feixe que destrói tudo em linha reta. A plataforma fica travada enquanto dispara.', '230', '460', '790'],
   ['ONDA DE CHOQUE', 'Sai de onde a plataforma está (não acompanha o dedo), danifica os 4, 6 ou 8 blocos mais próximos e desvia para cima o disco que estiver perto da plataforma.', '70', '155', '280'],
   ['ESCUDO', 'Barreira embaixo da plataforma que rebate o disco por alguns segundos.', '55', '125', '240'],
   ['ÍMÃ', 'Puxa de leve o disco para a plataforma e o segura a cada toque; soltar mira e lança.', '55', '125', '240'],
@@ -299,13 +299,14 @@ doc.push(P('**Anúncio opcional:** ao vencer uma fase em que pegou moedas, o jog
 doc.push(...figure(path.join(IMG, '26_anuncio.png'), 200, 'O anúncio de teste do QUEBRABLOCO: uma bola de demolição abre um buraco no muro.'));
 doc.push(H2('6.1 Pontos e placar'));
 doc.push(P('Na campanha os pontos contam **por fase**: cada fase guarda o seu recorde, que aparece embaixo dela no mapa (e na tela de fim de jogo). Bater o recorde mostra NOVO RECORDE DA FASE.'));
+doc.push(P('Um **relógio** na linha de baixo do placar mostra há quanto tempo a fase está rolando, e a tela LIMPO mostra o **TEMPO** da fase. Quando faltam **7 blocos** (nas fases normais que começam com mais de 7), entra a **MORTE SÚBITA**: o disco começa a 1,1x e acelera 2,5% por segundo até 2,5x, e a música acelera junto, na metade desse ritmo. Um cartão explica a regra na primeira vez, e ela também fica no GUIA da pausa.'));
 doc.push(table(['Ação', 'Pontos'], [
   ['Acerto em bloco', '10 por acerto do combo (até 200)'], ['Bloco destruído', '50 por nível do bloco'], ['Fase concluída', '100 × número da fase'],
   ['Cápsula boa pega', '100'], ['Acerto no chefão', '250 (60 com laser ou míssil)'], ['Chefão derrotado', '5000'],
 ], [4000, 5638]));
 doc.push(P('O **PLACAR** (troféu), aberto no fim de jogo do INFINITO, é do modo **INFINITO** e mede o **tempo sobrevivido**. Ele tem três abas: **AQUI** (as 10 melhores partidas neste aparelho, com o número de chefões derrotados), **GERAL** e **SEMANA** (placar online, top 100 e a posição do jogador). O jogador escolhe um **apelido** de 3 a 10 letras ou números, sem criar conta.'));
 doc.push(H2('6.2 Modo INFINITO'));
-doc.push(P('Liberado depois de vencer a fase 2-1, o INFINITO é **uma fase só**: os blocos descem sem parar (como na PRESSÃO) e fileiras novas entram por cima; começa com 2 fileiras com poucos blocos, que vão enchendo em uns 3 minutos (e recomeçam vazias depois de cada chefão), e, se o campo esvaziar, elas entram bem mais rápido. Quando os blocos chegam na linha, um feixe sobe e destrói as três fileiras de baixo, e o jogador perde uma vida. O relógio no topo é a pontuação do placar; embaixo dele aparecem os **pontos** da partida, que também ficam na tela de fim de jogo e nas partidas da aba AQUI. Os blocos ficam mais resistentes e o disco mais rápido com o tempo.'));
+doc.push(P('Fica na aba INFINITO do mapa e é liberado depois de vencer o 2º chefão (fase 2-5). O INFINITO é **uma fase só**: os blocos descem sem parar (como na PRESSÃO) e fileiras novas entram por cima; começa com 2 fileiras com poucos blocos, que vão enchendo em uns 3 minutos (e recomeçam vazias depois de cada chefão), e, se o campo esvaziar, elas entram bem mais rápido. Quando os blocos chegam na linha, um feixe sobe e destrói as três fileiras de baixo, e o jogador perde uma vida. O relógio no topo é a pontuação do placar; embaixo dele aparecem os **pontos** da partida, que também ficam na tela de fim de jogo e nas partidas da aba AQUI. Os blocos ficam mais resistentes e o disco mais rápido com o tempo.'));
 for (const s of ['**Mecânicas que se misturam:** aos 25 s entra a primeira e, depois, uma nova a cada 40 s, com um cartão na primeira vez que o jogador a vê. Ficam no máximo 4 ao mesmo tempo: quando entra uma quinta, a mais antiga sai, então as combinações vivem mudando.', '**Um chefão a cada 2 min, em ordem:** primeiro o SENTINELA, depois a SINGULARIDADE e assim por diante; nos últimos 5 s uma contagem grande aparece na tela. Quando ele chega, os blocos estouram um atrás do outro, o disco volta sozinho para a plataforma e o chefão entra numa explosão. Aqui os chefões vêm com 60% da vida da campanha; depois do último, eles voltam do começo com o dobro disso (e o triplo na volta seguinte). Derrotar um chefão dá 10 moedas e os blocos voltam a descer, sem aviso na tela.', '**Todas as 13 cápsulas** valem desde o começo. O PERFURAR é mais curto aqui: 3 s.', '**Sem cartões no meio da partida:** um cartão só explica o modo na primeira partida. As mecânicas novas aparecem com o nome no topo, e o botão **GUIA ?** da pausa mostra, com animação, as mecânicas em jogo e as cápsulas (as que o jogador ainda não conhece vêm primeiro, marcadas como NOVO; um ! no botão avisa que há novidade).']) doc.push(B(s));
 doc.push(...figure(path.join(IMG, '28_infinito.png'), 200, 'O modo INFINITO: o relógio é a pontuação.'));
 doc.push(P('**Placar online (Supabase):** no fim de uma partida do INFINITO ela vai para uma fila e é enviada quando há internet e apelido. Partidas em que o modo dev foi usado não entram. O servidor só aceita a pontuação por funções do banco (supabase/schema.sql), que recusam apelidos inválidos, partidas impossíveis (blocos demais ou chefões demais para o tempo) e mais de um envio a cada 20 s. O placar fica desligado até o endereço do projeto e a chave pública serem colocados em www/js/online.js.'));
@@ -375,7 +376,7 @@ doc.push(P('Depois do falso travamento e do registro 10, o terminal carrega a **
 doc.push(...figure(path.join(IMG, '30_fighters.png'), 200, 'NEON FIGHTERS: a nave do ARCO contra as hordas.'));
 doc.push(H1('11. Créditos'));
 doc.push(P('A logo do jogo é um **patinho neon**, na cor do tema, embaixo do nome NEON BREAKER na tela inicial; o mesmo patinho é o ícone do app.'));
-doc.push(P('O menu inicial é uma lista de botões retangulares, um embaixo do outro, cada um com o ícone em cima e o nome embaixo: **JOGAR** (um pouco maior), **BREAKERS**, **1x1** e **OPÇÕES**, este na cor do tema, um pouco esmaecida; os outros modos ficam no mapa. O **INFINITO** fica numa rua lateral logo depois da fase 2-1 (com cadeado até ela ser vencida), o **NEON FIGHTERS** é um easter egg, uma nave pousada que aparece depois da torre, no fim do mapa, só depois de zerar. No canto superior direito fica um ícone redondo de **paleta**, que abre a cor do jogo. As OPÇÕES são uma lista com o ícone à esquerda do nome: **EFEITOS**, **MÚSICA** e **VIBRAÇÃO** com um switch, **SENSIBILIDADE**, **QUALIDADE** e **NEON** com o valor entre setas, **TUTORIAL** (VER: mostra só os cartões do tutorial, sem jogar, com um VOLTAR), **CRÉDITOS** e **RESETAR PROGRESSO** (dois toques), centralizadas na tela. No PC o jogo tem sempre o formato de um celular (720 × 1560) e o tamanho da janela só muda a escala (numa janela pequena ele é desenhado em 720 pixels de largura e reduzido, com o brilho mais suave, para não embaçar); no celular ele enche a tela. Todos os outros menus (pausas, fim de jogo, capítulo concluído, recompensa) seguem o mesmo estilo: uma lista de retângulos com o ícone em cima e o nome embaixo, e o VOLTAR do rodapé também tem ícone. A tela CRÉDITOS tem, em cima, os **arquivos dos chefões**: um quadrado com o desenho de cada chefão; o jogador toca num chefão já derrotado para reler o registro do diário. Embaixo ficam os créditos, e os ícones do GitHub e do Instagram ficam dos lados do VOLTAR.'));
+doc.push(P('O menu inicial é uma lista de botões retangulares, um embaixo do outro, cada um com o ícone em cima e o nome embaixo: **JOGAR** (um pouco maior), **BREAKERS**, **1x1** e **OPÇÕES**, este na cor do tema, um pouco esmaecida; os outros modos ficam no mapa, que tem três abas no topo: **CAMPANHA** (a cidade com as fases), **INFINITO** (JOGAR, com cadeado até vencer o 2º chefão, e PLACAR) e **1x1** (FÁCIL, NORMAL e DIFÍCIL contra a IA, com as vitórias e derrotas de cada nível, e 2 JOGADORES no mesmo celular); o botão 1x1 do menu abre o mapa já nessa aba. O **NEON FIGHTERS** é um easter egg, uma nave pousada que aparece depois da torre, no fim do mapa, só depois de zerar. No canto superior direito fica um ícone redondo de **paleta**, que abre a cor do jogo. As OPÇÕES são uma lista com o ícone à esquerda do nome: **EFEITOS**, **MÚSICA** e **VIBRAÇÃO** com um switch, **SENSIBILIDADE**, **QUALIDADE** e **NEON** com o valor entre setas, **TUTORIAL** (VER: mostra só os cartões do tutorial, sem jogar, com um VOLTAR), **CRÉDITOS** e **RESETAR PROGRESSO** (dois toques), centralizadas na tela. No PC o jogo tem sempre o formato de um celular (720 × 1560) e o tamanho da janela só muda a escala (numa janela pequena ele é desenhado em 720 pixels de largura e reduzido, com o brilho mais suave, para não embaçar); no celular ele enche a tela. Todos os outros menus (pausas, fim de jogo, capítulo concluído, recompensa) seguem o mesmo estilo: uma lista de retângulos com o ícone em cima e o nome embaixo, e o VOLTAR do rodapé também tem ícone. A tela CRÉDITOS tem, em cima, os **arquivos dos chefões**: um quadrado com o desenho de cada chefão; o jogador toca num chefão já derrotado para reler o registro do diário. Embaixo ficam os créditos, e os ícones do GitHub e do Instagram ficam dos lados do VOLTAR.'));
 doc.push(table(['Item', 'Detalhe'], [
   ['Autoria', 'Feito por Vinícius Costardi e Claude Code, desenvolvido em vibe code'],
   ['Fonte', 'Orbitron (Matt McInerney), embutida em www/fonts, licença SIL Open Font License 1.1'],
@@ -438,7 +439,7 @@ for (const s of ['O NEON FIGHTERS completo, com uma nave para cada breaker.', 'L
 
 const docFile = new Document({
   creator: 'Neon Breaker', title: 'Neon Breaker · Documentação', styles, numbering, features: { updateFields: true },
-  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 0.21.0') }, children: doc }],
+  sections: [{ properties: { page }, footers: { default: footer('Neon Breaker · Documentação 0.22.0') }, children: doc }],
 });
 
 // =====================================================================
@@ -446,7 +447,7 @@ const docFile = new Document({
 // =====================================================================
 const cl = [];
 cl.push(...cover('CHANGELOG', 'Histórico de versões do Neon Breaker', null));
-cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.0.1 a 0.0.9 foram alphas e a **0.0.10** foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x; a **0.21.0** é a versão atual. Desde a 0.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 0.11.3 para a 0.12.4).'));
+cl.push(P('Cada bloco de alterações do desenvolvimento virou uma versão. As versões 0.0.1 a 0.0.9 foram alphas e a **0.0.10** foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x; a **0.22.0** é a versão atual. Desde a 0.12.4, o segundo número muda quando entra algo grande e novo e o terceiro nos ajustes (por isso a versão pulou da 0.11.3 para a 0.12.4).'));
 cl.push(table(['Versão', 'Data', 'Resumo'], VERSIONS.map((x) => [x.v + (x.title.startsWith('alpha · ') ? ' alpha' : ''), x.date, x.title.replace(/^alpha · /, '')]), [1500, 1700, 6438]));
 for (const x of VERSIONS) {
   cl.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run('Versão ' + x.v + (x.title.startsWith('alpha · ') ? ' alpha' : ''))] }));

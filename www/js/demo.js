@@ -144,6 +144,16 @@ const SCENES = {
     pad(c, k, w / 2, h * 0.8);
     [3, 2, 1].forEach((n, i) => brick(c, k, w * 0.06 + i * 52, h * 0.82, 44, 18, { hp: n, label: String(n), a: 0.75 }));
   },
+  // MORTE SÚBITA: 7 bricks left and the disc bounces faster and faster
+  sudden(c, k, w, h, t) {
+    const L = 6, u = (t % L) / L, f = 1 + 1.5 * u, ph = (u + 0.75 * u * u) * 7;
+    const bw = w * 0.1, bh = h * 0.12, xs = row(7, w / 2, bw, 6), y = h * 0.12;
+    xs.forEach((x) => brick(c, k, x, y, bw, bh, {}));
+    pad(c, k, w / 2, h * 0.8);
+    disc(c, k, w / 2 + Math.sin(ph * 2.1) * w * 0.25, lerp(h * 0.72, y + bh + 10, tri(ph)));
+    label(c, k, '7 BLOCOS', w * 0.16, h * 0.9, 12, 0.7);
+    label(c, k, 'x' + f.toFixed(1), w * 0.86, h * 0.9, 15, 0.6 + 0.4 * u);
+  },
   angle(c, k, w, h, t) {
     const u = (t / 2.6) % 1, px = w / 2, py = h * 0.8;
     pad(c, k, px, py, 60);

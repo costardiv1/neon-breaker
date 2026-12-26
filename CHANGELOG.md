@@ -2,6 +2,28 @@
 
 Todas as mudanças do **Neon Breaker**. As versões 0.0.1 a 0.0.9 foram alphas e a 0.0.10 foi a primeira versão completa. O jogo ainda não foi lançado oficialmente, por isso tudo fica em 0.x.x.
 
+## [0.22.0] · 26/12/2026 · Abas no mapa e morte súbita nova
+
+### Adicionado
+
+- Abas no topo do mapa: CAMPANHA (a cidade com as fases), INFINITO (jogar e placar) e 1x1 (os três níveis da IA, com as suas vitórias e derrotas, e 2 jogadores). O botão 1x1 do menu abre o mapa já nessa aba.
+- Botão RECOMEÇAR na pausa das fases.
+- Relógio da fase na linha de baixo do placar, e o TEMPO da fase na tela LIMPO.
+- Fase nova no capítulo 1: CASA (1-2), no lugar da RUA DE TERRA.
+- Cartão que explica a MORTE SÚBITA na primeira vez que ela entra; a explicação também fica no GUIA da pausa.
+
+### Alterado
+
+- MORTE SÚBITA nova: entra quando faltam 7 blocos na fase. O disco começa a 1,1x e vai acelerando até 2,5x, e a música acelera junto. O disco não explode mais os blocos vizinhos.
+- O INFINITO saiu da rua do mapa e fica só na aba INFINITO. Agora ele é liberado depois do 2º chefão (fase 2-5).
+- MULTI cai com metade da chance de antes.
+- PERFURAR: o disco não fica mais branco; agora uma coroa de espinhos gira em volta dele.
+- MEGA LASER mais caro: 230, 460 e 790 moedas (quem já comprou fica com o nível que tem).
+
+### Corrigido
+
+- A PATENTE e SENTINELA: a fileira que o chefão chama não nasce mais encostada na faixa de blocos.
+
 ## [0.21.0] · 10/12/2026 · Mais triângulos e FPS estável
 
 ### Adicionado

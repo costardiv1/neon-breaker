@@ -241,7 +241,7 @@ class Sentinel extends Boss {
       this.beam = { b, t: 0.8 };
       sfx.capture();
     } else if (a === 'shots') this.shootAtPlayer(3);
-    else if (a === 'summon') this.g.summonRow(this.y0 + 175);
+    else if (a === 'summon') this.g.summonRow(Math.min(this.y0 + 175, this.bandY - 46));   // always above the band, also when the band is empty
   }
 
   holdBall(b, dt) {
@@ -1009,7 +1009,7 @@ class Patent extends Boss {
       this.beam = { b, t: 0.85 };
       g.float('PROCESSADO', this.cx, this.cy + 60, 22);
       sfx.capture();
-    } else if (a === 'summon') g.summonRow(this.cy + 70);
+    } else if (a === 'summon') g.summonRow(Math.min(this.cy + 70, this.bandY - 46));   // always above the band, also when the band is empty
     else if (a === 'shots') this.shootAtPlayer(4);
   }
 

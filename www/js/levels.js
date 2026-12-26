@@ -39,12 +39,17 @@ export const WORLDS = [
         '.1111111.',
         '../111\\..',
       ] },
-      { name: 'RUA DE TERRA', rows: [
-        '...222...',
-        '..11111..',
-        '.1111....',
-        '....1111.',
-        '../111\\..',
+      // drawn by Vinícius in the CRIADOR DE FASES (0.21.1, in place of RUA DE TERRA)
+      { name: 'CASA', art: true, rows: [
+        '32..][...',
+        '22.]11[..',
+        '1.]1111[.',
+        'X]111111[',
+        '1.111111.',
+        '1.121221.',
+        '1.121221.',
+        '1.121111.',
+        '111111111',
       ] },
       { name: 'LAJE', rows: [
         '...222...',
@@ -519,6 +524,23 @@ export const SECRETS = [
   { name: 'BURACO NEGRO', wells: [[0.25, 0.4], [0.75, 0.4], [0.5, 0.75]], orbit: true, rows: ['4.44444.4', '3333E3333', '.2222222.', '2E22222E2', '111111111'] },
   { name: 'TELA AZUL', pool: ['slide', 'phase', 'portals', 'gravity', 'armor', 'viral', 'descent'], rows: ['X4444444X', '4E44444E4', '333E3E333', '/2222222\\', 'BBBBBBBBB', '111111111'] },
 ];
+// CRIADOR DE FASES (editor.html): a stage drawn by hand, played on its own
+// c = { w, name, rows, mechs: [...] } (the bricks V, B, E, X, L bring their mechanic by themselves)
+export function customStage(c) {
+  const w = Math.max(0, Math.min(WORLDS.length - 1, c.w | 0)), world = WORLDS[w];
+  const rows = (c.rows || []).map((r) => (r + '.........').slice(0, 9));
+  const m = new Set(c.mechs || []), all = rows.join('');
+  if (all.includes('V')) m.add('viral');
+  if (all.includes('B')) m.add('armor');
+  if (all.includes('X')) m.add('walls');
+  if (all.includes('E')) m.add('blast');
+  if (all.includes('L')) m.add('censor');
+  const mechs = [...m];
+  return { w, s: -4, world, mech: mechs[0] || null, mechs, rows, name: c.name || 'MINHA FASE', custom: true,
+    wells: m.has('gravity') ? [[0.5, 0.45]] : undefined, portals: m.has('portals') ? [[0.14, 0.5, 0.86, 0.5]] : undefined,
+    bars: m.has('censor') ? 2 : undefined };
+}
+
 export function getSecret(w) {
   const world = WORLDS[w], st = SECRETS[w];
   const mechs = stageMechs(world.mech ? world : { mech: 'slide' }, { ...st, mech: world.mech || undefined });

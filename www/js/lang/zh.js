@@ -675,4 +675,11 @@ export default {"SENTINELA":"哨兵",
 "APAGÃO NO SEU LADO":"你这一侧断电",
 "APAGÃO NO OUTRO LADO":"对方一侧断电",
 "ÍMÃ: SEGURE E MIRE":"磁铁:按住并瞄准",
-"IA COM ÍMÃ":"AI 获得磁铁"};
+"IA COM ÍMÃ":"AI 获得磁铁",
+"O DISCO VAI ACELERANDO":"光盘越来越快",
+"TEMPO":"用时",
+"REGRA DAS FASES":"关卡规则",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"只剩#块砖时，光盘会越来越快。快点通关！",
+"CRIADOR":"编辑器",
+"CASA":"房子",
+"CAMPANHA":"战役"};

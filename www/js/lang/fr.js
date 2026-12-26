@@ -668,4 +668,11 @@ export default {"SENTINELA":"SENTINELLE",
 "APAGÃO NO SEU LADO":"PANNE DE TON CÔTÉ",
 "APAGÃO NO OUTRO LADO":"PANNE DE L'AUTRE CÔTÉ",
 "ÍMÃ: SEGURE E MIRE":"AIMANT : TIENS ET VISE",
-"IA COM ÍMÃ":"IA AVEC AIMANT"};
+"IA COM ÍMÃ":"IA AVEC AIMANT",
+"O DISCO VAI ACELERANDO":"LE DISQUE ACCÉLÈRE SANS ARRÊT",
+"TEMPO":"TEMPS",
+"REGRA DAS FASES":"RÈGLE DES NIVEAUX",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"Quand il reste # briques, le disque accélère de plus en plus. Finis le niveau vite !",
+"CRIADOR":"CRÉATEUR",
+"CASA":"MAISON",
+"CAMPANHA":"CAMPAGNE"};

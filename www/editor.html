@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Neon Breaker · Criador de fases</title>
+<link rel="icon" href="icon.svg?v=pato" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Orbitron"; src: url("fonts/Orbitron.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+  :root { --k: #00e5ff; --bg: #000; --dim: rgba(0, 229, 255, .35); --soft: rgba(0, 229, 255, .08); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: #fff; font: 15px/1.4 system-ui, sans-serif; }
+  body { padding: max(14px, env(safe-area-inset-top)) 14px 40px; max-width: 560px; margin: 0 auto; }
+  h1 { font: 800 22px Orbitron, sans-serif; letter-spacing: 3px; color: var(--k); text-align: center; margin: 6px 0 4px;
+    text-shadow: 0 0 10px var(--k); }
+  .sub { text-align: center; color: rgba(255,255,255,.6); font-size: 13px; margin-bottom: 16px; }
+  h2 { font: 700 12px Orbitron, sans-serif; letter-spacing: 2px; color: var(--k); margin: 18px 0 8px; }
+  input, select { width: 100%; background: #050a0c; color: #fff; border: 1.5px solid var(--dim); border-radius: 10px;
+    padding: 10px 12px; font: 600 15px Orbitron, sans-serif; letter-spacing: 1px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid var(--dim); border-radius: 999px; padding: 7px 12px; font: 700 11px Orbitron, sans-serif;
+    letter-spacing: 1px; color: rgba(255,255,255,.7); cursor: pointer; user-select: none; }
+  .chip.on { border-color: var(--k); color: #fff; background: var(--soft); box-shadow: 0 0 10px rgba(0,229,255,.35); }
+  .chip.auto { border-style: dashed; cursor: default; }
+  .hint { color: rgba(255,255,255,.5); font-size: 12px; margin-top: 6px; }
+  /* the palette */
+  .pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+  .pc { aspect-ratio: 1.25; border: 1.5px solid var(--dim); border-radius: 8px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer; user-select: none; padding: 2px; }
+  .pc.on { border-color: #fff; box-shadow: 0 0 12px var(--k); background: var(--soft); }
+  .pc .mini { width: 70%; height: 46%; }
+  .pc small { font: 700 8px Orbitron, sans-serif; letter-spacing: .5px; color: rgba(255,255,255,.65); margin-top: 3px; white-space: nowrap; }
+  /* the field */
+  .field { border: 1.5px solid var(--k); border-radius: 14px; padding: 10px 8px; box-shadow: 0 0 18px rgba(0,229,255,.25) inset;
+    background-image: linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size: 24px 24px; touch-action: none; }
+  .grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .cell { aspect-ratio: 1.6; border-radius: 5px; border: 1px dashed rgba(0,229,255,.13); position: relative; }
+  .b { position: absolute; inset: 0; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+    font: 800 11px Orbitron, sans-serif; color: #fff; }
+  .pad { height: 8px; width: 26%; margin: 26px auto 4px; border-radius: 8px 8px 2px 2px; border-top: 3px solid var(--k);
+    box-shadow: 0 -4px 12px rgba(0,229,255,.5); }
+  .tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  button { flex: 1; min-width: 90px; background: transparent; color: #fff; border: 1.5px solid var(--dim); border-radius: 12px;
+    padding: 11px 10px; font: 700 12px Orbitron, sans-serif; letter-spacing: 1px; cursor: pointer; }
+  button:active { background: var(--soft); }
+  button.big { border-color: var(--k); box-shadow: 0 0 14px rgba(0,229,255,.4); font-size: 15px; padding: 15px; }
+  textarea { width: 100%; height: 170px; background: #050a0c; color: #bff; border: 1.5px solid var(--dim); border-radius: 10px;
+    padding: 10px; font: 12px/1.45 ui-monospace, Consolas, monospace; }
+  .saved { display: flex; flex-direction: column; gap: 6px; }
+  .sv { display: flex; gap: 6px; align-items: center; border: 1px solid var(--dim); border-radius: 10px; padding: 6px 6px 6px 12px; }
+  .sv span { flex: 1; font: 700 12px Orbitron, sans-serif; letter-spacing: 1px; }
+  .sv button { flex: 0; min-width: 0; padding: 8px 10px; font-size: 10px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #001418; border: 1.5px solid var(--k);
+    border-radius: 999px; padding: 10px 18px; font: 700 12px Orbitron, sans-serif; letter-spacing: 1px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<h1>CRIADOR DE FASES</h1>
+<div class="sub">Escolha uma peça e toque (ou arraste) na grade. Depois é só testar.</div>
+
+<div class="row2">
+  <div><h2>NOME</h2><input id="name" maxlength="18" value="MINHA FASE"></div>
+  <div><h2>CAPÍTULO</h2><select id="world"></select></div>
+</div>
+<div class="hint">O capítulo define a cor, a música e a velocidade do disco.</div>
+
+<h2>MECÂNICAS</h2>
+<div class="chips" id="mechs"></div>
+<div class="hint" id="autoHint">Muralha, hexágono, vírus, placa e gota já trazem a mecânica delas sozinhos.</div>
+
+<h2>CÁPSULAS ?</h2>
+<div class="chips" id="caps"></div>
+<div class="hint" id="capsHint"></div>
+
+<h2>PEÇAS</h2>
+<div class="pal" id="pal"></div>
+
+<h2>CAMPO</h2>
+<div class="field" id="field"><div class="grid" id="grid"></div><div class="pad"></div></div>
+<div class="tools">
+  <button id="addRow">+ FILEIRA</button>
+  <button id="delRow">− FILEIRA</button>
+  <button id="mirror">ESPELHAR ◧</button>
+  <button id="clear">LIMPAR</button>
+</div>
+
+<div class="tools" style="margin-top:16px">
+  <button class="big" id="test">▶ TESTAR NO JOGO</button>
+</div>
+<div class="tools">
+  <button id="save">SALVAR</button>
+  <button id="copy">COPIAR TEXTO</button>
+</div>
+
+<h2>MINHAS FASES</h2>
+<div class="saved" id="saved"></div>
+
+<h2>TEXTO DA FASE</h2>
+<textarea id="out" readonly></textarea>
+<div class="hint">É esse texto que você me manda para a fase entrar no jogo.</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { WORLDS, MECHS } from './js/levels.js';
+
+const K = '#00e5ff';
+const COLS = 9, MAX_ROWS = 18, MIN_ROWS = 1;
+// the pieces: char, name, look
+const PIECES = [
+  ['.', 'BORRACHA'], ['1', '1 BATIDA'], ['2', '2 BATIDAS'], ['3', '3 BATIDAS'], ['4', '4 BATIDAS'],
+  ['?', 'CÁPSULA'], ['X', 'MURALHA'], ['E', 'HEXÁGONO'], ['V', 'VÍRUS'], ['B', 'PLACA'], ['L', 'GOTA'],
+  ['/', 'TRI ◥'], ['\\', 'TRI ◤'], [']', 'TRI ◢'], ['[', 'TRI ◣'],
+];
+// the mechanics you can switch on (the ones bricks bring are automatic)
+const PICK = ['slide', 'gravity', 'portals', 'phase', 'descent'];
+const AUTO = { X: 'walls', E: 'blast', V: 'viral', B: 'armor', L: 'censor' };
+
+const mixW = (k) => (t) => { const n = parseInt(k.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return `rgb(${Math.round(r + (255 - r) * t)},${Math.round(g + (255 - g) * t)},${Math.round(b + (255 - b) * t)})`; };
+const tone = mixW(K);
+const dark = `rgb(0,${Math.round(229 * 0.65)},${Math.round(255 * 0.65)})`;
+const tier = (n) => (n === 1 ? dark : n === 2 ? K : n === 3 ? tone(0.3) : tone(0.55));
+
+// how a piece looks (inside a cell or on the palette)
+function look(el, ch) {
+  el.innerHTML = '';
+  if (ch === '.') { el.style.cssText = ''; return; }
+  const b = document.createElement('div'); b.className = 'b';
+  let border = K, fill = 'rgba(0,229,255,.12)', text = '', clip = '', glow = 6;
+  if ('1234'.includes(ch)) { border = tier(+ch); fill = 'rgba(0,229,255,' + (0.06 + 0.06 * +ch) + ')'; text = ch === '1' ? '' : ch; }
+  if (ch === '?') { text = '?'; border = '#fff'; }
+  if (ch === 'X') { border = 'rgba(255,255,255,.55)'; fill = 'repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 3px,transparent 3px 7px)'; glow = 0; }
+  if (ch === 'E') { border = '#ffb04a'; fill = 'rgba(255,176,74,.18)'; clip = 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)'; text = '✸'; }
+  if (ch === 'V') { border = '#7dff5a'; fill = 'rgba(125,255,90,.18)'; clip = 'polygon(50% 0,100% 50%,50% 100%,0 50%)'; text = '✦'; }
+  if (ch === 'B') { border = K; fill = 'linear-gradient(transparent 62%, rgba(255,255,255,.75) 62%)'; text = '2'; }
+  if (ch === 'L') { border = '#ff4fd8'; fill = 'rgba(255,79,216,.18)'; text = '💧'; }
+  // the same corners as the game (game.js, TRI)
+  if (ch === '/') clip = 'polygon(0 0,100% 0,100% 100%)';
+  if (ch === '\\') clip = 'polygon(0 0,100% 0,0 100%)';
+  if (ch === ']') clip = 'polygon(100% 0,100% 100%,0 100%)';
+  if (ch === '[') clip = 'polygon(0 0,100% 100%,0 100%)';
+  b.style.background = fill;
+  if (clip) { b.style.clipPath = clip; b.style.background = border; b.style.opacity = '.75'; }
+  else { b.style.border = '2px solid ' + border; b.style.boxShadow = glow ? `0 0 ${glow}px ${border}` : ''; }
+  b.textContent = text;
+  el.appendChild(b);
+}
+
+// ---------- state ----------
+const blank = () => ({ v: 2, name: 'MINHA FASE', w: 0, mechs: [], rows: Array.from({ length: 7 }, () => '.........') });
+let st;
+try { st = JSON.parse(localStorage.getItem('nb_editor') || 'null'); } catch (e) { st = null; }
+if (!st || !Array.isArray(st.rows)) st = blank();
+// the first version drew the triangles flipped: stages saved then keep the look they were drawn with
+const SWAP = { '/': '\\', '\\': '/', ']': '[', '[': ']' };
+const fix = (f) => { if (!f.v) { f.rows = f.rows.map((r) => r.replace(/[\/\\\[\]]/g, (c) => SWAP[c])); f.v = 2; } return f; };
+st = fix(st); localStorage.setItem('nb_editor', JSON.stringify(st));
+try { const L0 = JSON.parse(localStorage.getItem('nb_editor_list') || '[]'); if (L0.some((f) => !f.v)) localStorage.setItem('nb_editor_list', JSON.stringify(L0.map(fix))); } catch (e) { /* ignore */ }
+let brush = '1';
+const $ = (id) => document.getElementById(id);
+
+function store() { localStorage.setItem('nb_editor', JSON.stringify(st)); renderOut(); renderAuto(); }
+
+// ---------- chapter and mechanics ----------
+WORLDS.forEach((w, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + ' · ' + w.name; $('world').appendChild(o); });
+$('world').value = st.w;
+$('world').onchange = () => { st.w = +$('world').value; store(); };
+$('name').value = st.name;
+$('name').oninput = () => { st.name = $('name').value.toUpperCase(); store(); };
+
+function renderMechs() {
+  const box = $('mechs'); box.innerHTML = '';
+  for (const m of PICK) {
+    const c = document.createElement('div');
+    c.className = 'chip' + (st.mechs.includes(m) ? ' on' : '');
+    c.textContent = MECHS[m].name; c.title = MECHS[m].text;
+    c.onclick = () => {
+      st.mechs = st.mechs.includes(m) ? st.mechs.filter((x) => x !== m) : [...st.mechs, m];
+      if (m === 'slide' && st.mechs.includes('slide')) st.mechs = st.mechs.filter((x) => x !== 'descent');   // they don't mix
+      if (m === 'descent' && st.mechs.includes('descent')) st.mechs = st.mechs.filter((x) => x !== 'slide');
+      renderMechs(); store();
+    };
+    box.appendChild(c);
+  }
+  for (const m of autoMechs()) {
+    const c = document.createElement('div'); c.className = 'chip on auto'; c.textContent = MECHS[m].name; box.appendChild(c);
+  }
+}
+const autoMechs = () => [...new Set(Object.entries(AUTO).filter(([ch]) => st.rows.join('').includes(ch)).map(([, m]) => m))];
+function renderAuto() { renderMechs(); renderCaps(); }
+// the ? bricks: placed by hand, or the game spreads 5 to 9 by itself (like every stage), or none
+function renderCaps() {
+  const own = st.rows.join('').includes('?'), box = $('caps'); box.innerHTML = '';
+  if (own) { $('capsHint').textContent = 'Você colocou cápsulas na grade: o jogo usa só essas.'; return; }
+  for (const [v, label] of [[false, 'O JOGO ESPALHA'], [true, 'SEM CÁPSULAS']]) {
+    const c = document.createElement('div'); c.className = 'chip' + (!!st.noCaps === v ? ' on' : ''); c.textContent = label;
+    c.onclick = () => { st.noCaps = v; store(); };
+    box.appendChild(c);
+  }
+  $('capsHint').textContent = st.noCaps ? 'Nenhuma cápsula vai cair nesta fase.' : 'Sem nenhum ? na grade, o jogo coloca de 5 a 9 em blocos sorteados, como nas fases normais.';
+}
+
+// ---------- palette ----------
+for (const [ch, name] of PIECES) {
+  const p = document.createElement('div'); p.className = 'pc' + (ch === brush ? ' on' : '');
+  const m = document.createElement('div'); m.className = 'mini'; m.style.position = 'relative'; look(m, ch);
+  if (ch === '.') { m.textContent = '✕'; m.style.cssText = 'display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:18px'; }
+  const s = document.createElement('small'); s.textContent = name;
+  p.append(m, s);
+  p.onclick = () => { brush = ch; document.querySelectorAll('.pc').forEach((x) => x.classList.remove('on')); p.classList.add('on'); };
+  $('pal').appendChild(p);
+}
+
+// ---------- grid (tap or drag to paint) ----------
+function renderGrid() {
+  const g = $('grid'); g.innerHTML = '';
+  st.rows.forEach((row, r) => {
+    for (let c = 0; c < COLS; c++) {
+      const cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.r = r; cell.dataset.c = c;
+      look(cell, row[c] || '.');
+      g.appendChild(cell);
+    }
+  });
+}
+function paint(el) {
+  if (!el || !el.dataset || el.dataset.r === undefined) return;
+  const r = +el.dataset.r, c = +el.dataset.c, row = st.rows[r];
+  if (row[c] === brush) return;
+  st.rows[r] = row.slice(0, c) + brush + row.slice(c + 1);
+  look(el, brush);
+  store();
+}
+let down = false;
+const at = (e) => { const t = e.touches ? e.touches[0] : e; return document.elementFromPoint(t.clientX, t.clientY)?.closest('.cell'); };
+$('grid').addEventListener('pointerdown', (e) => { down = true; paint(at(e)); e.preventDefault(); });
+window.addEventListener('pointermove', (e) => { if (down) paint(at(e)); });
+window.addEventListener('pointerup', () => { down = false; });
+
+$('addRow').onclick = () => { if (st.rows.length < MAX_ROWS) { st.rows.push('.........'); renderGrid(); store(); } };
+$('delRow').onclick = () => { if (st.rows.length > MIN_ROWS) { st.rows.pop(); renderGrid(); store(); } };
+// the left half copied to the right (triangles flip)
+const FLIP = { '/': '\\', '\\': '/', ']': '[', '[': ']' };
+$('mirror').onclick = () => {
+  st.rows = st.rows.map((r) => { const a = r.split(''); for (let c = 0; c < 4; c++) a[8 - c] = FLIP[a[c]] || a[c]; return a.join(''); });
+  renderGrid(); store(); toast('ESQUERDA COPIADA PARA A DIREITA');
+};
+$('clear').onclick = () => { if (confirm('Apagar todos os blocos?')) { st.rows = st.rows.map(() => '.........'); renderGrid(); store(); } };
+
+// ---------- test, save, copy ----------
+const bricks = () => st.rows.join('').replace(/[.X]/g, '').length;
+$('test').onclick = () => {
+  if (!bricks()) { toast('COLOQUE ALGUM BLOCO PRIMEIRO'); return; }
+  store();
+  location.href = 'index.html#editor';
+};
+const list = () => { try { return JSON.parse(localStorage.getItem('nb_editor_list') || '[]'); } catch (e) { return []; } };
+function renderSaved() {
+  const box = $('saved'); box.innerHTML = '';
+  const L = list();
+  if (!L.length) { box.innerHTML = '<div class="hint">Nenhuma fase salva ainda.</div>'; return; }
+  L.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'sv';
+    const s = document.createElement('span'); s.textContent = f.name + '  ·  CAP. ' + (f.w + 1);
+    const open = document.createElement('button'); open.textContent = 'ABRIR';
+    open.onclick = () => { st = JSON.parse(JSON.stringify(f)); $('world').value = st.w; $('name').value = st.name; renderGrid(); store(); toast('FASE ABERTA'); };
+    const del = document.createElement('button'); del.textContent = '✕';
+    del.onclick = () => { if (confirm('Apagar "' + f.name + '"?')) { const L2 = list(); L2.splice(i, 1); localStorage.setItem('nb_editor_list', JSON.stringify(L2)); renderSaved(); } };
+    d.append(s, open, del); box.appendChild(d);
+  });
+}
+$('save').onclick = () => {
+  const L = list(), i = L.findIndex((f) => f.name === st.name);
+  if (i >= 0) L[i] = st; else L.push(st);
+  localStorage.setItem('nb_editor_list', JSON.stringify(L));
+  renderSaved(); toast('SALVA');
+};
+function text() {
+  const mechs = [...new Set([...st.mechs, ...autoMechs()])];
+  return `// capítulo ${st.w + 1} (${WORLDS[st.w].name})` + (mechs.length ? ` · mecânicas: ${mechs.join(', ')}` : '') + '\n'
+    + `{ name: '${st.name.replace(/'/g, '')}', rows: [\n` + st.rows.map((r) => `  '${r.replace(/\\/g, '\\\\')}',`).join('\n') + '\n] },';
+}
+function renderOut() { $('out').value = text(); }
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(text()); toast('TEXTO COPIADO'); }
+  catch (e) { $('out').select(); document.execCommand('copy'); toast('TEXTO COPIADO'); }
+};
+
+let tt = 0;
+function toast(s) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); }
+
+renderGrid(); renderMechs(); renderCaps(); renderSaved(); renderOut();
+</script>
+</body>
+</html>

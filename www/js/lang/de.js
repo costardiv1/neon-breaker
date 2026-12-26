@@ -671,4 +671,11 @@ export default {"SENTINELA":"WÄCHTER",
 "APAGÃO NO SEU LADO":"STROMAUSFALL AUF DEINER SEITE",
 "APAGÃO NO OUTRO LADO":"STROMAUSFALL DRÜBEN",
 "ÍMÃ: SEGURE E MIRE":"MAGNET: HALTEN UND ZIELEN",
-"IA COM ÍMÃ":"KI MIT MAGNET"};
+"IA COM ÍMÃ":"KI MIT MAGNET",
+"O DISCO VAI ACELERANDO":"DIE SCHEIBE WIRD IMMER SCHNELLER",
+"TEMPO":"ZEIT",
+"REGRA DAS FASES":"LEVELREGEL",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"Wenn noch # Blöcke übrig sind, wird die Scheibe immer schneller. Schaff das Level schnell!",
+"CRIADOR":"EDITOR",
+"CASA":"HAUS",
+"CAMPANHA":"KAMPAGNE"};

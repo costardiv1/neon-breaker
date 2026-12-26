@@ -512,7 +512,8 @@ class Music {
     const now = this.s.ctx.currentTime;
     if (d.name !== name) { d.el.src = new URL('../music/' + name + '.mp3', import.meta.url).href; d.name = name; }
     try { d.el.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
-    d.el.playbackRate = this.fury ? FURY_RATE : 1;
+    if (!this.cur || this.cur.name !== name) this.rate = 1;   // another track: back to its normal speed
+    d.el.playbackRate = this.speed();
     d.stopAt = 0;
     d.g.gain.cancelScheduledValues(now);
     d.g.gain.setValueAtTime(fade < XFADE ? 0 : d.g.gain.value, now);
@@ -529,9 +530,18 @@ class Music {
     d.stopAt = performance.now() + XFADE * 1000 + 150;
   }
 
+  speed() { return (this.fury ? FURY_RATE : 1) * (this.rate || 1); }
+
   setFury(f) {
     this.fury = f;
-    if (this.cur) this.cur.el.playbackRate = f ? FURY_RATE : 1;
+    if (this.cur) this.cur.el.playbackRate = this.speed();
+  }
+
+  // MORTE SÚBITA: the track speeds up with the disc (only touched when it changes a little, not every frame)
+  setRate(r) {
+    if (Math.abs(r - (this.rate || 1)) < 0.01 && (r !== 1 || this.rate === 1)) return;
+    this.rate = r;
+    if (this.cur) this.cur.el.playbackRate = this.speed();
   }
 
   duck(on) {

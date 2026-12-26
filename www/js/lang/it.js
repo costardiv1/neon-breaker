@@ -633,4 +633,11 @@ export default {"SENTINELA":"SENTINELLA",
 "APAGÃO NO SEU LADO":"BLACKOUT DAL TUO LATO",
 "APAGÃO NO OUTRO LADO":"BLACKOUT DALL'ALTRO LATO",
 "ÍMÃ: SEGURE E MIRE":"CALAMITA: TIENI E MIRA",
-"IA COM ÍMÃ":"IA CON CALAMITA"};
+"IA COM ÍMÃ":"IA CON CALAMITA",
+"O DISCO VAI ACELERANDO":"IL DISCO ACCELERA SEMPRE DI PIÙ",
+"TEMPO":"TEMPO",
+"REGRA DAS FASES":"REGOLA DEI LIVELLI",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"Quando restano # blocchi, il disco accelera sempre di più. Finisci il livello in fretta!",
+"CRIADOR":"EDITOR",
+"CASA":"CASA",
+"CAMPANHA":"CAMPAGNA"};

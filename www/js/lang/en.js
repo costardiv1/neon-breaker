@@ -669,4 +669,11 @@ export default {"SENTINELA":"SENTINEL",
 "APAGÃO NO SEU LADO":"BLACKOUT ON YOUR SIDE",
 "APAGÃO NO OUTRO LADO":"BLACKOUT ON THE OTHER SIDE",
 "ÍMÃ: SEGURE E MIRE":"MAGNET: HOLD AND AIM",
-"IA COM ÍMÃ":"AI WITH MAGNET"};
+"IA COM ÍMÃ":"AI WITH MAGNET",
+"O DISCO VAI ACELERANDO":"THE DISC KEEPS SPEEDING UP",
+"TEMPO":"TIME",
+"REGRA DAS FASES":"STAGE RULE",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"When # bricks are left, the disc keeps speeding up. Finish the stage fast!",
+"CRIADOR":"CREATOR",
+"CASA":"HOUSE",
+"CAMPANHA":"CAMPAIGN"};

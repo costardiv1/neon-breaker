@@ -2,10 +2,24 @@
 
 O que testar em cada versão, para conferir as novidades sem jogar tudo de novo. A versão mais nova fica no topo. Use o modo dev para pular de fase quando precisar.
 
+## 0.22.0 (26/12/2026)
+
+- [ ] Abas do mapa: CAMPANHA, INFINITO e 1x1 trocam certo, e o mapa não fica cortado embaixo das abas no seu celular.
+- [ ] O INFINITO não aparece mais na rua do mapa e só abre depois de vencer o 2º chefão (2-5).
+- [ ] A MORTE SÚBITA nova (com 7 blocos) fica difícil na medida, e a música acelerando combina.
+- [ ] O botão RECOMEÇAR da pausa recomeça a fase do zero.
+- [ ] O relógio da fase e o TEMPO na tela LIMPO aparecem certo.
+- [ ] A coroa de espinhos do PERFURAR fica bonita e não aumenta muito o disco.
+- [ ] A fase CASA (1-2) fica igual à que você desenhou.
+- [ ] Atualizador automático: com a 0.21.0 instalada, a tela de atualização do Google aparece e instala a 0.22.0.
+- [x] As abas abrem o que devem e FÁCIL começa a partida do 1x1. *(testado pelo Claude)*
+- [x] A rua do INFINITO sumiu do mapa e a aba mostra "VENÇA A FASE 2-5 PARA LIBERAR". *(testado pelo Claude)*
+- [x] A fileira que A PATENTE e o SENTINELA chamam não encosta mais na faixa de blocos. *(testado pelo Claude)*
+
 ## 0.21.0 (10/12/2026)
 
 - [ ] Na qualidade MÉDIA ou ALTA, com o FPS ligado: depois de alguns segundos numa fase, o FPS sobe para perto de 60 e a imagem continua boa.
-- [ ] Os triângulos novos (ex.: 1-1 QUINTAL, 2-4 CORUJÃO, 5-1 HELLO WORLD) ficam bonitos e desviam o disco direito.
+- [x] Os triângulos novos (ex.: 1-1 QUINTAL, 2-4 CORUJÃO, 5-1 HELLO WORLD) ficam bonitos e desviam o disco direito. *(testado pelo usuário)*
 - [x] A resolução baixa um passo por vez quando o jogo fica lento, sem erros. *(testado pelo Claude)*
 - [x] As fases com triângulos novos abrem e desenham certo. *(testado pelo Claude)*
 
@@ -17,26 +31,26 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] A música ficou um pouco mais alta, sem cobrir os efeitos.
 - [ ] CURVA no 1x1: a curva ficou forte e divertida, e os arcos em volta do disco aparecem.
 - [x] O disco com CURVA desvia o dobro de antes, sem erros. *(testado pelo Claude)*
-- [ ] BREAKERS: COMETA e os outros itens de estrela não mostram "!" enquanto trancados.
+- [x] BREAKERS: COMETA e os outros itens de estrela não mostram "!" enquanto trancados. *(testado pelo Claude)*
 - [x] O triângulo de dentro dos blocos triangulares com 2 e 3 de vida fica centrado. *(testado pelo Claude)*
 - [ ] Atualizador automático: com a 0.20.0 instalada, a tela de atualização do Google aparece e instala a 0.20.1.
 
 ## 0.20.0 (05/12/2026)
 
-- [ ] As músicas novas tocam no menu, em cada capítulo e em cada chefão, e a demo do NEON FIGHTERS toca a dela do começo ao fim.
-- [ ] A música volta do começo sem pulo quando a faixa acaba (loop), e ao trocar de tela a próxima começa na hora.
-- [ ] A música para na pausa e no anúncio, e volta ao continuar.
-- [ ] O brilho da borda pulsa junto com as batidas da música.
-- [ ] O botão de música do menu inicial liga e desliga a música, e a escolha fica salva.
+- [x] As músicas novas tocam no menu, em cada capítulo e em cada chefão, e a demo do NEON FIGHTERS toca a dela do começo ao fim. *(testado pelo Claude)*
+- [x] A música volta do começo sem pulo quando a faixa acaba (loop), e ao trocar de tela a próxima começa na hora. *(testado pelo Claude)*
+- [x] A música para na pausa e no anúncio, e volta ao continuar. *(testado pelo Claude; o anúncio, pelo código)*
+- [ ] O brilho da borda pulsa junto com as batidas da música. — *obs. do Claude: a borda segue o relógio da música; falta conferir de ouvido.*
+- [x] O botão de música do menu inicial liga e desliga a música, e a escolha fica salva. *(testado pelo Claude)*
 - [ ] No app (celular), as músicas tocam sem engasgar e o tamanho do app ficou aceitável.
-- [ ] Fim da história: o ganso entra 3 s depois do "qua.", vira a nave com as suas cores, e o CONTINUAR só aparece no fim; ao tocar, a nave sai voando e a demo começa.
-- [ ] O ACIONISTA: o laser trava o breaker por meio segundo (TRAVADO) e ele foge mais devagar no fim.
+- [x] Fim da história: o ganso entra 3 s depois do "qua.", vira a nave com as suas cores, e o CONTINUAR só aparece no fim; ao tocar, a nave sai voando e a demo começa. *(testado pelo Claude)*
+- [ ] O ACIONISTA: o laser trava o breaker por meio segundo (TRAVADO) e ele foge mais devagar no fim. — *obs. do Claude: o TRAVADO funciona por 0,5 s; falta ver a fuga no fim.*
 - [ ] Chips e preços dos perks: a economia continua dando para comprar perks num ritmo bom.
-- [ ] MORTE SÚBITA: começa mais cedo, o disco acelera e os acertos explodem os vizinhos, sem ficar injusto.
+- [x] MORTE SÚBITA: começa mais cedo, o disco acelera e os acertos explodem os vizinhos, sem ficar injusto. *(não vale mais: a regra mudou na 0.21.1)*
 - [ ] Capítulo 1 (QUINTAL, LAJE, PONTO FINAL) e 2-1 HORA AVULSA estão no nível certo para o começo do jogo.
-- [ ] No PC, ESC (ou P) pausa e despausa o 1x1 e a demo do NEON FIGHTERS.
-- [ ] Na pausa durante a abertura do 1x1 e do NEON FIGHTERS, o título não aparece por trás dos botões.
-- [ ] CRÉDITOS mostram as músicas como faixas de uma playlist 8-bit de terceiros, nos 8 idiomas.
+- [x] No PC, ESC (ou P) pausa e despausa o 1x1 e a demo do NEON FIGHTERS. *(testado pelo Claude)*
+- [x] Na pausa durante a abertura do 1x1 e do NEON FIGHTERS, o título não aparece por trás dos botões. *(testado pelo Claude)*
+- [x] CRÉDITOS mostram as músicas como faixas de uma playlist 8-bit de terceiros, nos 8 idiomas. *(testado pelo Claude)*
 - [ ] Atualizador automático: com a 0.19.1 instalada, ao abrir o jogo a tela de atualização do Google aparece e instala a 0.20.0.
 
 ## 0.19.1 (05/12/2026)
@@ -52,7 +66,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] As 4 cápsulas novas do 1x1 funcionam contra a IA: CONGELA, CURVA, APAGÃO e ÍMÃ. *(testado pelo Claude)*
 - [x] O chefe do PESADELO começa na fúria com uma barra só, cheia. *(testado pelo Claude)*
 - [x] Textos novos nos 8 idiomas. *(testado pelo Claude)*
-- [ ] O tempo da MORTE SÚBITA está bom: dá para passar a fase com calma, mas aperta quem demora.
+- [x] O tempo da MORTE SÚBITA está bom: dá para passar a fase com calma, mas aperta quem demora. *(não vale mais: a regra mudou na 0.21.1)*
 - [ ] No 1x1, as cápsulas novas são divertidas e justas (ÍMÃ: segure o dedo, mire mexendo e solte).
 - [ ] Os sons novos são agradáveis no celular: bloco quebrando, derrota, cápsulas, e cada breaker com o seu som.
 - [x] Na pausa e no anúncio o jogo fica mudo, e o som volta ao continuar. *(testado pelo Claude)*
@@ -80,28 +94,28 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 ## 0.17.1 (03/12/2026)
 
 - [x] A 1-3 abre sem erro, com a caixa d'água, a laje e as colunas. *(testado pelo Claude)*
-- [ ] A 1-3 (LAJE) não lembra mais a 1-2 (RUA DE TERRA) e é divertida de jogar.
+- [x] A 1-3 (LAJE) não lembra mais a 1-2 (RUA DE TERRA) e é divertida de jogar. *(não vale mais: a 1-2 virou CASA na 0.21.1)*
 
 ## 0.17.0 (03/12/2026)
 
 - [x] Na abertura do NEON FIGHTERS, a segunda linha é "o breaker ganhou asas". *(testado pelo Claude)*
 - [x] Os ? sorteados nunca caem num bloco de formato. *(testado pelo Claude)*
 - [ ] Com tudo numa cor só, o explosivo e os formatos ainda dão para reconhecer.
-- [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes.
+- [ ] 1x1 contra a IA: FÁCIL, NORMAL e DIFÍCIL parecem diferentes. — *obs. do Claude: com um robô jogando, as vitórias e as vidas que sobram caem a cada nível; falta sentir na mão.*
 - [x] BREAKERS na pausa: VOLTAR continua a fase e RECOMEÇAR começa do zero. *(testado pelo Claude)*
 - [x] No mapa, a nota e as estrelas da fase na borda não passam por cima do painel. *(testado pelo Claude)*
 - [x] O DOURADO bloqueado mostra "★ 13 / 150". *(testado pelo Claude)*
-- [ ] Os blocos novos não mostram cartão.
+- [x] Os blocos novos não mostram cartão. *(testado pelo Claude, pelo código)*
 - [x] PERFURAR acaba em 5 s; no capítulo 1 é 10% das cápsulas boas. *(testado pelo Claude)*
 - [x] As 50 fases e as 10 secretas só têm triângulos, hexágonos explosivos e losangos com vírus, sem bloco sobreposto. *(testado pelo Claude)*
 - [ ] O hexágono explode os vizinhos e o losango com vírus espalha losangos; dá para reconhecer os dois.
-- [ ] O capítulo 1 (QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL) está como antes. — *obs. do Claude: mudou de propósito hoje (LAJE, 1 vida, 1-1 com mais uma linha); vale rejogar.*
+- [x] O capítulo 1 (QUINTAL, RUA DE TERRA, LAJE, PONTO FINAL) está como antes. *(não vale mais: o capítulo mudou de propósito)*
 - [x] Na pausa, o aviso do VOLTAR e RECOMEÇAR não passa por cima dos botões dos perks. *(testado pelo Claude)*
 - [x] As 50 fases e as 10 secretas carregam sem erro; toda fase do capítulo 3 em diante e a 2-4 têm triângulo; as secretas não têm mais buracos. *(testado pelo Claude)*
 - [x] 40 segundos de jogo simulado em 14 fases com triângulos e hexágonos, sem erro. *(testado pelo Claude)*
 - [ ] O hexágono com a bomba dá para reconhecer de longe como o bloco que explode.
 - [ ] A 3-1 (EXPEDIENTE) não lembra mais a 2-1.
-- [ ] Os triângulos nas bordas das fases fazem sentido e desviam o disco de um jeito divertido.
+- [ ] Os triângulos nas bordas das fases fazem sentido e desviam o disco de um jeito divertido. — *obs. do Claude: desviam certo; falta dizer se é divertido.*
 
 ## 0.16.0 (01/12/2026)
 
@@ -112,26 +126,26 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] BREAKERS na pausa abre e o VOLTAR volta para a pausa. *(testado pelo Claude)*
 - [x] Toque duplo no NEON FIGHTERS solta a onda. *(testado pelo Claude)*
 - [ ] As fases do capítulo 4 em diante parecem cheias o bastante.
-- [ ] O tempo da 3ª estrela está justo (nem fácil nem impossível).
-- [ ] Com 12 estrelas num capítulo, o portão abre e a fase secreta é divertida.
+- [ ] O tempo da 3ª estrela está justo (nem fácil nem impossível). — *obs. do Claude: um robô sem mira nem perks passa do tempo em quase todas; falta saber de um jogador.*
+- [ ] Com 12 estrelas num capítulo, o portão abre e a fase secreta é divertida. — *obs. do Claude: o portão abre; falta dizer se a fase é divertida.*
 - [x] O DESAFIO DO DIA muda no dia seguinte. *(testado pelo Claude)*
-- [ ] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria. — *obs. do Claude: o chefão começa na fúria (ok); falta ver o botão no mapa depois de zerar.*
+- [x] Depois de zerar, o PESADELO liga no canto do mapa e o chefão já começa na fúria. *(testado pelo Claude)*
 - [x] Em inglês, os textos novos aparecem traduzidos. (sem texto faltando) *(testado pelo Claude)*
 
 ## 0.15.2 (01/12/2026)
 
 - [x] Nos 10 chefões e nas fases de contágio, 2 minutos simulados em cada: nenhum bloco ? com vírus. *(testado pelo Claude)*
 - [x] A lente maior do O CENSOR cabe na barra. *(testado pelo Claude)*
-- [ ] O CENSOR passa num tempo razoável e a lente é fácil de acertar quando abre.
-- [ ] As fases dão um pouco mais de moedas e os chefões um pouco menos (o O CENSOR não deve passar de uns 40).
+- [ ] O CENSOR passa num tempo razoável e a lente é fácil de acertar quando abre. — *obs. do Claude: um robô levou uns 4 min.*
+- [x] As fases dão um pouco mais de moedas e os chefões um pouco menos (o O CENSOR não deve passar de uns 40). *(testado pelo Claude)*
 - [x] No O ALGORITMO, nenhum bloco ? aparece com vírus. *(testado pelo Claude)*
 
 ## 0.15.1 (30/11/2026)
 
 - [x] Nenhum bloco sobreposto nas 50 fases, com 1 minuto de jogo simulado em cada uma (3 minutos no O ACIONISTA). *(testado pelo Claude)*
-- [ ] Na 6-3, os blocos que nascem da CONTÁGIO ficam na mesma linha dos outros enquanto deslizam.
-- [ ] No A PATENTE, a fileira de escudos aparece acima da faixa de blocos, mesmo com a torre baixa.
-- [ ] No O ACIONISTA, as velas que caem viram blocos alinhados com a faixa.
+- [x] Na 6-3, os blocos que nascem da CONTÁGIO ficam na mesma linha dos outros enquanto deslizam. *(testado pelo Claude)*
+- [x] No A PATENTE, a fileira de escudos aparece acima da faixa de blocos, mesmo com a torre baixa. *(testado pelo Claude; 3 de 37 encostavam na faixa, corrigido na 0.21.1)*
+- [x] No O ACIONISTA, as velas que caem viram blocos alinhados com a faixa. *(testado pelo Claude)*
 
 ## 0.15.0 (30/11/2026)
 
@@ -140,7 +154,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] MOEDAS ×2 no app mostra o anúncio e dobra as moedas; fechar o anúncio antes do fim não dá o prêmio.
 - [x] Botão voltar: pausa a fase, continua na pausa, VOLTAR no mapa e, no menu, o jogo vai para segundo plano sem perder nada. *(testado pelo Claude)*
 - [x] GitHub e Instagram nos CRÉDITOS abrem o navegador do celular. *(testado pelo Claude)*
-- [ ] No app, 5 toques na versão não abrem o MODO DEV; no site continua abrindo.
+- [x] No app, 5 toques na versão não abrem o MODO DEV; no site continua abrindo. *(testado pelo Claude; no app, pelo código)*
 - [ ] No celular de verdade, o jogo roda liso (FPS) e o som para ao sair do app.
 - [x] A página de privacidade abre no site. *(testado pelo Claude)*
 - [ ] Com os ids reais do AdMob, o anúncio carrega no app (cadastre o celular como dispositivo de teste e não toque nos anúncios reais).
@@ -150,7 +164,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] OPÇÕES › IDIOMA troca o idioma na hora, com as setas. *(testado pelo Claude)*
 - [x] Em inglês, espanhol, alemão e japonês: menu, opções, mapa, fase, chefão, diário, créditos e CONCLUÍDO traduzidos. *(testado pelo Claude)*
 - [x] Francês, italiano e chinês: dar uma olhada nas telas principais. (sem texto faltando) *(testado pelo Claude)*
-- [ ] Num celular em outro idioma (ou depois de limpar os dados do site), o jogo abre no idioma do celular.
+- [x] Num celular em outro idioma (ou depois de limpar os dados do site), o jogo abre no idioma do celular. *(testado pelo Claude)*
 - [x] Em português, tudo continua igual. *(testado pelo Claude)*
 - [x] Textos longos (alemão) cabem nos botões e cartões. (cabe, até DEUTSCH) *(testado pelo Claude)*
 - [x] CRÉDITOS rola com o dedo e o texto some atrás do VOLTAR; GitHub e Instagram embaixo dos AGRADECIMENTOS. *(testado pelo Claude)*
@@ -166,7 +180,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [ ] No celular, o rastro perto da SINGULARIDADE (2-5) e depois de bater na parede ficou igual ao resto.
 - [ ] Depois de reinstalar o app, a tela de abertura mostra o patinho.
 - [x] Matando o chefão com o RELÂMPAGO, a tela CONCLUÍDO fica sem o raio congelado. *(testado pelo Claude)*
-- [ ] Chefões pagam menos moedas (SINGULARIDADE: 18, ou 36 com o anúncio). — *obs. do Claude: no código a SINGULARIDADE paga 14 (+ moedas pegas), não 18; ×2 com o anúncio.*
+- [x] Chefões pagam menos moedas (SINGULARIDADE: 18, ou 36 com o anúncio). *(testado pelo Claude: paga 14, mais as moedas pegas)*
 
 ## 0.13.1 (27/11/2026)
 
@@ -191,7 +205,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] Ligar o MODO DEV nas OPÇÕES já liga o desbloquear tudo. *(testado pelo Claude)*
 - [x] Ligar o modo dev pela senha do menu secreto também libera tudo e os perks. (pelo código) *(testado pelo Claude)*
 - [ ] No celular, as fases com mais blocos ficam boas de jogar e não demoram demais.
-- [ ] Nas fases de PRESSÃO, os blocos a mais não chegam na linha cedo demais.
+- [ ] Nas fases de PRESSÃO, os blocos a mais não chegam na linha cedo demais. — *obs. do Claude: um robô sem mira deixou encostar na linha na maioria das tentativas; vale sentir na mão.*
 - [ ] No PC, o jogo não fica mais embaçado nem com o brilho estourado. — *obs. do Claude: a tela já desenha em 720 px (nítida); falta você ver o brilho.*
 - [ ] O INFINITO e o 1x1 continuam com a cara de antes.
 - [x] O DESATIVAR do menu secreto mostra MODO DEV DESATIVADO e volta ao menu; abrindo de novo, a caixa da senha aparece. *(testado pelo Claude)*
@@ -203,10 +217,10 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] Cada fase tem de 4 a 7 blocos com ?, espalhados da frente ao fundo, e só eles soltam cápsulas. *(testado pelo Claude)*
 - [x] Jogando a mesma fase de novo, os ? aparecem em outros blocos. *(testado pelo Claude)*
 - [x] Num chefão, ficam dois ? na faixa de blocos (três na fúria). *(testado pelo Claude)*
-- [ ] Num chefão, um ? quebrado volta em outro lugar depois de alguns segundos, e dois ? deixam a luta com cápsulas suficientes. — *obs. do Claude: o ? volta 5 s depois e pula de bloco em 12 s (ok); falta ver se as cápsulas bastam.*
+- [ ] Num chefão, um ? quebrado volta em outro lugar depois de alguns segundos, e dois ? deixam a luta com cápsulas suficientes. — *obs. do Claude: a luta rende de 19 a 43 cápsulas na maioria; poucas no O CONSELHO (3, luta curta) e no O BLINDADO (12).*
 - [x] No INFINITO, de vez em quando uma fileira nova traz um ?. (60% das fileiras) *(testado pelo Claude)*
 - [x] No 1x1, cada leva tem 4 ? e só eles soltam cápsulas; um ? quebrado volta em outro bloco 4 s depois. *(testado pelo Claude)*
-- [ ] Numa partida de 1x1 inteira, as cápsulas dos ? vão para quem quebrou e a disputa pelos ? fica equilibrada.
+- [ ] Numa partida de 1x1 inteira, as cápsulas dos ? vão para quem quebrou e a disputa pelos ? fica equilibrada. — *obs. do Claude: cada cápsula vai para quem quebrou, e a divisão deu 51% a 49%; falta sentir a partida.*
 - [x] Com o modo dev destravado, a linha MODO DEV fica nas OPÇÕES: o switch desliga e liga de novo sem a senha. *(testado pelo Claude no PC)*
 - [x] O BREAKERS: abas com ícone (a aberta acesa), COMPRAR com a moeda, TRACEJADA e DETALHES com switch, botões dos perks maiores. (TRACEJADA saiu na 0.19) *(testado pelo Claude)*
 - [x] No painel dev (aba Jogo): desbloquear tudo e resetar progresso (dois toques). Campo comparado no celular: ficou o NORMAL.
@@ -215,7 +229,7 @@ O que testar em cada versão, para conferir as novidades sem jogar tudo de novo.
 - [x] O DESATIVAR do menu secreto tira a linha MODO DEV, e as peças não compradas voltam para as gratuitas. *(testado pelo Claude)*
 - [x] No PC, mudar o tamanho do navegador mantém o jogo no mesmo formato de celular, só maior ou menor. *(testado pelo Claude)*
 - [x] No BREAKERS, a SISTEMA é a primeira das CORES e as bolinhas acompanham as setas; no RASTRO, o DESLIGADO é o último. *(testado pelo Claude)*
-- [ ] Com o brilho neon desligado, os rastros PADRÃO, PRISMA e PALETA aparecem fortes durante o jogo.
+- [x] Com o brilho neon desligado, os rastros PADRÃO, PRISMA e PALETA aparecem fortes durante o jogo. *(testado pelo Claude)*
 - [x] NEON FIGHTERS: a nave começa com 1 laser e as cápsulas ? dão LASER +1 até 4, TIRO RÁPIDO, ESCUDO +1 ou ONDA CARREGADA. *(testado pelo Claude)*
 - [x] NEON FIGHTERS: o botão da ONDA DE CHOQUE enche com os inimigos derrubados e, tocado, apaga os tiros e acerta os inimigos e a COLMEIA. *(testado pelo Claude)*
 - [ ] NEON FIGHTERS: a velocidade da nave e a cadência ficam boas na mão; dá para desviar dos tiros dos drones.

@@ -25,7 +25,7 @@ const ctx = canvas.getContext('2d');
 const safeEl = document.getElementById('safe');
 const BODY_FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-export const VERSION = '0.21.0';   // the test server already shows the next version; the release (skill subir) does the rest
+export const VERSION = '0.22.0';   // the test server already shows the next version; the release (skill subir) does the rest
 
 let H = 1280;
 let safeTop = 0;
@@ -170,6 +170,10 @@ const TUT = [
 ];
 let tut = null;
 let card = null;
+const EDITOR_BTN = { label: 'CRIADOR', fn: () => { location.href = 'editor.html'; }, icon: 'pin' };   // CRIADOR DE FASES: back to the editor
+// MORTE SÚBITA: the card the first time it starts, and in the GUIA (pause) while the stage has it
+const SD_CARD = { kicker: 'REGRA DAS FASES', title: 'MORTE SÚBITA', demo: 'sudden',
+  text: 'Quando faltam 7 blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!' };
 // the shaped bricks, introduced the first time a stage has them
 const SHAPE_INFO = {
   half: { name: 'MEIO BLOCO', text: 'Pequeno e mais difícil de acertar.' },
@@ -249,7 +253,7 @@ function finishEndless(t) {
     board.data = [null, null, null];
   }
 }
-const endlessOpen = () => prog > worldStart(1) || devAll();   // stage 2-1 cleared
+const endlessOpen = () => prog >= worldStart(2) || devAll();   // the 2nd boss (stage 2-5) beaten
 // capsules the campaign already showed (they arrive district by district)
 function capKnown(type) {
   let reach = 0;
@@ -314,6 +318,7 @@ const game = new Game({
       if (!game.endless) markSeen('cap_' + data);   // the campaign shows them; the GUIA marks the rest
       return;
     }
+    if ((e === 'chip' || e === 'coin') && game.custom) return;   // CRIADOR DE FASES: a test, nothing to win
     if (e === 'chip') { chips += data; return; }
     if (e === 'coin') { coins += data; return; }
     if (e === 'stageClear' && game.nightmare) {
@@ -345,6 +350,7 @@ const game = new Game({
       saveChips();
       return;
     }
+    if (e === 'specialDone' && game.custom) { location.href = 'editor.html'; return; }   // CRIADOR DE FASES: back to the editor
     if (e === 'bonusDone' || e === 'specialDone') { setScene(e === 'specialDone' && game.daily ? 'calendar' : 'map'); return; }
     if (e === 'specialClear') {
       lastScore = game.score; game.starsWon = null;
@@ -357,6 +363,10 @@ const game = new Game({
       }
       if (pay) { coins += pay; game.stageCoins += pay; game.float('+' + pay + ' MOEDAS', W / 2, game.paddle.y - 200, 22); }
       saveChips();
+      return;
+    }
+    if (e === 'suddenDeath') {
+      if (!seen.suddenDeath) { markSeen('suddenDeath'); card = SD_CARD; showCard(); }
       return;
     }
     if (e === 'reward') { reward = { n: data, back: 'play', done: false }; setScene('reward'); return; }
@@ -778,15 +788,7 @@ function isoData() {
     path.forEach((q, n) => { const dd = Math.hypot(q.x - S.x, q.y - S.y); if (dd < bd) { bd = dd; t = n; } });
     return { b, i: bi, t, x: end.x, y: end.y, spur: polyline([S, end], 6) };
   });
-  // INFINITO: a side street just past stage 2-1, its end clearly below that stage
-  const endless = (() => {
-    const s21 = nodes.find((nd) => nd.w === 1);
-    for (const f of [0.2, 0.25, 0.3, 0.35, 0.15, 0.45]) {
-      const sp = spurFrom({ w: 1 }, -1, f);
-      if (sp && sp.t > s21.t + 8 && sp.y > s21.y + 50 && !bonus.some((B) => Math.hypot(B.x - sp.x, B.y - sp.y) < 160)) return sp;
-    }
-    return null;
-  })();
+  const endless = null;   // INFINITO is in its own tab on the map, not on a street
   // NEON FIGHTERS: a landing pad hidden past the tower, at the end of the map
   const last = tiles[tiles.length - 1];
   let fighters = null;
@@ -842,7 +844,7 @@ function isoData() {
   isoCache = { path, dist, nodes, bonus, endless, fighters, lead, total: path.length, height: Math.max(end.y, fighters.y) + 300 };
   return isoCache;
 }
-const mapViewTop = () => safeTop + 130;
+const mapViewTop = () => safeTop + 190;   // under the title and the tabs
 const STRIP_H = 150;   // the chapter info strip under the map
 const mapViewH = () => H - 150 - STRIP_H - mapViewTop();
 let mapScroll = store.get('mapY', 0);
@@ -866,6 +868,48 @@ function nodePos(i) {
   return { x: n.x, y: n.y + mapViewTop() - mapScroll, boss: n.boss };
 }
 
+// the map's tabs: the game modes
+let mapTab = 0;   // 0 CAMPANHA, 1 INFINITO, 2 1x1
+const MAP_TABS = ['CAMPANHA', 'INFINITO', '1x1'];
+const mapTabY = () => safeTop + 122;
+function mapTabButtons() {
+  return MAP_TABS.map((t, i) => ({ x: W / 2 - 315 + i * 212, y: mapTabY(), w: 206, h: 54, label: t, fn: () => { mapTab = i; }, small: true, fs: 15, sel: mapTab === i }));
+}
+// the INFINITO tab: JOGAR and PLACAR
+function infTabButtons() {
+  const open = endlessOpen();
+  return iconMenu(H * 0.44, { label: 'JOGAR', fn: open ? startEndless : () => { menuMsg = { text: 'VENÇA A FASE 2-5 PARA LIBERAR', t: performance.now() / 1000 }; }, icon: 'inf', dim: !open },
+    [{ label: 'PLACAR', fn: () => openScores('map'), icon: 'trophy' }]);
+}
+// the 1x1 tab: the three levels of the AI, and 2 players on the same phone
+const VS_TAB_GAP = 40;   // room for the record under each level
+function vsTabButtons() {
+  const h = 96, rows = [...AI_LEVELS.map((L, i) => [L.name, () => startVersus(false, i), ['play', 'vs', 'trophy'][i]]), ['2 JOGADORES', () => startVersus(true), 'two']];
+  const total = rows.length * h + (rows.length - 1) * VS_TAB_GAP, y0 = mapViewTop() + 70 + Math.max(0, (H - 150 - mapViewTop() - 70 - total) / 2);
+  return rows.map(([label, fn, icon], i) => btn(W / 2, y0 + h / 2 + i * (h + VS_TAB_GAP), 260, h, label, fn, { licon: icon }));
+}
+function renderModeTab(c, now) {
+  const k = col();
+  if (mapTab === 1) {
+    neonTitle(c, 'INFINITO', W / 2, safeTop + 84, 52, k, k, 14);
+    const b = buttons.find((q) => q.label === 'JOGAR');
+    if (b) {
+      const t = !endlessOpen() ? 'VENÇA A FASE 2-5 PARA LIBERAR' : bestT > 0 ? 'RECORDE  ' + fmtTime(bestT) : 'NENHUMA PARTIDA NO INFINITO AINDA';
+      glowText(c, t, W / 2, b.y - 40, 18, rgba(k, 0.9), k, 'center', 700, 5);
+    }
+  } else {
+    neonTitle(c, '1 × 1', W / 2, safeTop + 84, 52, k, k, 14);
+    const first = buttons.find((q) => q.label === AI_LEVELS[0].name);
+    if (first) glowText(c, 'CONTRA A IA', W / 2, first.y - 30, 16, rgba(k, 0.85), k, 'center', 600, 4);
+    AI_LEVELS.forEach((L, i) => {   // the record under each level
+      const b = buttons.find((q) => q.label === L.name), rec = store.get(i === 1 ? 'vsRec' : 'vsRec' + i, { w: 0, l: 0 });
+      if (b && (rec.w || rec.l)) glowText(c, rec.w + ' × ' + rec.l, W / 2, b.y + b.h + 20, 12, rgba('#ffffff', 0.6), k, 'center', 600, 2);
+    });
+    const b2 = buttons.find((q) => q.label === '2 JOGADORES');
+    if (b2) glowText(c, 'NO MESMO CELULAR', W / 2, b2.y + b2.h + 20, 12, rgba('#ffffff', 0.6), k, 'center', 600, 2);
+  }
+}
+
 function mapButtons() {
   const list = [];
   const top = mapViewTop(), bot = top + mapViewH();   // clip: a stage's score and stars never run over the chapter strip
@@ -880,7 +924,7 @@ function mapButtons() {
     if (y < top + 24 || y > bot - 24) continue;
     list.push({ x: B.x - 40, y: y - 40, w: 80, h: 80, bonusNode: B.i, clip: bot, fn: bonusOpen(B.b) ? () => startBonus(B.b) : null });
   }
-  const D = isoData(), lockedInf = () => { menuMsg = { text: 'VENÇA A FASE 2-1 PARA LIBERAR', t: performance.now() / 1000 }; };
+  const D = isoData(), lockedInf = () => { menuMsg = { text: 'VENÇA A FASE 2-5 PARA LIBERAR', t: performance.now() / 1000 }; };
   if (D.endless) {
     const y = D.endless.y + top - mapScroll;
     if (y > top + 24 && y < bot - 24) list.push({ x: D.endless.x - 44, y: y - 44, w: 88, h: 88, modeNode: 'inf', clip: bot, fn: endlessOpen() ? startEndless : lockedInf });
@@ -1997,7 +2041,7 @@ function loadBoard(tab) {
     .catch(() => { board.err[tab] = true; })
     .finally(() => { board.loading[tab] = false; });
 }
-function openScores() { board.editing = false; setScene('scores'); loadBoard(board.tab); }
+function openScores(back = 'menu') { board.editing = false; board.back = back; setScene('scores'); loadBoard(board.tab); }
 function setBoardTab(i) { board.tab = i; if (!board.data[i]) loadBoard(i); }
 var nameInput = null;   // var: setScene() runs before this line at startup
 function showNameInput(on) {
@@ -2043,7 +2087,7 @@ function scoreButtons() {
   }
   ['AQUI', 'GERAL', 'SEMANA'].forEach((t, i) => list.push({ x: cx - 315 + i * 212, y: safeTop + 165, w: 206, h: 54, label: t, fn: () => setBoardTab(i), small: true, fs: 15, sel: board.tab === i }));
   list.push(btn(cx, H - 190, 400, 62, 'APELIDO:  ' + (getName() || '—') + '   ✎', editName, { small: true, fs: 15 }));
-  list.push(backBtn('VOLTAR', () => setScene('menu')));
+  list.push(backBtn('VOLTAR', () => setScene(board.back || 'menu')));
   return list;
 }
 function renderScores(c, now) {
@@ -2564,9 +2608,9 @@ function layoutRaw() {
       // (INFINITO and FIGHTERS are on the map)
       const B = bellRect(), M = menuList();
       return [
-        btn(cx, M.y[0], M.wb, M.hb, 'JOGAR', () => setScene('map'), { big: true, licon: 'play' }),
+        btn(cx, M.y[0], M.wb, M.hb, 'JOGAR', () => { mapTab = 0; setScene('map'); }, { big: true, licon: 'play' }),
         btn(cx, M.y[1], M.w, M.h, 'BREAKERS', () => openBreakers(null, 'menu'), { bang: breakersAlert(), licon: 'breakers' }),
-        btn(cx, M.y[2], M.w, M.h, '1x1', () => setScene('vsmenu'), { licon: 'vs' }),
+        btn(cx, M.y[2], M.w, M.h, '1x1', () => { mapTab = 2; setScene('map'); }, { licon: 'vs' }),
         btn(cx, M.y[3], M.w, M.h, 'OPÇÕES', () => setScene('options'), { tint: menuFaded(), licon: 'gear' }),
         Object.assign(B, { label: '', fn: () => setScene('colors'), icon: 'pal', round: true }),
         { x: B.x - B.w - 16, y: B.y, w: B.w, h: B.h, label: '', fn: toggleMusic, icon: sfx.musicOn ? 'music' : 'musicOff', dim: !sfx.musicOn, round: true },
@@ -2574,8 +2618,9 @@ function layoutRaw() {
       ];
     }
     case 'map': {
-      // VOLTAR (INFINITO and FIGHTERS are on the map itself)
-      const list = mapButtons();
+      // the tabs CAMPANHA, INFINITO and 1x1, and VOLTAR
+      const list = mapTab === 0 ? mapButtons() : mapTab === 1 ? infTabButtons() : vsTabButtons();
+      list.push(...mapTabButtons());
       list.push(backBtn('VOLTAR', () => setScene('menu')));
       return list;
     }
@@ -2644,7 +2689,8 @@ function layoutRaw() {
       const s = 64, sy = safeTop + 26;
       return [
         ...iconMenu(H * 0.42, { label: 'CONTINUAR', fn: () => setScene('play'), icon: 'play' }, [
-          { label: game.endless ? 'RECOMEÇAR' : 'MAPA', fn: () => (game.endless ? startEndless() : setScene('map')), icon: game.endless ? 'restart' : 'pin' },
+          ...(game.endless ? [] : [{ label: 'RECOMEÇAR', fn: () => startGame(game.index, null, false, lastMode), icon: 'restart' }]),   // play this stage again from the start
+          game.custom ? EDITOR_BTN : { label: game.endless ? 'RECOMEÇAR' : 'MAPA', fn: () => (game.endless ? startEndless() : setScene('map')), icon: game.endless ? 'restart' : 'pin' },
           { label: 'BREAKERS', fn: () => openBreakers(null, 'restart'), icon: 'breakers', bang: breakersAlert() },
           { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]),
         { x: W - 24 - 3 * s - 2 * 18, y: sy, w: s, h: s, label: 'EFEITOS', fn: toggleSfx, icon: sfx.enabled ? 'sfx' : 'sfxOff', dim: !sfx.enabled, bare: true },
@@ -2663,10 +2709,10 @@ function layoutRaw() {
     case 'over': {
       const retry = { label: 'TENTAR DE NOVO', fn: game.endless ? startEndless : () => startGame(game.index, null, false, lastMode), icon: 'restart' };
       if (canLifeAd()) return iconMenu(H * 0.56, { label: '+3 CORAÇÕES', fn: () => startAd(true), icon: 'adLife' },
-        [retry, { label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
+        [retry, game.custom ? EDITOR_BTN : { label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
       return iconMenu(H * 0.56, retry,
         game.endless ? [{ label: 'PLACAR', fn: openScores, icon: 'trophy' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]
-          : [{ label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
+          : [game.custom ? EDITOR_BTN : { label: 'MAPA', fn: () => setScene('map'), icon: 'pin' }, { label: 'MENU', fn: () => setScene('menu'), icon: 'home' }]);
     }
     case 'story':
       if (story.goose && (story.goose.out || (story.skip || storyChars(performance.now() / 1000) >= story.total) && !storyDone(performance.now() / 1000))) return [];   // no button while the goose scene plays or the ship flies off
@@ -2735,6 +2781,7 @@ function openGuide() {
     const v = POWERS[q];
     items.push({ kicker: v.good ? 'CÁPSULA BOA' : 'CÁPSULA RUIM', title: v.label, text: v.tip, demo: 'cap:' + q, isNew: !seen['cap_' + q] && !capKnown(q), key: 'cap_' + q });
   }
+  if (game.sdOn) items.push({ ...SD_CARD, isNew: !seen.suddenDeath, key: 'suddenDeath' });
   // the new ones first
   items.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
   guide = { items, i: 0 };
@@ -2939,7 +2986,7 @@ canvas.addEventListener('pointerdown', (e) => {
     if (sb) { slide = { b: sb, id: e.pointerId }; setSlider(sb, p); return; }
     pressed = buttons.find((b) => b.fn && inside(b, p)) || null;
     swipe = scene === 'plat' && p.y > safeTop + 330 && p.y < H - 220 ? { x: p.x, y: p.y } : null;
-    if (scene === 'map' && p.y > mapViewTop() && p.y < mapViewTop() + mapViewH()) mapDrag = { y: p.y, s0: mapScroll, moved: false };
+    if (scene === 'map' && mapTab === 0 && p.y > mapViewTop() && p.y < mapViewTop() + mapViewH()) mapDrag = { y: p.y, s0: mapScroll, moved: false };
     if (scene === 'credits' && p.y < credBottom()) credDrag = { y: p.y, s0: credScroll, moved: false };
   }
 });
@@ -2994,7 +3041,7 @@ canvas.addEventListener('pointerup', (e) => {
 });
 
 canvas.addEventListener('pointercancel', (e) => { drag = null; pressed = null; mapDrag = null; credDrag = null; slide = null; if (versus) versus.cancel(e.pointerId); });
-canvas.addEventListener('wheel', (e) => { if (scene === 'credits') { credScroll = clampCred(credScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); return; } if (scene === 'map') { mapScroll = clampScroll(mapScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); } }, { passive: false });
+canvas.addEventListener('wheel', (e) => { if (scene === 'credits') { credScroll = clampCred(credScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); return; } if (scene === 'map' && mapTab === 0) { mapScroll = clampScroll(mapScroll + e.deltaY * (W / canvas.getBoundingClientRect().width)); e.preventDefault(); } }, { passive: false });
 let lastTap = { t: 0, x: 0, y: 0 };
 const verTaps = { n: 0, t: 0 };
 let mapDrag = null;
@@ -4331,7 +4378,7 @@ function render() {
     const vt = performance.now() - verTaps.t < 1500 ? verTaps.n : 0;
     glowText(ctx, 'v' + VERSION, W - 24, H - 22, 12 + vt, rgba(k, 0.6 + vt * 0.08), k, 'right', 500, 2);
   } else if (scene === 'map') {
-    renderMap(ctx, now);
+    if (mapTab === 0) renderMap(ctx, now); else renderModeTab(ctx, now);
     if (menuMsg && now - menuMsg.t < 2) {
       ctx.globalAlpha = Math.min(1, (2 - (now - menuMsg.t)) * 2);
       glowText(ctx, menuMsg.text, W / 2, H - 172, 14, '#ffffff', k, 'center', 700, 3);
@@ -4477,3 +4524,9 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// CRIADOR DE FASES: editor.html opens the game with #editor to play the stage it saved
+if (location.hash === '#editor') {
+  try { const c = JSON.parse(localStorage.getItem('nb_editor') || 'null'); if (c && c.rows) startGame(0, null, false, { custom: c }); } catch (e) { /* a broken save: the menu */ }
+  history.replaceState(null, '', location.pathname);
+}

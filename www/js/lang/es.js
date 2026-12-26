@@ -566,4 +566,11 @@ export default {"SENTINELA":"CENTINELA",
 "APAGÃO NO SEU LADO":"APAGÓN EN TU LADO",
 "APAGÃO NO OUTRO LADO":"APAGÓN EN EL OTRO LADO",
 "ÍMÃ: SEGURE E MIRE":"IMÁN: SUJETA Y APUNTA",
-"IA COM ÍMÃ":"IA CON IMÁN"};
+"IA COM ÍMÃ":"IA CON IMÁN",
+"O DISCO VAI ACELERANDO":"EL DISCO VA ACELERANDO",
+"TEMPO":"TIEMPO",
+"REGRA DAS FASES":"REGLA DE LAS FASES",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"Cuando quedan # bloques, el disco acelera cada vez más. ¡Termina la fase rápido!",
+"CRIADOR":"CREADOR",
+"CASA":"CASA",
+"CAMPANHA":"CAMPAÑA"};

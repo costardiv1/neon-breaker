@@ -675,4 +675,11 @@ export default {"SENTINELA":"センチネル",
 "APAGÃO NO SEU LADO":"自分側がブラックアウト",
 "APAGÃO NO OUTRO LADO":"相手側がブラックアウト",
 "ÍMÃ: SEGURE E MIRE":"マグネット:ホールドして狙え",
-"IA COM ÍMÃ":"AIがマグネット"};
+"IA COM ÍMÃ":"AIがマグネット",
+"O DISCO VAI ACELERANDO":"ディスクがどんどん加速する",
+"TEMPO":"タイム",
+"REGRA DAS FASES":"ステージのルール",
+"Quando faltam # blocos, o disco vai acelerando cada vez mais. Termine a fase rápido!":"残りブロックが#個になると、ディスクがどんどん加速する。早くクリアしよう！",
+"CRIADOR":"エディター",
+"CASA":"家",
+"CAMPANHA":"キャンペーン"};
